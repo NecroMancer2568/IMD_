@@ -1,0 +1,36 @@
+project_root: .
+data:
+  csic_jsonl: data/processed/csic2010_requests.jsonl
+  rules_file: data/rules/suricata.rules
+  rag_jsonl: data/processed/suricata_rules.jsonl
+  replay_ground_truth: data/processed/replay_ground_truth.json
+  pcap: results/pcap/csic_replay.pcap
+
+llm:
+  base_url: ${LLM_BASE_URL}
+  api_key_env: LLM_API_KEY
+  model: ${LLM_MODEL}
+  temperature: 0.1
+  max_tokens: 1800
+  timeout: 120
+
+rag:
+  top_k_bm25: 20
+  top_k_dense: 20
+  top_k_final: 5
+  rrf_k: 60
+
+experiment:
+  split: test
+  max_requests: 500
+  iterations: 3
+  interface: auto
+  server_host: 127.0.0.1
+  server_port: 8080
+  replay_delay: 0.005
+  sid_start: 9900000
+
+suricata:
+  binary: suricata
+  output_dir: results/suricata
+  config: null
