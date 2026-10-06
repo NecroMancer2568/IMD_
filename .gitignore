@@ -1,7 +1,28 @@
+# Environments
 .env
 .venv/
+.venv-wsl/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Datasets and Large Files
+data/csic2010/
 data/processed/
+data/rules/
+
+# Outputs, Logs, and PCAPs
 results/
+*.pcap
 *.index
+*.jsonl
+
+# Suricata & OS
+eve.json
+suricata.log
+fast.log
+stats.log
+.DS_Store

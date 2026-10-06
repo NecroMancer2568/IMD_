@@ -82,19 +82,9 @@ class IDSRuleAgent:
 
         sid = self._next_sid()
 
-
-        # ----------------------------------------------------
-        # Hybrid RAG
-        # ----------------------------------------------------
-
         retrieved = self.rag.retrieve(
             self._query(request)
         )
-
-
-        # ----------------------------------------------------
-        # LLM generation
-        # ----------------------------------------------------
 
         prompt = generation_prompt(
             request,
@@ -102,40 +92,25 @@ class IDSRuleAgent:
             sid,
         )
 
-
         response = self.llm.chat(
             SYSTEM,
             prompt,
         )
 
-
-        # ----------------------------------------------------
-        # Extract rule
-        # ----------------------------------------------------
-
         rule = self.llm.extract_rule(
             response
         )
 
-
         if not rule:
+            # We return None instead of crashing
+            pass
 
-            raise RuntimeError(
-                "LLM did not return a "
-                "parseable Suricata rule.\n\n"
-                "The raw model response was:\n"
-                f"{response}"
-            )
-
+        if rule:
+            rule = normalize_sid(rule, sid)
 
         return (
-            normalize_sid(
-                rule,
-                sid,
-            ),
-
+            rule,
             retrieved,
-
             response,
         )
 
@@ -163,184 +138,139 @@ class IDSRuleAgent:
         )
 
 
-        # ----------------------------------------------------
-        # Select malicious seeds
-        # ----------------------------------------------------
-
         malicious = [
             r
             for r in requests
             if r["label"] == "malicious"
         ]
 
-
-        seeds = malicious[
-            :min(
-                10,
-                len(malicious),
-            )
-        ]
-
+        seeds = malicious
 
         if not seeds:
-
             raise RuntimeError(
                 "No malicious seed requests "
                 "were supplied to the IDS agent."
             )
 
-
         results = []
-
-
-        # ====================================================
-        # PROCESS EACH ATTACK SEED
-        # ====================================================
 
         for seed in seeds:
 
             print()
-            print(
-                "=" * 70
-            )
+            print("=" * 70)
+            print(f"[AGENT] Seed: {seed.get('dataset_id')}")
+            print("=" * 70)
 
-            print(
-                f"[AGENT] Processing seed: "
-                f"{seed.get('dataset_id')}"
-            )
-
-            print(
-                "=" * 70
-            )
-
-
-            # ------------------------------------------------
-            # Initial generation
-            # ------------------------------------------------
-
-            current, retrieved, raw = (
-                self.generate(seed)
-            )
-
-
+            current, retrieved, raw = self.generate(seed)
             history = []
+            
+            # Keep track of the best/latest valid rule
+            valid_rule_to_keep = None
 
+            for iteration in range(iterations):
 
-            # =================================================
-            # ITERATIVE REFINEMENT
-            # =================================================
+                print(f"[AGENT] Iteration: {iteration + 1}/{iterations}")
 
-            for iteration in range(
-                iterations
-            ):
+                parser_ok = current is not None
+                status = None
+                validation = {}
+                evaluation = {}
+                feedback = ""
 
-                print(
-                    f"[AGENT] Iteration "
-                    f"{iteration + 1}/"
-                    f"{iterations}"
-                )
-
-
-                # ------------------------------------------------
-                # Suricata syntax validation
-                # ------------------------------------------------
-
-                validation = validate_rule(
-                    current,
-                    self.suricata,
-                    self.config,
-                )
-
-
-                # ------------------------------------------------
-                # Evaluate against replay traffic
-                # ------------------------------------------------
-
-                if not validation["valid"]:
-
-                    evaluation = {
-                        "error":
-                            "syntax_validation_failed",
-
-                        "f1":
-                            0.0,
-                    }
-
-                    feedback = json.dumps(
-                        validation
+                if not parser_ok:
+                    status = "parser_failure"
+                    validation = {"valid": False}
+                    evaluation = {"error": "parser_failed"}
+                    
+                    print(f"[AGENT] Parser: FAIL")
+                    
+                    feedback = (
+                        "The previous LLM response could not be parsed as a Suricata rule.\n\n"
+                        f"Previous LLM response:\n{raw}\n\n"
+                        "The response did not contain one parseable Suricata rule.\n\n"
+                        "Generate a completely new valid rule.\n"
+                        "Do not repeat the malformed format.\n\n"
+                        "Return exactly one Suricata rule and nothing else."
                     )
-
                 else:
+                    print(f"[AGENT] Parser: PASS")
+                    validation = validate_rule(current, self.suricata, self.config)
 
-                    evaluation = evaluate_rule(
-                        current,
-                        pcap,
-                        ground_truth,
-                        self.suricata,
-                        self.config,
-                    )
+                    if not validation["valid"]:
+                        
+                        if validation.get("error_type") == "unsupported_keyword":
+                            status = "unsupported_keyword"
+                            evaluation = {
+                                "error": "unsupported_keyword"
+                            }
+                            print("[VALIDATOR] Unsupported HTTP keyword detected:")
+                            print(validation.get("stderr", "Unsupported HTTP keyword"))
+                        else:
+                            status = "syntax_validation_failed"
+                            evaluation = {
+                                "error": "syntax_validation_failed"
+                            }
+                            print("[VALIDATOR] Suricata validation failed:")
+                            print(validation.get("stderr", "Unknown validation error").strip())
 
-                    feedback = json.dumps(
-                        evaluation
-                    )
+                        print(f"[AGENT] Validation: FAIL")
+                        
+                        feedback = (
+                            f"Current rule:\n{current}\n\n"
+                            f"Suricata validation error:\n{validation.get('stderr')}\n\n"
+                            "Correct the rule according to the actual Suricata error.\n"
+                            "Do not merely repeat the same rule.\n"
+                            "Never use http.query or http_query.\n"
+                            "Use only:\n"
+                            "http.uri\nhttp.request_body\nhttp.method\nhttp.header\n"
+                        )
+                    else:
+                        print(f"[AGENT] Validation: PASS")
+                        # We have a valid rule, save it as fallback
+                        valid_rule_to_keep = current
+                        
+                        evaluation = evaluate_rule(current, pcap, ground_truth, self.suricata, self.config)
+                        alerts_count = evaluation.get("alerts", 0)
+                        
+                        print(f"[AGENT] Detection alerts: {alerts_count}")
 
+                        if alerts_count == 0:
+                            status = "zero_alerts"
+                            print("[EVALUATOR] Rule validated but produced 0 alerts.")
+                            feedback = (
+                                "The rule is syntactically valid, but produced zero alerts against the replay PCAP.\n\n"
+                                "Reconsider:\n"
+                                "- HTTP buffer selection\n"
+                                "- URL/body/header representation\n"
+                                "- URL encoding\n"
+                                "- whether the selected content actually occurs in the replay traffic\n"
+                                "- whether the selected malicious characteristic is represented correctly in the HTTP buffer\n\n"
+                                "Generate a more appropriate generalized rule based on the supplied malicious request.\n"
+                                "Do not simply copy the entire request."
+                            )
+                        else:
+                            status = "alerts_detected"
+                            print(f"[EVALUATOR] Rule produced {alerts_count} alerts.")
+                            # We don't want to tell it that it failed.
+                            feedback = ""
 
-                # ------------------------------------------------
-                # Save iteration history
-                # ------------------------------------------------
+                print(f"[AGENT] Status: {status}")
 
-                history.append(
-                    {
-                        "iteration":
-                            iteration,
+                history.append({
+                    "iteration": iteration,
+                    "rule": current,
+                    "status": status,
+                    "validation": validation,
+                    "evaluation": evaluation,
+                    "retrieved_rules": retrieved,
+                })
 
-                        "rule":
-                            current,
-
-                        "validation":
-                            validation,
-
-                        "evaluation":
-                            evaluation,
-
-                        "retrieved_rules":
-                            retrieved,
-                    }
-                )
-
-
-                # ------------------------------------------------
-                # Last iteration → stop
-                # ------------------------------------------------
-
-                if iteration == (
-                    iterations - 1
-                ):
-
+                if iteration == (iterations - 1) or status == "alerts_detected":
                     break
-
-
-                # ------------------------------------------------
-                # New SID for refined rule
-                # ------------------------------------------------
 
                 sid = self._next_sid()
 
-
-                # ------------------------------------------------
-                # Re-run RAG
-                # ------------------------------------------------
-
-                retrieved = (
-                    self.rag.retrieve(
-                        self._query(seed)
-                    )
-                )
-
-
-                # ------------------------------------------------
-                # Refinement prompt
-                # ------------------------------------------------
+                retrieved = self.rag.retrieve(self._query(seed))
 
                 prompt = refinement_prompt(
                     seed,
@@ -350,182 +280,61 @@ class IDSRuleAgent:
                     sid,
                 )
 
-
                 try:
-
-                    response = self.llm.chat(
-                        SYSTEM,
-                        prompt,
-                    )
-
+                    response = self.llm.chat(SYSTEM, prompt)
                 except Exception as exc:
-
-                    print(
-                        "[WARN] Refinement LLM "
-                        f"call failed: {exc}"
-                    )
-
-                    print(
-                        "[WARN] Keeping previous "
-                        "valid rule."
-                    )
-
+                    print(f"[WARN] Refinement LLM call failed: {exc}")
                     break
 
+                next_rule = self.llm.extract_rule(response)
 
-                # ------------------------------------------------
-                # Extract refined rule
-                # ------------------------------------------------
+                if next_rule:
+                    current = normalize_sid(next_rule, sid)
+                else:
+                    current = None
+                    raw = response
 
-                next_rule = (
-                    self.llm.extract_rule(
-                        response
-                    )
-                )
-
-
-                if not next_rule:
-
-                    print(
-                        "[WARN] Refinement response "
-                        "did not contain a "
-                        "parseable Suricata rule."
-                    )
-
-                    print(
-                        "[WARN] Keeping previous rule."
-                    )
-
-                    break
-
-
-                # ------------------------------------------------
-                # Normalize SID
-                # ------------------------------------------------
-
-                current = normalize_sid(
-                    next_rule,
-                    sid,
-                )
-
-
-            # =================================================
-            # SAVE SEED RESULT
-            # =================================================
 
             result = {
-                "seed_request_id":
-                    seed["dataset_id"],
-
-                "final_rule":
-                    current,
-
-                "history":
-                    history,
+                "seed_request_id": seed["dataset_id"],
+                "final_rule": valid_rule_to_keep,
+                "history": history,
             }
 
+            results.append(result)
 
-            results.append(
-                result
-            )
-
-
-            seed_file = (
-                output
-                / f"seed_{seed['dataset_id']}.json"
-            )
+            seed_file = output / f"seed_{seed['dataset_id']}.json"
+            seed_file.write_text(json.dumps(result, indent=2), encoding="utf-8")
+            print(f"[AGENT] Saved: {seed_file}")
 
 
-            seed_file.write_text(
-                json.dumps(
-                    result,
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
-
-
-            print(
-                f"[AGENT] Saved: "
-                f"{seed_file}"
-            )
-
-
-        # ====================================================
-        # FINAL RULE FILE
-        # ====================================================
-
-        final_rules = (
-            output / "final.rules"
-        )
-
+        final_rules = output / "final.rules"
+        
+        valid_rules = [
+            x["final_rule"] for x in results
+            if x.get("final_rule") is not None
+        ]
 
         final_rules.write_text(
-            "\n".join(
-                x["final_rule"]
-                for x in results
-            )
-            + "\n",
-
+            "\n".join(valid_rules) + "\n" if valid_rules else "",
             encoding="utf-8",
         )
-
-
-        # ====================================================
-        # EXPERIMENT SUMMARY
-        # ====================================================
 
         summary = {
-            "seed_count":
-                len(results),
-
-            "iterations":
-                iterations,
-
-            "rules_file":
-                str(final_rules),
-
-            "results":
-                results,
+            "seed_count": len(results),
+            "iterations": iterations,
+            "rules_file": str(final_rules),
+            "results": results,
         }
 
-
-        experiment_file = (
-            output / "experiment.json"
-        )
-
-
-        experiment_file.write_text(
-            json.dumps(
-                summary,
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
-
+        experiment_file = output / "experiment.json"
+        experiment_file.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
         print()
-        print(
-            "=" * 70
-        )
-
-        print(
-            "[AGENT] COMPLETE"
-        )
-
-        print(
-            f"[AGENT] Seeds processed: "
-            f"{len(results)}"
-        )
-
-        print(
-            f"[AGENT] Final rules: "
-            f"{final_rules}"
-        )
-
-        print(
-            "=" * 70
-        )
-
+        print("=" * 70)
+        print("[AGENT] COMPLETE")
+        print(f"[AGENT] Seeds processed: {len(results)}")
+        print(f"[AGENT] Final rules: {final_rules}")
+        print("=" * 70)
 
         return summary

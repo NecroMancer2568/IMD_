@@ -21,29 +21,50 @@ load_dotenv(override=True)
 # SYSTEM PROMPT
 # ============================================================
 
-SYSTEM = """You are an expert Suricata IDS rule engineer.
+SYSTEM = """You are an expert Suricata 8.0.3 rule-generation engine.
 
-Generate exactly ONE valid Suricata 8 detection rule.
+Generate EXACTLY ONE valid Suricata 8.0.3 HTTP detection rule.
 
-Requirements:
-- The output must contain exactly one rule.
-- The rule must begin with: alert
-- Use HTTP sticky buffers when appropriate, such as:
-  http.uri
-  http.query
-  http.request_body
-  http.header
-- Avoid overly broad matches that create false positives.
-- Include a unique sid.
-- Include rev:1.
-- The rule must be syntactically valid Suricata 8 syntax.
+Target environment:
+- source IP: 127.0.0.1
+- destination IP: 127.0.0.1
+- destination HTTP port: 8080
 
-IMPORTANT:
-Return ONLY the Suricata rule.
-Do not provide explanations.
-Do not provide a rationale.
-Do not use Markdown.
-Do not use code fences.
+Supported HTTP buffers for this project:
+- http.uri
+- http.request_body
+- http.method
+- http.header
+
+STRICT RULES:
+
+- NEVER use http.query.
+- NEVER invent HTTP keywords.
+- NEVER use an HTTP keyword that is not listed above.
+- For query-string or URL matching, use http.uri.
+- For POST/request-body matching, use http.request_body.
+- For HTTP method matching, use http.method.
+- For HTTP header matching, use http.header.
+- Do not use obsolete http_query:1 syntax.
+
+Rule requirements:
+- exactly one rule
+- exactly one physical line
+- begin with alert http
+- contain msg
+- contain sid
+- contain rev
+- valid Suricata 8.0.3 syntax
+- no Markdown
+- no code fence
+- no explanation
+- no multiple rules
+- detect the malicious characteristic
+- do not copy the entire request unless necessary
+- avoid generic benign matches
+- account for URL encoding when appropriate
+
+Return ONLY the rule.
 """
 
 
@@ -75,6 +96,7 @@ class LLMClient:
         self.api_key = (
             api_key
             or os.getenv("LLM_API_KEY")
+            or ""
         )
 
         self.model = (
@@ -86,11 +108,6 @@ class LLMClient:
         self.max_completion_tokens = max_completion_tokens
         self.reasoning_effort = reasoning_effort
         self.timeout = timeout
-
-        if not self.api_key:
-            raise RuntimeError(
-                "LLM_API_KEY is not configured."
-            )
 
         if not self.model:
             raise RuntimeError(
@@ -136,16 +153,17 @@ class LLMClient:
 
             try:
 
+                headers = {
+                    "Content-Type": "application/json",
+                }
+
+                if self.api_key:
+                    headers["Authorization"] = f"Bearer {self.api_key}"
+
                 response = requests.post(
                     url,
 
-                    headers={
-                        "Authorization":
-                            f"Bearer {self.api_key}",
-
-                        "Content-Type":
-                            "application/json",
-                    },
+                    headers=headers,
 
                     json={
                         "model": self.model,
@@ -246,8 +264,7 @@ class LLMClient:
                 if code in self._FATAL_CODES:
 
                     raise RuntimeError(
-                        "Groq/OpenAI-compatible API "
-                        f"fatal error [{code}]: "
+                        f"LLM API fatal error [{code}]: "
                         f"{message}"
                     )
 
@@ -469,124 +486,121 @@ class LLMClient:
         if not text:
             return None
 
-
         text = str(text).strip()
 
+        # Normalize line endings.
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
 
-        # ----------------------------------------------------
-        # Normalize common model formatting
-        # ----------------------------------------------------
-
-        text = text.replace(
-            "\r\n",
-            "\n",
-        )
-
-        text = text.replace(
-            "\r",
-            "\n",
-        )
-
-
-        # ----------------------------------------------------
-        # 1. Extract fenced code blocks
-        # ----------------------------------------------------
-
-        blocks = re.findall(
-            r"```(?:suricata|snort|text)?\s*"
-            r"(.*?)```",
-
+        # Reconstruct rules split using backslash-newline.
+        text = re.sub(
+            r"\\\s*\n\s*",
+            " ",
             text,
-
-            flags=(
-                re.IGNORECASE
-                | re.DOTALL
-            ),
         )
-
 
         candidates = []
 
-
-        # Prefer fenced blocks.
-        for block in blocks:
-
-            candidates.extend(
-                block.splitlines()
-            )
-
-
-        # Also inspect the entire response.
-        candidates.extend(
-            text.splitlines()
+        # Markdown fenced code blocks.
+        blocks = re.findall(
+            r"```(?:suricata|snort|text|rule)?\s*(.*?)```",
+            text,
+            flags=re.IGNORECASE | re.DOTALL,
         )
 
+        candidates.extend(blocks)
 
-        # ----------------------------------------------------
-        # 2. Inspect every line
-        # ----------------------------------------------------
+        # Entire response.
+        candidates.append(text)
 
-        for line in candidates:
+        # Individual lines.
+        candidates.extend(text.splitlines())
 
-            line = line.strip()
+        for candidate in candidates:
 
+            candidate = candidate.strip()
 
-            if not line:
+            if not candidate:
                 continue
 
-
-            # Remove Markdown bullets.
-            line = re.sub(
-                r"^(?:[-*•])\s+",
-                "",
-                line,
-            )
-
-
-            # Remove numbered bullets.
-            line = re.sub(
-                r"^\d+[.)]\s+",
-                "",
-                line,
-            )
-
-
-            # Remove common labels.
-            line = re.sub(
-                r"^(?:suricata\s+rule|"
-                r"rule)\s*:\s*",
-                "",
-                line,
-                flags=re.IGNORECASE,
-            )
-
-
-            # ------------------------------------------------
-            # Valid Suricata action
-            # ------------------------------------------------
-
-            if re.match(
-                r"^(alert|drop|reject|pass|log)"
+            candidate = re.sub(
                 r"\s+",
-                line,
+                " ",
+                candidate,
+            ).strip()
+
+            # Find Suricata action.
+            match = re.search(
+                r"\b(alert|drop|reject|pass|log)\s+",
+                candidate,
                 flags=re.IGNORECASE,
-            ):
+            )
 
-                # A Suricata rule must have an action,
-                # header and option section.
-                #
-                # We deliberately do NOT attempt to fully
-                # validate syntax here. That is the job of
-                # validator.py / Suricata itself.
+            if not match:
+                continue
 
-                if "(" in line and ")" in line:
+            rule = candidate[match.start():].strip()
 
-                    return line.strip()
+            open_paren = rule.find("(")
 
+            if open_paren == -1:
+                continue
 
-        # ----------------------------------------------------
-        # Nothing could be extracted
-        # ----------------------------------------------------
+            # Find matching closing parenthesis.
+            depth = 0
+            close_paren = None
+
+            for i in range(open_paren, len(rule)):
+
+                if rule[i] == "(":
+                    depth += 1
+
+                elif rule[i] == ")":
+                    depth -= 1
+
+                    if depth == 0:
+                        close_paren = i
+                        break
+
+            if close_paren is None:
+                continue
+
+            # Keep only the actual rule.
+            rule = rule[:close_paren + 1].strip()
+
+            # Fix `=` instead of `:` for common options (e.g. sid=123)
+            rule = re.sub(
+                r"\b(msg|sid|rev|content|pcre|classtype|reference|http_buffer)\s*=\s*",
+                r"\1:",
+                rule,
+                flags=re.IGNORECASE,
+            )
+
+            # Fix common LLM formatting error:
+            # sid:123, rev:1
+            rule = re.sub(
+                r"\bsid\s*:\s*(\d+)\s*,\s*",
+                r"sid:\1; ",
+                rule,
+                flags=re.IGNORECASE,
+            )
+
+            # Fix rev immediately before closing parenthesis.
+            rule = re.sub(
+                r"\brev\s*:\s*(\d+)\s*\)",
+                r"rev:\1;)",
+                rule,
+                flags=re.IGNORECASE,
+            )
+
+            rule = re.sub(
+                r"\s+",
+                " ",
+                rule,
+            ).strip()
+
+            print(f"[LLM] Extracted rule: {rule}")
+
+            return rule
 
         print(
             "\n========== UNPARSED LLM RESPONSE =========="
@@ -597,6 +611,5 @@ class LLMClient:
         print(
             "============================================\n"
         )
-
 
         return None

@@ -381,9 +381,8 @@ if not llm_base_url:
 
 if not llm_api_key:
 
-    raise SystemExit(
-        "LLM_API_KEY is not set."
-    )
+    # Fallback for local Ollama usage if not set
+    llm_api_key = ""
 
 
 if not llm_model:
@@ -429,6 +428,7 @@ agent = IDSRuleAgent(
     rag=rag,
     llm=llm,
     suricata="suricata",
+    config="test_suricata.yaml",
     sid_start=9900000,
 )
 

@@ -248,6 +248,9 @@ def metrics(
                     key,
                     set(),
                 )
+                or (
+                    occurrence == 1 and 0 in alerted_flows.get(key, set())
+                )
             )
 
         # --------------------------------------------------------

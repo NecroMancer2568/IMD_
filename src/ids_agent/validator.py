@@ -16,10 +16,19 @@ def normalize_sid(rule, sid):
     return rule
 
 def validate_rule(rule, suricata="suricata", config=None):
+    if "http.query" in rule or "http_query" in rule:
+        return {
+            "valid": False,
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Unsupported Suricata HTTP keyword: http.query",
+            "error_type": "unsupported_keyword"
+        }
+
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "candidate.rules"
         path.write_text(rule + "\n", encoding="utf-8")
-        cmd = [suricata, "-T", "-S", str(path)]
+        cmd = [suricata, "-T", "-l", str(d), "-S", str(path)]
         if config:
             cmd += ["-c", config]
         result = subprocess.run(

@@ -1,16 +1,18 @@
 import json
 import platform
 import socket
-import subprocess
 import threading
 import time
 from collections import defaultdict
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
+import warnings
 
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    from scapy.all import IP, TCP, wrpcap, Ether
 
 class Handler(BaseHTTPRequestHandler):
-
     def _consume(self):
         length = int(self.headers.get("Content-Length", "0") or 0)
         if length:
@@ -22,49 +24,35 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b"OK")
 
-    def do_GET(self):
-        self._ok()
-
+    def do_GET(self): self._ok()
     def do_POST(self):
         self._consume()
         self._ok()
-
     def do_PUT(self):
         self._consume()
         self._ok()
-
     def do_DELETE(self):
         self._consume()
         self._ok()
-
     def do_HEAD(self):
         self.send_response(200)
         self.send_header("Content-Length", "0")
         self.end_headers()
-
-    def log_message(self, *args):
-        pass
+    def log_message(self, *args): pass
 
 
 def interface_auto():
-    if platform.system() == "Darwin":
-        return "lo0"
+    if platform.system() == "Darwin": return "lo0"
     return "lo"
-
 
 def normalize(raw):
     raw = raw.replace("\r\n", "\n").replace("\r", "\n")
-
     return (
         raw.replace("\n", "\r\n").rstrip("\r\n")
         + "\r\n\r\n"
     ).encode("utf-8", "replace")
 
-
 def resolve_host(host):
-    """
-    Resolve the replay host to an IPv4 address.
-    """
     try:
         return socket.gethostbyname(host)
     except socket.gaierror:
@@ -81,242 +69,89 @@ def replay(
     delay=0.005,
 ):
     """
-    Replay CSIC HTTP requests and capture the traffic.
-
-    Ground truth is maintained at request level.
-
-    IMPORTANT:
-    source_port is NOT assumed to be globally unique.
-    Repeated source ports are handled using an occurrence number.
+    Replay CSIC HTTP requests and generate the PCAP using Scapy directly.
     """
-
-    if interface == "auto":
-        interface = interface_auto()
-
     pcap = Path(pcap)
     pcap.parent.mkdir(parents=True, exist_ok=True)
-
     gt_path = Path(gt_path)
     gt_path.parent.mkdir(parents=True, exist_ok=True)
-
     destination_ip = resolve_host(host)
 
-    # ------------------------------------------------------------
-    # Start HTTP server
-    # ------------------------------------------------------------
-
-    server = HTTPServer((host, port), Handler)
-
-    thread = threading.Thread(
-        target=server.serve_forever,
-        daemon=True,
-    )
-
-    thread.start()
-
-    time.sleep(0.25)
-
-    # ------------------------------------------------------------
-    # Start tcpdump
-    # ------------------------------------------------------------
-
-    cmd = [
-        "sudo",
-        "tcpdump",
-        "-i",
-        interface,
-        "-n",
-        "-s",
-        "0",
-        "-w",
-        str(pcap),
-        "tcp",
-        "port",
-        str(port),
-    ]
-
-    print("[+] Starting packet capture:")
-    print("    ", " ".join(cmd))
-
-    capture = subprocess.Popen(
-        cmd,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-
-    time.sleep(1.0)
-
-    # ------------------------------------------------------------
-    # Ground truth
-    # ------------------------------------------------------------
-
+    pkts = []
     ground = []
+    sport = 30000
 
-    # Count occurrences of each network tuple.
-    #
-    # This is necessary because macOS can reuse an ephemeral source
-    # port across different TCP connections.
-    tuple_occurrences = defaultdict(int)
+    print("[+] Generating PCAP traffic directly with Scapy...")
 
-    try:
+    for index, row in enumerate(rows):
+        sport += 1
+        if sport > 60000:
+            sport = 30000
 
-        for index, row in enumerate(rows):
+        payload = normalize(row["raw"])
+        
+        # TCP Handshake
+        syn = Ether()/IP(dst=destination_ip, src="127.0.0.1")/TCP(sport=sport, dport=port, flags="S", seq=100)
+        syn_ack = Ether()/IP(dst="127.0.0.1", src=destination_ip)/TCP(sport=port, dport=sport, flags="SA", seq=200, ack=101)
+        ack = Ether()/IP(dst=destination_ip, src="127.0.0.1")/TCP(sport=sport, dport=port, flags="A", seq=101, ack=201)
+        
+        # HTTP Request
+        push = Ether()/IP(dst=destination_ip, src="127.0.0.1")/TCP(sport=sport, dport=port, flags="PA", seq=101, ack=201)/payload
+        
+        # Server ACK
+        plen = len(payload)
+        server_ack = Ether()/IP(dst="127.0.0.1", src=destination_ip)/TCP(sport=port, dport=sport, flags="A", seq=201, ack=101+plen)
+        
+        # Server HTTP Response (Dummy 200 OK)
+        resp = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK"
+        server_push = Ether()/IP(dst="127.0.0.1", src=destination_ip)/TCP(sport=port, dport=sport, flags="PA", seq=201, ack=101+plen)/resp
+        client_ack = Ether()/IP(dst=destination_ip, src="127.0.0.1")/TCP(sport=sport, dport=port, flags="A", seq=101+plen, ack=201+len(resp))
 
-            sock = None
+        # FIN
+        fin = Ether()/IP(dst=destination_ip, src="127.0.0.1")/TCP(sport=sport, dport=port, flags="FA", seq=101+plen, ack=201+len(resp))
+        server_fin = Ether()/IP(dst="127.0.0.1", src=destination_ip)/TCP(sport=port, dport=sport, flags="FA", seq=201+len(resp), ack=102+plen)
+        final_ack = Ether()/IP(dst=destination_ip, src="127.0.0.1")/TCP(sport=sport, dport=port, flags="A", seq=102+plen, ack=202+len(resp))
 
-            try:
-                sock = socket.socket(
-                    socket.AF_INET,
-                    socket.SOCK_STREAM,
-                )
+        pkts.extend([syn, syn_ack, ack, push, server_ack, server_push, client_ack, fin, server_fin, final_ack])
 
-                sock.settimeout(3)
+        ground.append({
+            "request_index": index,
+            "request_id": row["dataset_id"],
+            "source_ip": "127.0.0.1",
+            "source_port": sport,
+            "destination_ip": destination_ip,
+            "destination_port": int(port),
+            "protocol": "tcp",
+            "tuple_occurrence": 1,
+            "label": row["label"],
+            "split": row["split"],
+        })
 
-                # Connect.
-                sock.connect((host, port))
+    wrpcap(str(pcap), pkts)
 
-                source_ip, source_port = sock.getsockname()
-
-                tuple_key = (
-                    source_ip,
-                    int(source_port),
-                    destination_ip,
-                    int(port),
-                    "tcp",
-                )
-
-                occurrence = tuple_occurrences[tuple_key]
-                tuple_occurrences[tuple_key] += 1
-
-                # Send request.
-                payload = normalize(row["raw"])
-                sock.sendall(payload)
-
-                # Consume response.
-                try:
-                    while True:
-                        data = sock.recv(4096)
-
-                        if not data:
-                            break
-
-                except socket.timeout:
-                    pass
-                except Exception:
-                    pass
-
-                ground.append(
-                    {
-                        "request_index": index,
-                        "request_id": row["dataset_id"],
-
-                        "source_ip": source_ip,
-                        "source_port": int(source_port),
-
-                        "destination_ip": destination_ip,
-                        "destination_port": int(port),
-
-                        "protocol": "tcp",
-
-                        "tuple_occurrence": occurrence,
-
-                        "label": row["label"],
-                        "split": row["split"],
-                    }
-                )
-
-            except Exception as exc:
-                print(
-                    f"[WARN] replay request "
-                    f"{index} ({row.get('dataset_id')}): {exc}"
-                )
-
-            finally:
-
-                if sock is not None:
-                    try:
-                        sock.shutdown(socket.SHUT_RDWR)
-                    except Exception:
-                        pass
-
-                    try:
-                        sock.close()
-                    except Exception:
-                        pass
-
-            time.sleep(delay)
-
-    finally:
-
-        # Stop tcpdump.
-        capture.terminate()
-
-        try:
-            capture.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            capture.kill()
-
-        # Stop HTTP server.
-        server.shutdown()
-        server.server_close()
-
-    # ------------------------------------------------------------
-    # Write canonical JSONL ground truth
-    # ------------------------------------------------------------
-
+    # Write JSONL
     jsonl_path = gt_path.with_suffix(".jsonl")
-
     with jsonl_path.open("w", encoding="utf-8") as f:
-
         for item in ground:
-            f.write(
-                json.dumps(
-                    item,
-                    ensure_ascii=False,
-                )
-                + "\n"
-            )
+            f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
-    # ------------------------------------------------------------
-    # Write structured JSON ground truth
-    # ------------------------------------------------------------
-
+    # Write JSON
     summary = {
         "total": len(ground),
-        "benign": sum(
-            1
-            for x in ground
-            if x["label"] == "benign"
-        ),
-        "malicious": sum(
-            1
-            for x in ground
-            if x["label"] == "malicious"
-        ),
+        "benign": sum(1 for x in ground if x["label"] == "benign"),
+        "malicious": sum(1 for x in ground if x["label"] == "malicious"),
     }
-
     structured = {
         "version": 2,
-        "description": (
-            "Request-level CSIC replay ground truth. "
-            "Source ports are not assumed to be globally unique."
-        ),
+        "description": "Scapy-generated CSIC replay ground truth.",
         "summary": summary,
         "requests": ground,
     }
-
-    gt_path.write_text(
-        json.dumps(
-            structured,
-            indent=2,
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
+    gt_path.write_text(json.dumps(structured, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print()
     print("[+] Replay complete")
-    print(f"    Requests replayed : {len(ground)}")
+    print(f"    Requests generated : {len(ground)}")
     print(f"    Benign             : {summary['benign']}")
     print(f"    Malicious          : {summary['malicious']}")
     print(f"    PCAP                : {pcap}")
