@@ -14,6 +14,12 @@ data/csic2010/
 data/processed/*
 !data/processed/manifests/
 !data/processed/manifests/**
+!data/processed/research_v1/
+data/processed/research_v1/*
+!data/processed/research_v1/manifests/
+!data/processed/research_v1/manifests/**
+!data/processed/research_v1/reports/
+!data/processed/research_v1/reports/**
 data/rules/
 
 # Outputs, Logs, and PCAPs

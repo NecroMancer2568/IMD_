@@ -1,0 +1,51 @@
+dataset:
+  random_seed: 42
+  attack_seed_partition: 0.60
+  attack_feedback_partition: 0.20
+  attack_holdout_partition: 0.20
+  source_dir: data/csic2010
+
+mutation:
+  enabled: true
+  max_mutations_per_parent: 5
+  max_composition_depth: 2
+  random_seed: 42
+  deduplicate: true
+  require_semantic_validation: true
+
+  attack:
+    enabled: true
+    include_operators:
+      - case_variation_sql
+      - case_variation_header
+      - url_encoding_unreserved
+      - url_encoding_hex_case
+      - whitespace_inline_space
+      - whitespace_tab_newline
+      - comment_inline_sql
+      - param_reorder_independent
+
+  benign_nearmiss:
+    enabled: true
+    include_operators:
+      - benign_nearmiss_token_overlap
+
+  rule_conditioning:
+    enabled: true
+    supported_buffers:
+      - http.uri
+      - http.uri.raw
+      - http.request_body
+      - http.header
+      - http.method
+
+suricata:
+  binary: suricata
+  expected_version: "Suricata 8.0.7 RELEASE"
+  target_rule_version: "8.0.3"
+  config: null
+
+output:
+  root: data/processed/research_v1
+  mutations_dir: data/processed/research_v1/mutations
+  reports_dir: data/processed/research_v1/reports

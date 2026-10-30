@@ -1,0 +1,22 @@
+{
+  "total_anomalous_groups": 1362,
+  "group_size_min": 1,
+  "group_size_max": 36000,
+  "group_size_avg": 71.16,
+  "groups_per_partition": {
+    "attack_seed": 818,
+    "attack_feedback": 273,
+    "attack_holdout": 271
+  },
+  "near_duplicate_audit": {
+    "status": "COMPLETED",
+    "cross_partition_exact_payload_matches": 0,
+    "cross_partition_exact_payload_rate": 0.0,
+    "high_jaccard_similarity_pairs_in_sample": 0,
+    "sample_size_audited": 500,
+    "exact_payload_leakage_examples": [],
+    "high_similarity_examples": [],
+    "ambiguous_family_other_anomalous_count": 20781,
+    "audit_assessment": "Template grouping successfully isolates endpoint-parameter combinations. However, generic attack vectors (e.g. standard SQL tautologies or generic XSS strings) are injected across multiple distinct endpoints in CSIC. Future model evaluation must evaluate on unseen mutation categories (Question B) in addition to template holdouts (Question A)."
+  }
+}

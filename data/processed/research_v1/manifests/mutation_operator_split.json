@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "description": "Operator-family separation for testing generalization to unseen mutations (Question B).",
+  "operator_partitions": {
+    "development": {
+      "description": "Operators used during initial development and rule generation.",
+      "operators": [
+        "case_variation_sql",
+        "case_variation_header",
+        "url_encoding_unreserved",
+        "whitespace_inline_space",
+        "param_reorder_independent"
+      ]
+    },
+    "feedback": {
+      "description": "Operators used during empirical closed-loop rule refinement.",
+      "operators": [
+        "whitespace_tab_newline",
+        "comment_inline_sql",
+        "url_encoding_hex_case",
+        "benign_nearmiss_token_overlap",
+        "combined_dev_depth2"
+      ]
+    },
+    "locked_holdout": {
+      "description": "Unseen mutation operator families strictly reserved for final evaluation. Never exposed to Qwen.",
+      "operators": [
+        "url_double_encoding",
+        "comment_line_sql",
+        "whitespace_null_byte",
+        "combined_unseen_depth2"
+      ]
+    }
+  }
+}

@@ -204,7 +204,7 @@ def replay(
             "protocol": "tcp",
             "tuple_occurrence": 1,  # Kept for backward compatibility; each tuple is strictly unique
             "flow_key": f"{src_ip}:{sport}->{destination_ip}:{dport}/tcp",
-            "label": row.get("label", "unknown"),
+            "label": row.get("label") or row.get("expected_label") or "unknown",
             "split": row.get("split", "unknown"),
             "method": row.get("method", "UNKNOWN"),
             "path": row.get("path", ""),

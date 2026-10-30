@@ -1,0 +1,86 @@
+{
+  "suricata_version_output": "This is Suricata version 8.0.7 RELEASE",
+  "total_test_rules": 12,
+  "fired_count": 10,
+  "findings": [
+    {
+      "sid": 9100001,
+      "msg": "http.uri decoded slash",
+      "rule": "alert http any any -> any any (msg:\"http.uri decoded slash\"; http.uri; content:\"/bar\"; sid:9100001; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100002,
+      "msg": "http.uri raw percent slash (should NOT fire)",
+      "rule": "alert http any any -> any any (msg:\"http.uri raw percent slash (should NOT fire)\"; http.uri; content:\"%2F\"; sid:9100002; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100003,
+      "msg": "http.uri decoded space",
+      "rule": "alert http any any -> any any (msg:\"http.uri decoded space\"; http.uri; content:\"term one\"; sid:9100003; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100004,
+      "msg": "http.uri raw percent space (should NOT fire)",
+      "rule": "alert http any any -> any any (msg:\"http.uri raw percent space (should NOT fire)\"; http.uri; content:\"term%20one\"; sid:9100004; rev:1;)",
+      "fired": false
+    },
+    {
+      "sid": 9100005,
+      "msg": "http.uri double encoded yields single percent",
+      "rule": "alert http any any -> any any (msg:\"http.uri double encoded yields single percent\"; http.uri; content:\"%2F\"; sid:9100005; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100006,
+      "msg": "http.uri plus sign preserved literally",
+      "rule": "alert http any any -> any any (msg:\"http.uri plus sign preserved literally\"; http.uri; content:\"hello+world\"; sid:9100006; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100007,
+      "msg": "http.uri.raw retains percent slash",
+      "rule": "alert http any any -> any any (msg:\"http.uri.raw retains percent slash\"; http.uri.raw; content:\"%2F\"; sid:9100007; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100008,
+      "msg": "http.uri.raw retains double encoded",
+      "rule": "alert http any any -> any any (msg:\"http.uri.raw retains double encoded\"; http.uri.raw; content:\"%252F\"; sid:9100008; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100009,
+      "msg": "http.request_body matches raw encoded bytes",
+      "rule": "alert http any any -> any any (msg:\"http.request_body matches raw encoded bytes\"; http.request_body; content:\"DROP%20TABLE\"; sid:9100009; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100010,
+      "msg": "http.request_body does NOT auto-decode space (should NOT fire)",
+      "rule": "alert http any any -> any any (msg:\"http.request_body does NOT auto-decode space (should NOT fire)\"; http.request_body; content:\"DROP TABLE\"; sid:9100010; rev:1;)",
+      "fired": false
+    },
+    {
+      "sid": 9100011,
+      "msg": "http.header matches custom header",
+      "rule": "alert http any any -> any any (msg:\"http.header matches custom header\"; http.header; content:\"X-Forwarded-For: 10.10.10.10\"; sid:9100011; rev:1;)",
+      "fired": true
+    },
+    {
+      "sid": 9100012,
+      "msg": "http.method matches HEAD",
+      "rule": "alert http any any -> any any (msg:\"http.method matches HEAD\"; http.method; content:\"HEAD\"; sid:9100012; rev:1;)",
+      "fired": true
+    }
+  ],
+  "conclusions": {
+    "http.uri": "Suricata normalizes (URL-decodes) percent-encoded bytes (%2F -> /, %20 -> space). Rules using http.uri must search for decoded characters, NOT percent-encoded strings.",
+    "http.uri.raw": "Suricata retains raw wire bytes. Rules searching for raw evasion encodings (%2F, %252F) MUST use http.uri.raw.",
+    "http.request_body": "Suricata inspects raw body bytes without automatic URL-decoding. Form POST bodies retain raw encoding (e.g. DROP%20TABLE).",
+    "http.header": "Suricata normalizes headers, permitting matching of header names and values.",
+    "http.method": "Suricata normalizes HTTP methods into uppercase text buffer."
+  }
+}

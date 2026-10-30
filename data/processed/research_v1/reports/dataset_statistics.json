@@ -1,0 +1,25 @@
+{
+  "total_requests": 97065,
+  "partition_counts": {
+    "attack_seed": 14388,
+    "attack_feedback": 6473,
+    "attack_holdout": 4204,
+    "benign_dev": 36000,
+    "benign_holdout": 36000
+  },
+  "family_breakdown": {
+    "attack_feedback::other_anomalous": 5550,
+    "attack_feedback::sql_injection": 883,
+    "attack_feedback::xss": 40,
+    "attack_holdout::other_anomalous": 3457,
+    "attack_holdout::sql_injection": 708,
+    "attack_holdout::xss": 39,
+    "attack_seed::other_anomalous": 11774,
+    "attack_seed::sql_injection": 2497,
+    "attack_seed::xss": 117,
+    "benign_dev::benign": 36000,
+    "benign_holdout::benign": 36000
+  },
+  "anomalous_total": 25065,
+  "benign_total": 72000
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "description": "Group-wise research dataset partition split for CSIC-2010.",
+  "random_seed": 42,
+  "partitions_summary": {
+    "attack_seed": 14388,
+    "attack_feedback": 6473,
+    "attack_holdout": 4204,
+    "benign_dev": 36000,
+    "benign_holdout": 36000
+  },
+  "source_files": {
+    "normalTrafficTraining.txt": {
+      "size": 20640988,
+      "sha256": "d3344377d4721b03b906ca232ab44bfd81b9c1356f967ec9d348532ec420f000"
+    },
+    "normalTrafficTest.txt": {
+      "size": 20599204,
+      "sha256": "f4526669566789be7fd99f79e1bc2989ab39e74ab7ed5d667621fe23dce4ea6f"
+    },
+    "anomalousTrafficTest.txt": {
+      "size": 16090299,
+      "sha256": "ec77d784966896330869c5b596ede6a716101c14b5f139144915bb10822a03e1"
+    }
+  },
+  "partitions_files": {
+    "attack_seed.jsonl": {
+      "path": "partitions/attack_seed.jsonl",
+      "records_count": 14388,
+      "size_bytes": 27235394,
+      "sha256": "f574de4d94dfe9dbdc22e600a32bd82e4bf475ef15a6ac29909859abbf128a76"
+    },
+    "attack_feedback.jsonl": {
+      "path": "partitions/attack_feedback.jsonl",
+      "records_count": 6473,
+      "size_bytes": 11591434,
+      "sha256": "126a3120d1418430dbac43c2c565e9c6a8656611f9f6f555ee0be24a59774693"
+    },
+    "attack_holdout.jsonl": {
+      "path": "partitions/attack_holdout.jsonl",
+      "records_count": 4204,
+      "size_bytes": 8043888,
+      "sha256": "cde227d18fae330519c9eeb7bb987a22f3f41cef4b73f53930c2dbfcb19686e2"
+    },
+    "benign_dev.jsonl": {
+      "path": "partitions/benign_dev.jsonl",
+      "records_count": 36000,
+      "size_bytes": 60683250,
+      "sha256": "299a37840ff263279b0bbb7b1f3a9cf6c7001ab078b507cd2eb6411be6c8113d"
+    },
+    "benign_holdout.jsonl": {
+      "path": "partitions/benign_holdout.jsonl",
+      "records_count": 36000,
+      "size_bytes": 60783010,
+      "sha256": "bd77736f2ea964d5730b78f850e5532e90c0410cc2842b67f7cc391db90f6bd0"
+    }
+  }
+}

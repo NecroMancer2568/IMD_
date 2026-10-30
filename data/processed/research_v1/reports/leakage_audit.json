@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "id_disjointness": true,
+  "group_disjointness": true,
+  "attack_seed_ids_count": 14388,
+  "attack_feedback_ids_count": 6473,
+  "attack_holdout_ids_count": 4204,
+  "benign_dev_ids_count": 36000,
+  "benign_holdout_ids_count": 36000
+}

@@ -1,0 +1,36 @@
+{
+  "random_seed": 42,
+  "rule_conditioned": false,
+  "candidate_rule": null,
+  "attack_dev_summary": {
+    "generated_candidates": 334,
+    "unique_retained": 334,
+    "duplicates_suppressed": 0,
+    "verified_equivalent_count": 334,
+    "conditionally_verified_count": 0,
+    "requires_manual_review_count": 0,
+    "rejected_count": 0,
+    "rule_conditioned": false,
+    "candidate_rule_sid": null
+  },
+  "benign_nearmiss_summary": {
+    "generated_candidates": 50,
+    "unique_retained": 50,
+    "duplicates_suppressed": 0,
+    "verified_equivalent_count": 50,
+    "rejected_count": 0,
+    "candidate_rule_sid": null
+  },
+  "locked_holdout_summary": {
+    "generated_candidates": 99,
+    "unique_retained": 99,
+    "duplicates_suppressed": 0,
+    "verified_equivalent_count": 0,
+    "conditionally_verified_count": 49,
+    "requires_manual_review_count": 50,
+    "rejected_count": 0,
+    "rule_conditioned": false,
+    "candidate_rule_sid": null
+  },
+  "total_mutations_generated": 483
+}
