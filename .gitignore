@@ -11,14 +11,19 @@ __pycache__/
 
 # Datasets and Large Files
 data/csic2010/
-data/processed/
+data/processed/*
+!data/processed/manifests/
+!data/processed/manifests/**
 data/rules/
 
 # Outputs, Logs, and PCAPs
-results/
+results/*
+!results/manifests/
+!results/manifests/**
 *.pcap
 *.index
 *.jsonl
+!data/processed/manifests/*.jsonl
 
 # Suricata & OS
 eve.json

@@ -1,0 +1,144 @@
+{
+  "manifest_schema_version": "1.0",
+  "project": {
+    "repository": "NecroMancer2568/IMD_",
+    "baseline_branch": "qwen4b-baseline",
+    "baseline_commit_sha": "47ac2631b948a451e927c12b9b7e4d89f9e7c7ce",
+    "working_branch": "phase1-evaluation-hardening",
+    "title": "Mutation-Guided, Suricata-Aware and Regression-Safe Refinement of LLM-Generated IDS Rules"
+  },
+  "llm_configuration": {
+    "target_model_name": "Qwen 4B (Zero-Shot + RAG Baseline)",
+    "model_env_var": "LLM_MODEL",
+    "provider_type": "OpenAI-compatible chat completions (/chat/completions)",
+    "base_url_env_var": "LLM_BASE_URL",
+    "default_base_url": "https://api.openai.com/v1",
+    "temperature": 0.1,
+    "max_tokens_yaml": 1800,
+    "max_tokens_client_default": 1024,
+    "reasoning_effort": "low",
+    "timeout_seconds": 120,
+    "system_prompt": "You are an expert Suricata 8.0.3 rule-generation engine.\nGenerate EXACTLY ONE valid Suricata 8.0.3 HTTP detection rule.\nTarget environment: source IP: 127.0.0.1, destination IP: 127.0.0.1, destination HTTP port: 8080.\nSupported HTTP buffers: http.uri, http.request_body, http.method, http.header.",
+    "supported_http_buffers": [
+      "http.uri",
+      "http.request_body",
+      "http.method",
+      "http.header"
+    ],
+    "prohibited_keywords": [
+      "http.query",
+      "http_query",
+      "key",
+      "port (as option)"
+    ]
+  },
+  "rag_configuration": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "dense_fallback": "sklearn TfidfVectorizer(ngram_range=(1,2))",
+    "bm25_parameters": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "retrieval_limits": {
+      "top_k_bm25": 20,
+      "top_k_dense": 20,
+      "top_k_final": 5,
+      "rrf_k": 60
+    },
+    "corpus": {
+      "public_rules_path": "data/rules/suricata.rules",
+      "public_rules_size_bytes": 45609358,
+      "public_rules_sha256": "47fbbf360be3dbca648093a581ec995a0dc1676b65614670115b4ab95509fe6e"
+    }
+  },
+  "suricata_environment": {
+    "baseline_target_suricata_version": "8.0.3",
+    "installed_suricata_version": "Suricata 8.0.7 RELEASE",
+    "rule_validation_command": ["suricata", "-T", "-l", "<temp_dir>", "-S", "<candidate.rules>"],
+    "evaluation_command": ["suricata", "-r", "<pcap>", "-l", "<output_dir>", "-S", "<rules>", "-k", "none"],
+    "configuration_files": [
+      "test_suricata.yaml",
+      "test_suricata_eve.yaml"
+    ],
+    "home_net_default": "[127.0.0.1]",
+    "http_ports_default": "80,8080"
+  },
+  "pcap_generation": {
+    "method": "Scapy-based native Python TCP stream synthesis",
+    "baseline_replay_flaw": "Ports wrapped at 60000 without IP variation; hardcoded tuple_occurrence=1 mismatched evaluator tuple_counts index (0); ambiguous occurrence reconstruction",
+    "corrected_replay": "Unique 5-tuple allocation across 127.0.0.0/8 loopback network; guaranteed unique flow keys; explicit tuple collision check; explicit capacity check",
+    "handshake_packets_per_request": 10
+  },
+  "dataset_configuration": {
+    "dataset_name": "CSIC-2010 HTTP Dataset",
+    "source_files": {
+      "normalTrafficTraining.txt": {
+        "label": "benign",
+        "official_split": "train",
+        "requests_count": 36000,
+        "size_bytes": 20640988,
+        "sha256": "d3344377d4721b03b906ca232ab44bfd81b9c1356f967ec9d348532ec420f000"
+      },
+      "normalTrafficTest.txt": {
+        "label": "benign",
+        "official_split": "test",
+        "requests_count": 36000,
+        "size_bytes": 20599204,
+        "sha256": "f4526669566789be7fd99f79e1bc2989ab39e74ab7ed5d667621fe23dce4ea6f"
+      },
+      "anomalousTrafficTest.txt": {
+        "label": "malicious",
+        "official_split": "test",
+        "requests_count": 25065,
+        "size_bytes": 16090299,
+        "sha256": "ec77d784966896330869c5b596ede6a716101c14b5f139144915bb10822a03e1"
+      }
+    },
+    "total_valid_requests": 97065,
+    "preprocessing": {
+      "request_start_regex": "^(?:GET|POST|PUT|DELETE|HEAD|OPTIONS|PATCH)\\s+\\S+\\s+HTTP/\\d(?:\\.\\d)?\\s*$",
+      "normalization": "CRLF (\\r\\n\\r\\n) termination",
+      "malformed_handling": "Requests with UNKNOWN method discarded"
+    }
+  },
+  "agent_parameters": {
+    "max_iterations": 3,
+    "sid_start": 9900000,
+    "baseline_stopping_condition": "Stops on alerts_detected (alerts > 0) or iteration == (iterations - 1)",
+    "corrected_stopping_condition": "Stops only on clean_detection (TP > 0, FP == 0, F1 >= 0.95) or iteration == (iterations - 1); selects candidate with best F1 across all iterations"
+  },
+  "archived_baseline_results": {
+    "source_file": "results/archive/qwen4b_fixed_pcap/diagnostic_report.txt",
+    "evaluated_split": "test",
+    "agent_limit": 5,
+    "total_ground_truth_requests": 500,
+    "final_rules_count": 5,
+    "final_rule_sids": [9900003, 9900006, 9900007, 9900012, 9900014],
+    "total_eve_alerts": 40,
+    "alerts_by_sid": {
+      "9900012": 36,
+      "9900014": 4
+    },
+    "original_evaluator_metrics": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 500,
+      "fn": 500,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "f1": 0.0,
+      "note": "Evaluator bug: occurrence index mismatch (tuple_occurrence=1 in replay vs occurrence=0 in evaluator)"
+    },
+    "independent_recalculation_metrics": {
+      "tp": 26,
+      "fp": 14,
+      "tn": 486,
+      "fn": 474,
+      "precision": 0.65,
+      "recall": 0.052,
+      "fpr": 0.028,
+      "f1": 0.096
+    }
+  }
+}
