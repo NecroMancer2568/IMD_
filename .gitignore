@@ -26,6 +26,10 @@ data/rules/
 results/*
 !results/manifests/
 !results/manifests/**
+!results/research_v1/
+results/research_v1/*
+!results/research_v1/reports/
+!results/research_v1/reports/**
 *.pcap
 *.index
 *.jsonl

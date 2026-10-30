@@ -163,8 +163,92 @@ python scripts/export_mutations_pcap.py \
 
 ### 6. Run Test Suite
 
-Run the full automated test suite (dataset grouping, leakage audits, operator semantics, rule-conditioning, and engine integration):
+Run the full automated test suite (dataset grouping, leakage audits, operator semantics, rule-conditioning, counterexample extraction, acceptance gates, and engine integration):
 
 ```bash
 pytest -v
+```
+
+---
+
+## Phase 4 & 5: Counterexample-Guided Refinement & Regression-Aware Acceptance
+
+Implements the central research contribution: closed-loop refinement using verified counterexamples (missed attack variations & benign false alarms) and multi-stage regression-aware acceptance.
+
+### 1. Counterexample Discovery
+
+Evaluates a candidate Suricata rule against traffic and extracts missed attack variants (FN), benign false positives (FP), and successful detection anchors (TP):
+
+```bash
+python scripts/discover_counterexamples.py \
+  --rule 'alert http any any -> any any (msg:"Candidate Rule"; http.uri; content:"/tienda1/"; sid:9900001; rev:1;)' \
+  --requests results/research_v1/experiments/experiment_discovery_gt.json \
+  --pcap results/research_v1/experiments/experiment_discovery.pcap \
+  --output-dir results/research_v1/counterexamples
+```
+
+### 2. Counterexample Diagnosis & Analysis
+
+Diagnoses root-cause failure modes against Suricata HTTP buffer semantics (buffer mismatch, normalization mismatch, casing, whitespace/comments, overly broad content):
+
+```bash
+python scripts/analyze_counterexamples.py \
+  --rule 'alert http any any -> any any (msg:"Candidate Rule"; http.uri; content:"/tienda1/"; sid:9900001; rev:1;)' \
+  --input-dir results/research_v1/counterexamples \
+  --output results/research_v1/reports/counterexample_analysis.json
+```
+
+### 3. Evaluate Candidate Rule
+
+Evaluates candidate rules with request-level confusion matrix attribution:
+
+```bash
+python scripts/evaluate_candidate.py \
+  --rule 'alert http any any -> any any (msg:"Candidate Rule"; http.uri; content:"/tienda1/"; sid:9900001; rev:1;)' \
+  --pcap results/research_v1/experiments/experiment_acceptance.pcap \
+  --requests results/research_v1/experiments/experiment_acceptance_gt.json \
+  --output results/research_v1/reports/candidate_eval.json
+```
+
+### 4. Regression-Aware Candidate Acceptance
+
+Evaluates candidate metrics against parent incumbent metrics through multi-stage acceptance gates:
+
+```bash
+python scripts/accept_candidate.py \
+  --candidate-rule 'alert http any any -> any any (msg:"Refined Rule"; http.uri; content:"admin"; nocase; sid:9900002; rev:2;)' \
+  --candidate-metrics results/research_v1/reports/candidate_eval.json \
+  --parent-rule 'alert http any any -> any any (msg:"Parent Rule"; http.uri; content:"/tienda1/"; sid:9900001; rev:1;)' \
+  --max-fpr 0.05 \
+  --max-regression-rate 0.05
+```
+
+### 5. Run Single Seed Refinement
+
+Executes closed-loop refinement across E0-E5 experimental modes:
+
+```bash
+python scripts/run_refinement.py --mode E5 --seed-index 0 --max-iterations 3
+```
+
+### 6. Run Comparative Refinement Experiments (E0 – E5)
+
+Executes comparative benchmarking across all six refinement conditions:
+
+```bash
+# Using deterministic local simulation:
+python scripts/run_refinement_experiments.py --mock-llm --seeds-limit 3 --max-iterations 2
+
+# Using live frozen Qwen 4B:
+python scripts/run_refinement_experiments.py --seeds-limit 5 --max-iterations 3
+```
+
+### 7. Run One-Way Final Holdout Evaluation (Post-Development Only)
+
+Executes final evaluation against locked holdout datasets (requires explicit acknowledgement):
+
+```bash
+python scripts/run_final_holdout_evaluation.py \
+  --rules results/research_v1/refinement/accepted_rules/candidate_v1_9900001.rules \
+  --i-understand-this-is-one-time-holdout
 ```

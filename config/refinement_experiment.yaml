@@ -1,0 +1,44 @@
+# Refinement and Regression-Aware Acceptance Experiment Configuration
+# Project: Mutation-Guided, Suricata-Aware and Regression-Safe Refinement of LLM-Generated IDS Rules
+
+llm:
+  frozen: true
+  provider: "openai_compatible"
+  model: "qwen2.5:latest"
+  temperature: 0.1
+  max_completion_tokens: 512
+  max_refinement_iterations: 3
+
+counterexamples:
+  attack_feedback_enabled: true
+  benign_feedback_enabled: true
+  max_attack_examples: 5
+  max_benign_examples: 5
+  max_successful_anchors: 3
+  max_prompt_tokens: 4000
+  deduplicate: true
+
+acceptance:
+  enabled: true
+  max_fpr: 0.05
+  max_regression_rate: 0.05
+  min_detection_improvement: 0.0
+  require_suricata_validation: true
+  require_complete_evaluation: true
+  preserve_incumbent_on_failure: true
+
+evaluation:
+  suricata_version: "8.0.7"
+  suricata_binary: "suricata"
+  development_feedback_partition: "data/processed/research_v1/partitions/attack_feedback_discovery.jsonl"
+  development_acceptance_partition: "data/processed/research_v1/partitions/attack_feedback_acceptance.jsonl"
+  benign_feedback_partition: "data/processed/research_v1/partitions/benign_dev_discovery.jsonl"
+  benign_acceptance_partition: "data/processed/research_v1/partitions/benign_dev_acceptance.jsonl"
+  locked_holdout_access: false
+
+experiment:
+  random_seed: 42
+  max_seeds: 20
+  max_llm_calls_per_seed: 10
+  save_all_candidates: true
+  output_root: "results/research_v1"

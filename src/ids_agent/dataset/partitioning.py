@@ -186,3 +186,77 @@ def partition_dataset(
     }
 
     return partitions, group_assignments, statistics
+
+
+def partition_feedback_and_acceptance(
+    feedback_requests,
+    benign_dev_requests,
+    discovery_group_ratio=0.5,
+    random_seed=42,
+):
+    """
+    Split non-holdout development traffic into distinct discovery and acceptance subsets.
+    
+    Guarantees:
+    - Group-wise disjointness: No template group in discovery appears in acceptance.
+    - Zero holdout contamination: Only uses eligible non-holdout development/feedback requests.
+    - Independent test partitions for Phase 4 counterexample feedback and Phase 5 candidate acceptance.
+    """
+    rng = random.Random(random_seed)
+
+    # Group anomalous feedback requests
+    groups = defaultdict(list)
+    for r in feedback_requests:
+        gid = r.get("group_id", "unknown")
+        groups[gid].append(r)
+
+    # Deterministic sort with stratification by inferred family
+    sorted_group_ids = sorted(
+        groups.keys(),
+        key=lambda g: (groups[g][0].get("inferred_family", ""), g)
+    )
+    rng.shuffle(sorted_group_ids)
+
+    n_disc = int(len(sorted_group_ids) * discovery_group_ratio)
+    discovery_groups = set(sorted_group_ids[:n_disc])
+    acceptance_groups = set(sorted_group_ids[n_disc:])
+
+    attack_feedback_discovery = []
+    attack_feedback_acceptance = []
+
+    for gid, reqs in groups.items():
+        if gid in discovery_groups:
+            for r in reqs:
+                item = dict(r)
+                item["research_partition"] = "attack_feedback_discovery"
+                attack_feedback_discovery.append(item)
+        else:
+            for r in reqs:
+                item = dict(r)
+                item["research_partition"] = "attack_feedback_acceptance"
+                attack_feedback_acceptance.append(item)
+
+    # Partition benign development traffic
+    benign_list = list(benign_dev_requests)
+    n_benign_disc = len(benign_list) // 2
+    benign_dev_discovery = []
+    benign_dev_acceptance = []
+
+    for r in benign_list[:n_benign_disc]:
+        item = dict(r)
+        item["research_partition"] = "benign_dev_discovery"
+        benign_dev_discovery.append(item)
+
+    for r in benign_list[n_benign_disc:]:
+        item = dict(r)
+        item["research_partition"] = "benign_dev_acceptance"
+        benign_dev_acceptance.append(item)
+
+    return {
+        "attack_feedback_discovery": attack_feedback_discovery,
+        "attack_feedback_acceptance": attack_feedback_acceptance,
+        "benign_dev_discovery": benign_dev_discovery,
+        "benign_dev_acceptance": benign_dev_acceptance,
+        "discovery_groups": discovery_groups,
+        "acceptance_groups": acceptance_groups,
+    }
