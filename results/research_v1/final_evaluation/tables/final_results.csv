@@ -1,0 +1,2 @@
+Rule_Set,Holdout_Attack_Requests,Holdout_Benign_Requests,TP,FP,TN,FN,Holdout_Recall_Question_A,Holdout_FPR,Holdout_F1,Holdout_Unseen_MDR_Question_B
+E5_Final_Accepted_Ruleset,100,100,0,3,97,100,0.0,0.03,0.0,0.88

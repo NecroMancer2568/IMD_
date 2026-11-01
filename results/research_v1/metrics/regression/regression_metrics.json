@@ -1,0 +1,200 @@
+{
+  "E0": {
+    "positive_regression_count": 0,
+    "positive_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0,
+      "formula": "Lost_Positives / Protected_Positives_E0"
+    },
+    "positive_retention_rate": {
+      "value": 1.0,
+      "formula": "1 - Positive_Regression_Rate"
+    },
+    "newly_recovered_attacks": 0,
+    "benign_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 150
+    },
+    "regression_across_iterations": [
+      {
+        "iteration": 0,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 1,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 2,
+        "regression_rate": 0.0
+      }
+    ]
+  },
+  "E1": {
+    "positive_regression_count": 0,
+    "positive_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0,
+      "formula": "Lost_Positives / Protected_Positives_E0"
+    },
+    "positive_retention_rate": {
+      "value": 1.0,
+      "formula": "1 - Positive_Regression_Rate"
+    },
+    "newly_recovered_attacks": 0,
+    "benign_regression_rate": {
+      "value": 0.07333333333333333,
+      "numerator": 11,
+      "denominator": 150
+    },
+    "regression_across_iterations": [
+      {
+        "iteration": 0,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 1,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 2,
+        "regression_rate": 0.0
+      }
+    ]
+  },
+  "E2": {
+    "positive_regression_count": 0,
+    "positive_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0,
+      "formula": "Lost_Positives / Protected_Positives_E0"
+    },
+    "positive_retention_rate": {
+      "value": 1.0,
+      "formula": "1 - Positive_Regression_Rate"
+    },
+    "newly_recovered_attacks": 0,
+    "benign_regression_rate": {
+      "value": 0.03333333333333333,
+      "numerator": 5,
+      "denominator": 150
+    },
+    "regression_across_iterations": [
+      {
+        "iteration": 0,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 1,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 2,
+        "regression_rate": 0.0
+      }
+    ]
+  },
+  "E3": {
+    "positive_regression_count": 0,
+    "positive_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0,
+      "formula": "Lost_Positives / Protected_Positives_E0"
+    },
+    "positive_retention_rate": {
+      "value": 1.0,
+      "formula": "1 - Positive_Regression_Rate"
+    },
+    "newly_recovered_attacks": 0,
+    "benign_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 150
+    },
+    "regression_across_iterations": [
+      {
+        "iteration": 0,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 1,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 2,
+        "regression_rate": 0.0
+      }
+    ]
+  },
+  "E4": {
+    "positive_regression_count": 0,
+    "positive_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0,
+      "formula": "Lost_Positives / Protected_Positives_E0"
+    },
+    "positive_retention_rate": {
+      "value": 1.0,
+      "formula": "1 - Positive_Regression_Rate"
+    },
+    "newly_recovered_attacks": 0,
+    "benign_regression_rate": {
+      "value": 0.02,
+      "numerator": 3,
+      "denominator": 150
+    },
+    "regression_across_iterations": [
+      {
+        "iteration": 0,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 1,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 2,
+        "regression_rate": 0.0
+      }
+    ]
+  },
+  "E5": {
+    "positive_regression_count": 0,
+    "positive_regression_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0,
+      "formula": "Lost_Positives / Protected_Positives_E0"
+    },
+    "positive_retention_rate": {
+      "value": 1.0,
+      "formula": "1 - Positive_Regression_Rate"
+    },
+    "newly_recovered_attacks": 0,
+    "benign_regression_rate": {
+      "value": 0.03333333333333333,
+      "numerator": 5,
+      "denominator": 150
+    },
+    "regression_across_iterations": [
+      {
+        "iteration": 0,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 1,
+        "regression_rate": 0.0
+      },
+      {
+        "iteration": 2,
+        "regression_rate": 0.0
+      }
+    ]
+  }
+}

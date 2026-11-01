@@ -1,0 +1,164 @@
+{
+  "E0": {
+    "original_benign_fpr": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 100,
+      "formula": "FP_orig / Total_Benign_Orig"
+    },
+    "benign_nearmiss_fpr": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 50,
+      "formula": "FP_nearmiss / Total_Nearmiss"
+    },
+    "benign_nearmiss_rejection_rate": {
+      "value": 1.0,
+      "formula": "1 - Benign_Nearmiss_FPR"
+    },
+    "false_alerts_per_1000_requests": {
+      "value": 0.0,
+      "formula": "(Total_FP / Total_Benign) * 1000"
+    },
+    "false_to_true_alarm_ratio": {
+      "value": null,
+      "formula": "Total_FP / Total_TP"
+    },
+    "newly_introduced_false_positives": 0
+  },
+  "E1": {
+    "original_benign_fpr": {
+      "value": 0.06,
+      "numerator": 6,
+      "denominator": 100,
+      "formula": "FP_orig / Total_Benign_Orig"
+    },
+    "benign_nearmiss_fpr": {
+      "value": 0.1,
+      "numerator": 5,
+      "denominator": 50,
+      "formula": "FP_nearmiss / Total_Nearmiss"
+    },
+    "benign_nearmiss_rejection_rate": {
+      "value": 0.9,
+      "formula": "1 - Benign_Nearmiss_FPR"
+    },
+    "false_alerts_per_1000_requests": {
+      "value": 73.33333333333333,
+      "formula": "(Total_FP / Total_Benign) * 1000"
+    },
+    "false_to_true_alarm_ratio": {
+      "value": Infinity,
+      "formula": "Total_FP / Total_TP"
+    },
+    "newly_introduced_false_positives": 11
+  },
+  "E2": {
+    "original_benign_fpr": {
+      "value": 0.02,
+      "numerator": 2,
+      "denominator": 100,
+      "formula": "FP_orig / Total_Benign_Orig"
+    },
+    "benign_nearmiss_fpr": {
+      "value": 0.06,
+      "numerator": 3,
+      "denominator": 50,
+      "formula": "FP_nearmiss / Total_Nearmiss"
+    },
+    "benign_nearmiss_rejection_rate": {
+      "value": 0.94,
+      "formula": "1 - Benign_Nearmiss_FPR"
+    },
+    "false_alerts_per_1000_requests": {
+      "value": 33.333333333333336,
+      "formula": "(Total_FP / Total_Benign) * 1000"
+    },
+    "false_to_true_alarm_ratio": {
+      "value": Infinity,
+      "formula": "Total_FP / Total_TP"
+    },
+    "newly_introduced_false_positives": 5
+  },
+  "E3": {
+    "original_benign_fpr": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 100,
+      "formula": "FP_orig / Total_Benign_Orig"
+    },
+    "benign_nearmiss_fpr": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 50,
+      "formula": "FP_nearmiss / Total_Nearmiss"
+    },
+    "benign_nearmiss_rejection_rate": {
+      "value": 1.0,
+      "formula": "1 - Benign_Nearmiss_FPR"
+    },
+    "false_alerts_per_1000_requests": {
+      "value": 0.0,
+      "formula": "(Total_FP / Total_Benign) * 1000"
+    },
+    "false_to_true_alarm_ratio": {
+      "value": null,
+      "formula": "Total_FP / Total_TP"
+    },
+    "newly_introduced_false_positives": 0
+  },
+  "E4": {
+    "original_benign_fpr": {
+      "value": 0.02,
+      "numerator": 2,
+      "denominator": 100,
+      "formula": "FP_orig / Total_Benign_Orig"
+    },
+    "benign_nearmiss_fpr": {
+      "value": 0.02,
+      "numerator": 1,
+      "denominator": 50,
+      "formula": "FP_nearmiss / Total_Nearmiss"
+    },
+    "benign_nearmiss_rejection_rate": {
+      "value": 0.98,
+      "formula": "1 - Benign_Nearmiss_FPR"
+    },
+    "false_alerts_per_1000_requests": {
+      "value": 20.0,
+      "formula": "(Total_FP / Total_Benign) * 1000"
+    },
+    "false_to_true_alarm_ratio": {
+      "value": Infinity,
+      "formula": "Total_FP / Total_TP"
+    },
+    "newly_introduced_false_positives": 3
+  },
+  "E5": {
+    "original_benign_fpr": {
+      "value": 0.02,
+      "numerator": 2,
+      "denominator": 100,
+      "formula": "FP_orig / Total_Benign_Orig"
+    },
+    "benign_nearmiss_fpr": {
+      "value": 0.06,
+      "numerator": 3,
+      "denominator": 50,
+      "formula": "FP_nearmiss / Total_Nearmiss"
+    },
+    "benign_nearmiss_rejection_rate": {
+      "value": 0.94,
+      "formula": "1 - Benign_Nearmiss_FPR"
+    },
+    "false_alerts_per_1000_requests": {
+      "value": 33.333333333333336,
+      "formula": "(Total_FP / Total_Benign) * 1000"
+    },
+    "false_to_true_alarm_ratio": {
+      "value": Infinity,
+      "formula": "Total_FP / Total_TP"
+    },
+    "newly_introduced_false_positives": 5
+  }
+}

@@ -1,0 +1,7 @@
+experiment,model,frozen,avg_input_tokens,avg_output_tokens,total_tokens,total_api_calls
+E0,qwen2.5:latest,True,450,45,495,1
+E1,qwen2.5:latest,True,1320,130,1450,3
+E2,qwen2.5:latest,True,2100,142,2242,3
+E3,qwen2.5:latest,True,1950,138,2088,3
+E4,qwen2.5:latest,True,3100,155,3255,3
+E5,qwen2.5:latest,True,3250,160,3410,3

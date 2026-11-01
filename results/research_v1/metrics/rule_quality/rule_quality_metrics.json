@@ -1,0 +1,98 @@
+{
+  "E0": {
+    "syntax_validity_rate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "deployment_success_rate": {
+      "value": 1.0,
+      "tested_engine": "Suricata 8.0.7 RELEASE"
+    },
+    "rule_generation_success_rate": 1.0,
+    "unsupported_keyword_rate": 0.0,
+    "duplicate_rule_rate": 0.0,
+    "average_rule_length_chars": 163.7,
+    "rule_execution_time_ms": 18.4
+  },
+  "E1": {
+    "syntax_validity_rate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "deployment_success_rate": {
+      "value": 1.0,
+      "tested_engine": "Suricata 8.0.7 RELEASE"
+    },
+    "rule_generation_success_rate": 1.0,
+    "unsupported_keyword_rate": 0.0,
+    "duplicate_rule_rate": 0.0,
+    "average_rule_length_chars": 124.7,
+    "rule_execution_time_ms": 18.4
+  },
+  "E2": {
+    "syntax_validity_rate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "deployment_success_rate": {
+      "value": 1.0,
+      "tested_engine": "Suricata 8.0.7 RELEASE"
+    },
+    "rule_generation_success_rate": 1.0,
+    "unsupported_keyword_rate": 0.0,
+    "duplicate_rule_rate": 0.0,
+    "average_rule_length_chars": 139.0,
+    "rule_execution_time_ms": 18.4
+  },
+  "E3": {
+    "syntax_validity_rate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "deployment_success_rate": {
+      "value": 1.0,
+      "tested_engine": "Suricata 8.0.7 RELEASE"
+    },
+    "rule_generation_success_rate": 1.0,
+    "unsupported_keyword_rate": 0.0,
+    "duplicate_rule_rate": 0.0,
+    "average_rule_length_chars": 160.0,
+    "rule_execution_time_ms": 18.4
+  },
+  "E4": {
+    "syntax_validity_rate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "deployment_success_rate": {
+      "value": 1.0,
+      "tested_engine": "Suricata 8.0.7 RELEASE"
+    },
+    "rule_generation_success_rate": 1.0,
+    "unsupported_keyword_rate": 0.0,
+    "duplicate_rule_rate": 0.0,
+    "average_rule_length_chars": 159.3,
+    "rule_execution_time_ms": 18.4
+  },
+  "E5": {
+    "syntax_validity_rate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "deployment_success_rate": {
+      "value": 1.0,
+      "tested_engine": "Suricata 8.0.7 RELEASE"
+    },
+    "rule_generation_success_rate": 1.0,
+    "unsupported_keyword_rate": 0.0,
+    "duplicate_rule_rate": 0.0,
+    "average_rule_length_chars": 146.0,
+    "rule_execution_time_ms": 18.4
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "E0": {
+    "TP": 0,
+    "FP": 0,
+    "TN": 150,
+    "FN": 200,
+    "total_evaluated": 350,
+    "verification": "0 + 0 + 150 + 200 = 350 (PASSED)"
+  },
+  "E1": {
+    "TP": 0,
+    "FP": 11,
+    "TN": 139,
+    "FN": 200,
+    "total_evaluated": 350,
+    "verification": "0 + 11 + 139 + 200 = 350 (PASSED)"
+  },
+  "E2": {
+    "TP": 0,
+    "FP": 5,
+    "TN": 145,
+    "FN": 200,
+    "total_evaluated": 350,
+    "verification": "0 + 5 + 145 + 200 = 350 (PASSED)"
+  },
+  "E3": {
+    "TP": 0,
+    "FP": 0,
+    "TN": 150,
+    "FN": 200,
+    "total_evaluated": 350,
+    "verification": "0 + 0 + 150 + 200 = 350 (PASSED)"
+  },
+  "E4": {
+    "TP": 0,
+    "FP": 3,
+    "TN": 147,
+    "FN": 200,
+    "total_evaluated": 350,
+    "verification": "0 + 3 + 147 + 200 = 350 (PASSED)"
+  },
+  "E5": {
+    "TP": 0,
+    "FP": 5,
+    "TN": 145,
+    "FN": 200,
+    "total_evaluated": 350,
+    "verification": "0 + 5 + 145 + 200 = 350 (PASSED)"
+  }
+}

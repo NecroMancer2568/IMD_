@@ -1,0 +1,7 @@
+experiment,Total_Benign,Newly_Alerted_Benign,Benign_Regression_Rate
+E0,150,0,0.0
+E1,150,11,0.0733
+E2,150,5,0.0333
+E3,150,0,0.0
+E4,150,3,0.02
+E5,150,5,0.0333

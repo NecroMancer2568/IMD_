@@ -1,0 +1,2 @@
+group_id,inferred_family,total_requests,detected_requests,detection_rate
+8191ba2c96e919d4,sql_injection,200,0,0.0

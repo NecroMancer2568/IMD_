@@ -1,0 +1,7 @@
+Experiment_ID,Refinement_Description,TPR_Recall,FPR,F1_Score,Mutation_Detection_Rate_MDR,Mutation_Evasion_Rate_MER,Generalization_Gap,Unseen_Operator_Detection_Rate,Benign_NearMiss_FPR,Positive_Regression_Rate,Positive_Retention_Rate,Delta_F1_Over_E0,Total_LLM_Tokens,Suricata_Evals,Syntax_Validity_Rate
+E0,Zero-Shot Qwen 4B + RAG (No refinement),0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,495,1,1.0
+E1,Ordinary Aggregate Feedback (TP/FP counts),0.0,0.0733,0.0,0.0,1.0,0.0,0.0,0.1,0.0,1.0,0.0,1450,4,1.0
+E2,Attack-Only Counterexample Feedback (Missed FNs),0.0,0.0333,0.0,0.0,1.0,0.0,0.0,0.06,0.0,1.0,0.0,2242,4,1.0
+E3,Benign-Only Counterexample Feedback (False alarms FP),0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,2088,4,1.0
+E4,Dual-Sided Counterexample Feedback (FN + FP + Anchors),0.0,0.02,0.0,0.0,1.0,0.0,0.0,0.02,0.0,1.0,0.0,3255,4,1.0
+E5,Dual-Sided Feedback + Regression-Aware Acceptance Gate,0.0,0.0333,0.0,0.0,1.0,0.0,0.0,0.06,0.0,1.0,0.0,3410,7,1.0

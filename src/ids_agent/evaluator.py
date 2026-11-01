@@ -368,6 +368,7 @@ def evaluate_rule(
     suricata="suricata",
     config=None,
     target_sid=None,
+    target_sids=None,
 ):
     """
     Evaluate one or more IDS rules against a PCAP with per-SID attribution.
@@ -375,7 +376,7 @@ def evaluate_rule(
     gt = load_ground_truth(ground_truth)
 
     # Determine target SID from rule if not explicitly passed
-    if target_sid is None and isinstance(rule, str):
+    if target_sid is None and target_sids is None and isinstance(rule, str):
         target_sid = extract_sid_from_rule(rule)
 
     with tempfile.TemporaryDirectory() as d:
@@ -434,6 +435,7 @@ def evaluate_rule(
             gt,
             alerts_by_flow,
             target_sid=target_sid,
+            target_sids=target_sids,
         )
 
         # Count alerts attributed to target_sid vs total

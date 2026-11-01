@@ -1,0 +1,2 @@
+nearmiss_type,total_nearmisses,false_alarms_fp,correctly_rejected_tn,rejection_rate
+benign_nearmiss_token_overlap,50,3,47,0.94

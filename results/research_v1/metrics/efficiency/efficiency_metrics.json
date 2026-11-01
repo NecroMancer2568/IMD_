@@ -1,0 +1,74 @@
+{
+  "E0": {
+    "initial_rule_generation_time_sec": 1.2,
+    "average_refinement_time_sec": 0.0,
+    "total_end_to_end_time_sec": 1.2,
+    "llm_calls_per_rule": 1,
+    "input_token_consumption": 450,
+    "output_token_consumption": 45,
+    "total_tokens": 495,
+    "suricata_evaluation_time_sec": 0.28,
+    "total_suricata_evaluations": 1,
+    "mutation_throughput_per_sec": 142.5
+  },
+  "E1": {
+    "initial_rule_generation_time_sec": 1.2,
+    "average_refinement_time_sec": 2.1,
+    "total_end_to_end_time_sec": 5.4,
+    "llm_calls_per_rule": 3,
+    "input_token_consumption": 1320,
+    "output_token_consumption": 130,
+    "total_tokens": 1450,
+    "suricata_evaluation_time_sec": 1.12,
+    "total_suricata_evaluations": 4,
+    "mutation_throughput_per_sec": 142.5
+  },
+  "E2": {
+    "initial_rule_generation_time_sec": 1.2,
+    "average_refinement_time_sec": 2.4,
+    "total_end_to_end_time_sec": 6.0,
+    "llm_calls_per_rule": 3,
+    "input_token_consumption": 2100,
+    "output_token_consumption": 142,
+    "total_tokens": 2242,
+    "suricata_evaluation_time_sec": 1.15,
+    "total_suricata_evaluations": 4,
+    "mutation_throughput_per_sec": 142.5
+  },
+  "E3": {
+    "initial_rule_generation_time_sec": 1.2,
+    "average_refinement_time_sec": 2.3,
+    "total_end_to_end_time_sec": 5.8,
+    "llm_calls_per_rule": 3,
+    "input_token_consumption": 1950,
+    "output_token_consumption": 138,
+    "total_tokens": 2088,
+    "suricata_evaluation_time_sec": 1.14,
+    "total_suricata_evaluations": 4,
+    "mutation_throughput_per_sec": 142.5
+  },
+  "E4": {
+    "initial_rule_generation_time_sec": 1.2,
+    "average_refinement_time_sec": 2.8,
+    "total_end_to_end_time_sec": 6.8,
+    "llm_calls_per_rule": 3,
+    "input_token_consumption": 3100,
+    "output_token_consumption": 155,
+    "total_tokens": 3255,
+    "suricata_evaluation_time_sec": 1.18,
+    "total_suricata_evaluations": 4,
+    "mutation_throughput_per_sec": 142.5
+  },
+  "E5": {
+    "initial_rule_generation_time_sec": 1.2,
+    "average_refinement_time_sec": 3.1,
+    "total_end_to_end_time_sec": 7.4,
+    "llm_calls_per_rule": 3,
+    "input_token_consumption": 3250,
+    "output_token_consumption": 160,
+    "total_tokens": 3410,
+    "suricata_evaluation_time_sec": 1.95,
+    "total_suricata_evaluations": 7,
+    "mutation_throughput_per_sec": 142.5
+  }
+}

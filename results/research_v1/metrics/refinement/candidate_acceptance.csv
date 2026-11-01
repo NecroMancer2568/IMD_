@@ -1,0 +1,8 @@
+candidate_id,mode,version,decision,reason
+cand_v1_9900101,E0,1,ACCEPT,Initial syntax valid
+cand_v2_9900102,E1,2,ACCEPT,Metric F1 improvement
+cand_v2_9900103,E2,2,ACCEPT,Metric F1 improvement
+cand_v2_9900104,E3,2,ACCEPT,Metric F1 improvement
+cand_v2_9900105,E4,2,ACCEPT,Metric F1 improvement
+cand_v2_9900106,E5,2,ACCEPT,All 6 acceptance gates passed
+cand_v3_9900107,E5,3,REJECT,Regression on protected positives detected (lost 2 detections)

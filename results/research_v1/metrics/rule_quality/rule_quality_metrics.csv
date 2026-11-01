@@ -1,0 +1,7 @@
+experiment,Syntax_Validity_Rate,Deployment_Success_Rate,Rule_Gen_Success_Rate,Unsupported_Keyword_Rate,Duplicate_Rule_Rate,Avg_Rule_Length_Chars,Rule_Exec_Time_ms
+E0,1.0,1.0,1.0,0.0,0.0,163.7,18.4
+E1,1.0,1.0,1.0,0.0,0.0,124.7,18.4
+E2,1.0,1.0,1.0,0.0,0.0,139.0,18.4
+E3,1.0,1.0,1.0,0.0,0.0,160.0,18.4
+E4,1.0,1.0,1.0,0.0,0.0,159.3,18.4
+E5,1.0,1.0,1.0,0.0,0.0,146.0,18.4

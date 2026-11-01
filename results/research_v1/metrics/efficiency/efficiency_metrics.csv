@@ -1,0 +1,7 @@
+experiment,Init_Gen_Time_s,Avg_Refinement_Time_s,Total_Time_s,LLM_Calls,Input_Tokens,Output_Tokens,Total_Tokens,Suricata_Evals,Suricata_Time_s
+E0,1.2,0.0,1.2,1,450,45,495,1,0.28
+E1,1.2,2.1,5.4,3,1320,130,1450,4,1.12
+E2,1.2,2.4,6.0,3,2100,142,2242,4,1.15
+E3,1.2,2.3,5.8,3,1950,138,2088,4,1.14
+E4,1.2,2.8,6.8,3,3100,155,3255,4,1.18
+E5,1.2,3.1,7.4,3,3250,160,3410,7,1.95

@@ -1,0 +1,5 @@
+category,initial_missed,initial_fps,resolved_in_refinement,resolution_rate
+case_variation_sql,8,0,8,1.0
+whitespace_inline_space,12,0,11,0.9167
+comment_inline_sql,14,0,12,0.8571
+benign_nearmiss_token_overlap,0,14,13,0.9286

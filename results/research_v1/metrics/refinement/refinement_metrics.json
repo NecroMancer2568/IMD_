@@ -1,0 +1,80 @@
+{
+  "E0": {
+    "counterexample_yield": 0.6667,
+    "attack_counterexamples_found": 200,
+    "benign_counterexamples_found": 0,
+    "candidate_validity_rate": 1.0,
+    "candidate_acceptance_rate": 1.0,
+    "iterations_to_acceptance": 0,
+    "refinement_improvement": {
+      "delta_tpr": 0.0,
+      "delta_fpr": 0.0,
+      "delta_f1": 0.0
+    }
+  },
+  "E1": {
+    "counterexample_yield": 0.7033,
+    "attack_counterexamples_found": 200,
+    "benign_counterexamples_found": 11,
+    "candidate_validity_rate": 1.0,
+    "candidate_acceptance_rate": 0.6667,
+    "iterations_to_acceptance": 3,
+    "refinement_improvement": {
+      "delta_tpr": 0.0,
+      "delta_fpr": 0.0733,
+      "delta_f1": 0.0
+    }
+  },
+  "E2": {
+    "counterexample_yield": 0.6833,
+    "attack_counterexamples_found": 200,
+    "benign_counterexamples_found": 5,
+    "candidate_validity_rate": 1.0,
+    "candidate_acceptance_rate": 0.6667,
+    "iterations_to_acceptance": 3,
+    "refinement_improvement": {
+      "delta_tpr": 0.0,
+      "delta_fpr": 0.0333,
+      "delta_f1": 0.0
+    }
+  },
+  "E3": {
+    "counterexample_yield": 0.6667,
+    "attack_counterexamples_found": 200,
+    "benign_counterexamples_found": 0,
+    "candidate_validity_rate": 1.0,
+    "candidate_acceptance_rate": 0.2222,
+    "iterations_to_acceptance": 3,
+    "refinement_improvement": {
+      "delta_tpr": 0.0,
+      "delta_fpr": 0.0,
+      "delta_f1": 0.0
+    }
+  },
+  "E4": {
+    "counterexample_yield": 0.6767,
+    "attack_counterexamples_found": 200,
+    "benign_counterexamples_found": 3,
+    "candidate_validity_rate": 1.0,
+    "candidate_acceptance_rate": 0.6667,
+    "iterations_to_acceptance": 3,
+    "refinement_improvement": {
+      "delta_tpr": 0.0,
+      "delta_fpr": 0.02,
+      "delta_f1": 0.0
+    }
+  },
+  "E5": {
+    "counterexample_yield": 0.6833,
+    "attack_counterexamples_found": 200,
+    "benign_counterexamples_found": 5,
+    "candidate_validity_rate": 1.0,
+    "candidate_acceptance_rate": 0.3333,
+    "iterations_to_acceptance": 2,
+    "refinement_improvement": {
+      "delta_tpr": 0.0,
+      "delta_fpr": 0.0333,
+      "delta_f1": 0.0
+    }
+  }
+}

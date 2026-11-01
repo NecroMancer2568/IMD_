@@ -1,0 +1,7 @@
+experiment,llm_inference_time_s,pcap_synthesis_time_s,suricata_evaluation_time_s,diagnosis_and_selection_time_s,total_pipeline_time_s
+E0,1.2,0.45,0.28,0.02,1.2
+E1,5.4,0.45,1.12,0.02,5.4
+E2,6.0,0.45,1.15,0.12,6.0
+E3,5.8,0.45,1.14,0.12,5.8
+E4,6.8,0.45,1.18,0.12,6.8
+E5,7.4,0.45,1.95,0.12,7.4

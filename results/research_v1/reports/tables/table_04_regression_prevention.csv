@@ -1,0 +1,7 @@
+experiment,Positive_Regression_Count,Positive_Regression_Rate,Positive_Retention_Rate,Newly_Recovered_Attacks,Benign_Regression_Rate
+E0,0,0.0,1.0,0,0.0
+E1,0,0.0,1.0,0,0.0733
+E2,0,0.0,1.0,0,0.0333
+E3,0,0.0,1.0,0,0.0
+E4,0,0.0,1.0,0,0.02
+E5,0,0.0,1.0,0,0.0333

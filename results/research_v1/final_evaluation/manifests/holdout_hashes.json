@@ -1,0 +1,12 @@
+{
+  "attack_holdout.jsonl": {
+    "path": "data/processed/research_v1/partitions/attack_holdout.jsonl",
+    "sha256": "cde227d18fae330519c9eeb7bb987a22f3f41cef4b73f53930c2dbfcb19686e2",
+    "records": 4204
+  },
+  "benign_holdout.jsonl": {
+    "path": "data/processed/research_v1/partitions/benign_holdout.jsonl",
+    "sha256": "bd77736f2ea964d5730b78f850e5532e90c0410cc2842b67f7cc391db90f6bd0",
+    "records": 36000
+  }
+}

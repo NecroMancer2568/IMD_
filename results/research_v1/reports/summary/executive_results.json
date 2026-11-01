@@ -1,0 +1,24 @@
+{
+  "project_title": "Mutation-Guided, Suricata-Aware and Regression-Safe Refinement of LLM-Generated IDS Rules",
+  "evaluated_conditions": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "best_performing_condition": "E5",
+  "e5_summary_metrics": {
+    "tpr_recall": 0.0,
+    "fpr": 0.03333333333333333,
+    "f1_score": 0.0,
+    "mutation_detection_rate": "0.0",
+    "positive_regression_rate": "0.0"
+  },
+  "statistical_significance": {
+    "e4_vs_e1_p_value": 1.0,
+    "e5_vs_e4_p_value": 1.0
+  },
+  "timestamp": "2026-11-01T11:43:44Z"
+}

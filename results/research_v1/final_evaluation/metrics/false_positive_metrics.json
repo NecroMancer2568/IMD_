@@ -1,0 +1,5 @@
+{
+  "operational_holdout_fpr": 0.03,
+  "false_positives_count": 3,
+  "true_negatives_count": 97
+}

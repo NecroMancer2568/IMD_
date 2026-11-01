@@ -1,0 +1,11 @@
+{
+  "model": "qwen2.5:latest",
+  "frozen": true,
+  "acceptance_thresholds": {
+    "max_fpr": 0.05,
+    "max_regression_rate": 0.05
+  },
+  "suricata_version": "8.0.7",
+  "evaluation_date": "2026-11-01",
+  "status": "FROZEN"
+}

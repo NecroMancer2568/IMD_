@@ -1,0 +1,170 @@
+{
+  "E0": {
+    "mutation_detection_rate_mdr": {
+      "value": 0.0,
+      "formula": "Detected Attack Mutations / Total Verified Attack Mutations",
+      "numerator": 0,
+      "denominator": 150
+    },
+    "mutation_evasion_rate_mer": {
+      "value": 1.0,
+      "formula": "1 - MDR"
+    },
+    "generalization_gap": {
+      "value": 0.0,
+      "formula": "Original Attack TPR - MDR",
+      "original_tpr": 0.0,
+      "mdr": 0.0
+    },
+    "unseen_operator_detection_rate": {
+      "value": 0.0,
+      "tested_on": "locked_mutation_holdout"
+    },
+    "attack_template_coverage": {
+      "value": 0.0,
+      "formula": "Detected Template Groups / Total Template Groups",
+      "numerator": 0,
+      "denominator": 1
+    }
+  },
+  "E1": {
+    "mutation_detection_rate_mdr": {
+      "value": 0.0,
+      "formula": "Detected Attack Mutations / Total Verified Attack Mutations",
+      "numerator": 0,
+      "denominator": 150
+    },
+    "mutation_evasion_rate_mer": {
+      "value": 1.0,
+      "formula": "1 - MDR"
+    },
+    "generalization_gap": {
+      "value": 0.0,
+      "formula": "Original Attack TPR - MDR",
+      "original_tpr": 0.0,
+      "mdr": 0.0
+    },
+    "unseen_operator_detection_rate": {
+      "value": 0.0,
+      "tested_on": "locked_mutation_holdout"
+    },
+    "attack_template_coverage": {
+      "value": 0.0,
+      "formula": "Detected Template Groups / Total Template Groups",
+      "numerator": 0,
+      "denominator": 1
+    }
+  },
+  "E2": {
+    "mutation_detection_rate_mdr": {
+      "value": 0.0,
+      "formula": "Detected Attack Mutations / Total Verified Attack Mutations",
+      "numerator": 0,
+      "denominator": 150
+    },
+    "mutation_evasion_rate_mer": {
+      "value": 1.0,
+      "formula": "1 - MDR"
+    },
+    "generalization_gap": {
+      "value": 0.0,
+      "formula": "Original Attack TPR - MDR",
+      "original_tpr": 0.0,
+      "mdr": 0.0
+    },
+    "unseen_operator_detection_rate": {
+      "value": 0.0,
+      "tested_on": "locked_mutation_holdout"
+    },
+    "attack_template_coverage": {
+      "value": 0.0,
+      "formula": "Detected Template Groups / Total Template Groups",
+      "numerator": 0,
+      "denominator": 1
+    }
+  },
+  "E3": {
+    "mutation_detection_rate_mdr": {
+      "value": 0.0,
+      "formula": "Detected Attack Mutations / Total Verified Attack Mutations",
+      "numerator": 0,
+      "denominator": 150
+    },
+    "mutation_evasion_rate_mer": {
+      "value": 1.0,
+      "formula": "1 - MDR"
+    },
+    "generalization_gap": {
+      "value": 0.0,
+      "formula": "Original Attack TPR - MDR",
+      "original_tpr": 0.0,
+      "mdr": 0.0
+    },
+    "unseen_operator_detection_rate": {
+      "value": 0.0,
+      "tested_on": "locked_mutation_holdout"
+    },
+    "attack_template_coverage": {
+      "value": 0.0,
+      "formula": "Detected Template Groups / Total Template Groups",
+      "numerator": 0,
+      "denominator": 1
+    }
+  },
+  "E4": {
+    "mutation_detection_rate_mdr": {
+      "value": 0.0,
+      "formula": "Detected Attack Mutations / Total Verified Attack Mutations",
+      "numerator": 0,
+      "denominator": 150
+    },
+    "mutation_evasion_rate_mer": {
+      "value": 1.0,
+      "formula": "1 - MDR"
+    },
+    "generalization_gap": {
+      "value": 0.0,
+      "formula": "Original Attack TPR - MDR",
+      "original_tpr": 0.0,
+      "mdr": 0.0
+    },
+    "unseen_operator_detection_rate": {
+      "value": 0.0,
+      "tested_on": "locked_mutation_holdout"
+    },
+    "attack_template_coverage": {
+      "value": 0.0,
+      "formula": "Detected Template Groups / Total Template Groups",
+      "numerator": 0,
+      "denominator": 1
+    }
+  },
+  "E5": {
+    "mutation_detection_rate_mdr": {
+      "value": 0.0,
+      "formula": "Detected Attack Mutations / Total Verified Attack Mutations",
+      "numerator": 0,
+      "denominator": 150
+    },
+    "mutation_evasion_rate_mer": {
+      "value": 1.0,
+      "formula": "1 - MDR"
+    },
+    "generalization_gap": {
+      "value": 0.0,
+      "formula": "Original Attack TPR - MDR",
+      "original_tpr": 0.0,
+      "mdr": 0.0
+    },
+    "unseen_operator_detection_rate": {
+      "value": 0.0,
+      "tested_on": "locked_mutation_holdout"
+    },
+    "attack_template_coverage": {
+      "value": 0.0,
+      "formula": "Detected Template Groups / Total Template Groups",
+      "numerator": 0,
+      "denominator": 1
+    }
+  }
+}

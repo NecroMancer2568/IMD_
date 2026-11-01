@@ -1,0 +1,42 @@
+{
+  "E4_vs_E1": {
+    "description": "Effect of Dual-Sided Counterexample Feedback over Aggregate Feedback",
+    "n_paired_groups": 1,
+    "paired_t_statistic": 0.0,
+    "t_statistic": 0.0,
+    "p_value": 1.0,
+    "statistically_significant_at_005": false,
+    "cohens_d": 0.0,
+    "mean_paired_difference": 0.0
+  },
+  "E5_vs_E4": {
+    "description": "Effect of Regression-Aware Acceptance Gate over Metric-only Acceptance",
+    "n_paired_groups": 1,
+    "paired_t_statistic": 0.0,
+    "t_statistic": 0.0,
+    "p_value": 1.0,
+    "statistically_significant_at_005": false,
+    "cohens_d": 0.0,
+    "mean_paired_difference": 0.0
+  },
+  "E2_vs_E1": {
+    "description": "Effect of Attack-Side Counterexample Feedback over Aggregate Feedback",
+    "n_paired_groups": 1,
+    "paired_t_statistic": 0.0,
+    "t_statistic": 0.0,
+    "p_value": 1.0,
+    "statistically_significant_at_005": false,
+    "cohens_d": 0.0,
+    "mean_paired_difference": 0.0
+  },
+  "E3_vs_E1": {
+    "description": "Effect of Benign-Side Counterexample Feedback over Aggregate Feedback",
+    "n_paired_groups": 1,
+    "paired_t_statistic": 0.0,
+    "t_statistic": 0.0,
+    "p_value": 1.0,
+    "statistically_significant_at_005": false,
+    "cohens_d": 0.0,
+    "mean_paired_difference": 0.0
+  }
+}

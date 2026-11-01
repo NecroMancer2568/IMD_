@@ -1,0 +1,7 @@
+experiment,Counterexample_Yield,FN_Counterexamples,FP_Counterexamples,Candidate_Validity_Rate,Candidate_Acceptance_Rate,Iterations_To_Accept,Delta_TPR,Delta_FPR,Delta_F1
+E0,0.6667,200,0,1.0,1.0,0,0.0,0.0,0.0
+E1,0.7033,200,11,1.0,0.6667,3,0.0,0.0733,0.0
+E2,0.6833,200,5,1.0,0.6667,3,0.0,0.0333,0.0
+E3,0.6667,200,0,1.0,0.2222,3,0.0,0.0,0.0
+E4,0.6767,200,3,1.0,0.6667,3,0.0,0.02,0.0
+E5,0.6833,200,5,1.0,0.3333,2,0.0,0.0333,0.0

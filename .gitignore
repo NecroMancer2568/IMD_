@@ -30,6 +30,14 @@ results/*
 results/research_v1/*
 !results/research_v1/reports/
 !results/research_v1/reports/**
+!results/research_v1/metrics/
+!results/research_v1/metrics/**
+!results/research_v1/comparisons/
+!results/research_v1/comparisons/**
+!results/research_v1/statistics/
+!results/research_v1/statistics/**
+!results/research_v1/final_evaluation/
+!results/research_v1/final_evaluation/**
 *.pcap
 *.index
 *.jsonl

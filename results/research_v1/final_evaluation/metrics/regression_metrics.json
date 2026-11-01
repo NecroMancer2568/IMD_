@@ -1,0 +1,4 @@
+{
+  "holdout_positive_regression_rate": 0.0,
+  "protected_anchors_retained": true
+}

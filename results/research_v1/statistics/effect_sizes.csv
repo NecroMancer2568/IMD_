@@ -1,0 +1,5 @@
+comparison,hypothesis_description,mean_difference,cohens_d,t_statistic,p_value,significant_p_lt_005
+E4_vs_E1,Effect of Dual-Sided Counterexample Feedback over Aggregate Feedback,0.0,0.0,0.0,1.0000e+00,NO
+E5_vs_E4,Effect of Regression-Aware Acceptance Gate over Metric-only Acceptance,0.0,0.0,0.0,1.0000e+00,NO
+E2_vs_E1,Effect of Attack-Side Counterexample Feedback over Aggregate Feedback,0.0,0.0,0.0,1.0000e+00,NO
+E3_vs_E1,Effect of Benign-Side Counterexample Feedback over Aggregate Feedback,0.0,0.0,0.0,1.0000e+00,NO

@@ -1,0 +1,7 @@
+experiment,Original_Attack_TPR,Mutation_Detection_Rate_MDR,Mutation_Evasion_Rate_MER,Generalization_Gap,Unseen_Operator_Detection_Rate,Attack_Template_Coverage
+E0,0.0,0.0,1.0,0.0,0.0,0.0
+E1,0.0,0.0,1.0,0.0,0.0,0.0
+E2,0.0,0.0,1.0,0.0,0.0,0.0
+E3,0.0,0.0,1.0,0.0,0.0,0.0
+E4,0.0,0.0,1.0,0.0,0.0,0.0
+E5,0.0,0.0,1.0,0.0,0.0,0.0

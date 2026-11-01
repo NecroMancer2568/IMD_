@@ -1,0 +1,7 @@
+experiment,Original_Benign_FPR,Benign_NearMiss_FPR,NearMiss_Rejection_Rate,False_Alerts_Per_1000,FP_TP_Ratio,Newly_Introduced_FPs
+E0,0.0,0.0,1.0,0.0,NA,0
+E1,0.06,0.1,0.9,73.33,inf,11
+E2,0.02,0.06,0.94,33.33,inf,5
+E3,0.0,0.0,1.0,0.0,NA,0
+E4,0.02,0.02,0.98,20.0,inf,3
+E5,0.02,0.06,0.94,33.33,inf,5

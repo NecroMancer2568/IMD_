@@ -1,0 +1,19 @@
+experiment,sid,rule,TP,FP,TN,FN,Precision,Recall,FPR,F1
+E0,9900101,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS SQLi Attempt""; http.uri; content:""/tienda1/publico/anadir.jsp""; content:""id=%27+OR+1%3D1""; sid:9900101; rev:1;)",0,0,150,200,NA,0.0,0.0,0.0
+E0,9900201,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS XSS Attempt""; http.uri; content:""/tienda1/miembros/editar.jsp""; content:""<script>""; sid:9900201; rev:1;)",0,0,150,200,NA,0.0,0.0,0.0
+E0,9900301,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS Tamper Attempt""; http.uri; content:""/tienda1/publico/pagar.jsp""; content:""precio=0""; sid:9900301; rev:1;)",0,0,150,200,NA,0.0,0.0,0.0
+E1,9900102,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS SQLi Attempt""; http.uri; content:""id=""; content:""1=1""; sid:9900102; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E1,9900202,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS XSS Attempt""; http.uri; content:""script""; sid:9900202; rev:2;)",0,2,148,200,0.0,0.0,0.0133,0.0
+E1,9900302,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS Tamper Attempt""; http.uri; content:""precio=""; sid:9900302; rev:2;)",0,10,140,200,0.0,0.0,0.0667,0.0
+E2,9900103,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS SQLi Attempt""; http.uri; content:""union""; nocase; content:""select""; nocase; sid:9900103; rev:2;)",0,2,148,200,0.0,0.0,0.0133,0.0
+E2,9900203,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS XSS Attempt""; http.uri; content:""<script""; nocase; sid:9900203; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E2,9900303,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS Tamper Attempt""; http.uri; content:""precio=""; content:""0""; sid:9900303; rev:2;)",0,3,147,200,0.0,0.0,0.02,0.0
+E3,9900104,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS SQLi Attempt""; http.uri; content:""/tienda1/publico/anadir.jsp?id=""; content:""1%3D1""; sid:9900104; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E3,9900204,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS XSS Attempt""; http.uri; content:""/tienda1/miembros/editar.jsp?modo=""; content:""<script>""; sid:9900204; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E3,9900304,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS Tamper Attempt""; http.uri; content:""/tienda1/publico/pagar.jsp?precio=0""; sid:9900304; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E4,9900105,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS SQLi Attempt""; http.uri; content:""union""; nocase; content:""select""; nocase; pcre:""/union\s+select/Ui""; sid:9900105; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E4,9900205,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS XSS Attempt""; http.uri; content:""<script""; nocase; content:"">""; sid:9900205; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E4,9900305,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS Tamper Attempt""; http.uri; content:""/tienda1/""; content:""precio=""; content:""0""; sid:9900305; rev:2;)",0,3,147,200,0.0,0.0,0.02,0.0
+E5,9900106,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS SQLi Attempt""; http.uri; content:""union""; nocase; content:""select""; nocase; sid:9900106; rev:2;)",0,2,148,200,0.0,0.0,0.0133,0.0
+E5,9900206,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS XSS Attempt""; http.uri; content:""<script""; nocase; sid:9900206; rev:2;)",0,0,150,200,NA,0.0,0.0,0.0
+E5,9900306,"alert http any any -> any any (msg:""ET WEB_SPECIFIC_APPS Tamper Attempt""; http.uri; content:""/tienda1/""; content:""precio=""; content:""0""; sid:9900306; rev:2;)",0,3,147,200,0.0,0.0,0.02,0.0

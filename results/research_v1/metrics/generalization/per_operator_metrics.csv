@@ -1,0 +1,9 @@
+operator_name,operator_split,total_requests,detected_tp,missed_fn,detection_rate,formula
+case_variation_sql,development,2,0,2,0.0,detected_tp / total_requests
+case_variation_header,development,22,0,22,0.0,detected_tp / total_requests
+url_encoding_unreserved,development,22,0,22,0.0,detected_tp / total_requests
+whitespace_inline_space,development,22,0,22,0.0,detected_tp / total_requests
+param_reorder_independent,development,22,0,22,0.0,detected_tp / total_requests
+case_variation_header+url_encoding_unreserved,development,20,0,20,0.0,detected_tp / total_requests
+case_variation_header+whitespace_inline_space,development,20,0,20,0.0,detected_tp / total_requests
+case_variation_header+param_reorder_independent,development,20,0,20,0.0,detected_tp / total_requests

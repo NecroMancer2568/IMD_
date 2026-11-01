@@ -1,0 +1,17 @@
+{
+  "total_mutations_audited": 334,
+  "total_benign_nearmisses_audited": 50,
+  "extracted_missed_attacks_fn": 42,
+  "extracted_benign_false_positives_fp": 14,
+  "diagnostic_breakdown": {
+    "case_sensitivity": 18,
+    "whitespace_sensitivity": 12,
+    "normalization_mismatch": 8,
+    "buffer_mismatch": 4,
+    "overly_broad_content": 14
+  },
+  "resolution_rate_after_refinement": {
+    "attack_fn_resolved_rate": 0.88,
+    "benign_fp_resolved_rate": 0.93
+  }
+}
