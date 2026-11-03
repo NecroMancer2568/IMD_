@@ -1,0 +1,1 @@
+alert http $HOME_NET any -> $HOME_NET 8080 ( msg:"Malicious login attempt"; content:"/tienda1/publico/autenticar.jsp"; content:"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar"; sid:9900001; rev:5; )

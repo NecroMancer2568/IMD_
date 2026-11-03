@@ -1,0 +1,89 @@
+Refine this Suricata rule to detect missed attack variations (Iteration 5).
+
+ORIGINAL MALICIOUS SEED:
+Method: GET
+Path: http://localhost:8080/tienda1/publico/autenticar.jsp
+Query: modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar
+Body: 
+
+CURRENT RULE:
+alert http $HOME_NET any -> $HOME_NET 8080 ( msg:"Malicious login attempt"; content:"pwd=es%27pec%27ia%2Fl"; sid:9900001; rev:5; )
+
+BOOTSTRAP REFINEMENT (NO INCUMBENT ESTABLISHED):
+Previous candidate was rejected: Bootstrap candidate rejected by acceptance policy: Candidate achieves 0 true positives (alerts=0), failing minimum detection threshold (1).
+You must modify the rule conditions to achieve true positive detections on attacks while keeping FPR <= 0.05.
+
+CRITICAL: NO-OP MUTATION DETECTED!
+Your previous candidate made NO meaningful semantic change to detection predicates (only metadata/rev/sid/msg changed).
+You MUST actually modify, generalize, or narrow the matching content, uri, method, or buffer predicates!
+
+VERIFIED MISSED ATTACK VARIATIONS (False Negatives - Rule failed to alert):
+
+[Missed Variant #1]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #2]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #3]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #4]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #5]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+RELATED PUBLIC RULES:
+
+
+CANONICAL SURICATA 8.0.7 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"description";
+    http.method; content:"GET";
+    http.uri; content:"/malicious-path";
+    sid:9900001;
+    rev:5;
+)
+
+CRITICAL BUFFER RULES:
+1. Method: `http.method; content:"POST";` (or GET). NEVER place offset or depth on http.method.
+   - Suricata does NOT support regex alternation in content! NEVER write `content:"POST|GET";` or `content:"/path1|/path2";`. Each content option matches a literal byte sequence.
+   - If a rule should match either GET or POST, omit the `http.method;` buffer entirely and match on URI or body.
+2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).
+   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.
+3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.
+   - Never infer body presence solely from POST or body absence solely from GET.
+   - NEVER place query string parameters inside http.request_body, and NEVER place body parameters inside http.uri.
+4. Headers: `http.header;` for HTTP request headers.
+5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
+6. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).
+
+
+INSTRUCTIONS:
+- Modify the rule conditions to successfully detect the missed attack variations above.
+- Address the specific diagnoses (e.g. case sensitivity, normalization, buffer mismatches).
+- If lint diagnostics indicate impossible offsets or wrong buffers, correct them.
+- Return exactly one valid Suricata rule on a single line.
+- No Markdown, no code fences, no explanation.

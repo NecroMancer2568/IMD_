@@ -1,0 +1,17 @@
+{
+  "candidate_id": "cand_v1_9900001",
+  "parent_candidate_id": null,
+  "candidate_version": 1,
+  "sid": 9900001,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious POST request to anadir.jsp\"; sid:9900001; rev:1; content:\"%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25\"; http.method; )",
+  "syntax_valid": false,
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Initial syntax invalid: E: detect-parse: rule 9900001 setup buffer http_method but didn't add matches to it\nE: detect: error parsing signature \"alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious POST request to anadir.jsp\"; sid:9900001; rev:1; content:\"%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25\"; http.method; )\" from file C:\\Users\\mohit\\AppData\\Local\\Temp\\tmpm289lyp9\\candidate.rules at line 1\nE: suricata: Loading signatures failed.\n",
+  "metrics": {},
+  "regression_metrics": null,
+  "iteration": 0,
+  "refinement_mode": "E4",
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

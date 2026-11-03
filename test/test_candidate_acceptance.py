@@ -144,7 +144,8 @@ def test_case_d_invalid_evaluation_unevaluable():
 
 def test_case_e_syntax_invalid_rejected():
     """Case E: Syntax invalid rule -> REJECT."""
-    policy = AcceptancePolicy(require_suricata_validation=True)
+    # When testing structural syntax validation specifically, disable require_semantic_lint
+    policy = AcceptancePolicy(require_suricata_validation=True, require_semantic_lint=False)
     # Empty or malformed rule
     decision = policy.evaluate_candidate(
         candidate_rule="invalid suricata rule syntax ???",
@@ -182,3 +183,100 @@ def test_case_f_equal_performance_tied():
     assert decision.accepted is False
     assert decision.status == "TIED"
     assert any("incumbent retained" in r.lower() for r in decision.reasons)
+
+
+# ==============================================================================
+# Step 6.5 Part C & D Regression Tests: Non-Vacuous Acceptance & Regression Metrics
+# ==============================================================================
+
+def test_zero_alert_rule_rejected():
+    """Zero-alert rule rejected at Gate 3 non-vacuous detection."""
+    policy = AcceptancePolicy(min_true_positives=1, require_suricata_validation=False)
+    metrics = {"total": 60, "tp": 0, "fp": 0, "tn": 30, "fn": 30, "alerts": 0, "fpr": 0.0, "decisions": []}
+    decision = policy.evaluate_candidate(
+        candidate_rule='alert http any any -> any any (msg:"Test"; sid:9900001; rev:1;)',
+        candidate_version=1,
+        candidate_metrics=metrics,
+    )
+    assert decision.accepted is False
+    assert decision.gate_results["gate3_non_vacuous_detection"] is False
+    assert any("minimum detection threshold" in r for r in decision.reasons)
+
+
+def test_zero_tp_initial_rule_rejected():
+    """Zero-TP initial rule rejected despite passing FPR constraint."""
+    policy = AcceptancePolicy(min_true_positives=1, max_fpr=0.05, require_suricata_validation=False)
+    # TP=0, FP=1 (FPR=0.0333 <= 0.05) - exactly the Step 6.4 v1 outcome
+    metrics = {"total": 60, "tp": 0, "fp": 1, "tn": 29, "fn": 30, "alerts": 1, "fpr": 0.0333, "decisions": []}
+    decision = policy.evaluate_candidate(
+        candidate_rule='alert http any any -> any any (msg:"Test"; sid:9900001; rev:1;)',
+        candidate_version=1,
+        candidate_metrics=metrics,
+    )
+    assert decision.accepted is False
+    assert decision.gate_results["gate3_non_vacuous_detection"] is False
+
+
+def test_fpr_improvement_without_tp_not_accepted():
+    """FPR improvement (0.0333 -> 0.0000) without any TP is NOT accepted."""
+    policy = AcceptancePolicy(min_true_positives=1, require_suricata_validation=False)
+    parent_metrics = {"total": 60, "tp": 0, "fp": 1, "tn": 29, "fn": 30, "alerts": 1, "fpr": 0.0333, "decisions": []}
+    cand_metrics = {"total": 60, "tp": 0, "fp": 0, "tn": 30, "fn": 30, "alerts": 0, "fpr": 0.0, "decisions": []}
+    decision = policy.evaluate_candidate(
+        candidate_rule='alert http any any -> any any (msg:"Refined"; sid:9900002; rev:1;)',
+        candidate_version=2,
+        candidate_metrics=cand_metrics,
+        parent_metrics=parent_metrics,
+    )
+    assert decision.accepted is False
+    assert decision.gate_results["gate3_non_vacuous_detection"] is False
+
+
+def test_recall_regression_rejected():
+    """Recall regression (TP dropped from 5 to 3) is rejected."""
+    policy = AcceptancePolicy(min_true_positives=1, max_regression_rate=0.05, require_suricata_validation=False)
+    parent_decisions = [{"request_id": f"req_{i}", "label": "malicious", "alerted": True} for i in range(5)]
+    parent_decisions += [{"request_id": f"req_{i}", "label": "malicious", "alerted": False} for i in range(5, 10)]
+    parent_decisions += [{"request_id": f"ben_{i}", "label": "benign", "alerted": False} for i in range(10)]
+    parent_metrics = {"total": 20, "tp": 5, "fp": 0, "tn": 10, "fn": 5, "tpr": 0.5, "fpr": 0.0, "f1": 0.6667, "decisions": parent_decisions}
+
+    # Candidate loses req_0 and req_1 (regressions)
+    cand_decisions = [{"request_id": f"req_{i}", "label": "malicious", "alerted": i in (2, 3, 4)} for i in range(10)]
+    cand_decisions += [{"request_id": f"ben_{i}", "label": "benign", "alerted": False} for i in range(10)]
+    cand_metrics = {"total": 20, "tp": 3, "fp": 0, "tn": 10, "fn": 7, "tpr": 0.3, "fpr": 0.0, "f1": 0.4615, "decisions": cand_decisions}
+
+    decision = policy.evaluate_candidate(
+        candidate_rule='alert http any any -> any any (msg:"Refined"; sid:9900002; rev:1;)',
+        candidate_version=2,
+        candidate_metrics=cand_metrics,
+        parent_metrics=parent_metrics,
+    )
+    assert decision.accepted is False
+    assert decision.gate_results["gate4_positive_preservation"] is False
+    assert decision.regression_report.regression_count == 2
+    assert decision.regression_report.tp_lost == 2
+
+
+def test_recall_preserved_lower_fpr_accepted():
+    """Recall preserved with lower FPR is accepted."""
+    policy = AcceptancePolicy(min_true_positives=1, max_fpr=0.05, require_suricata_validation=False)
+    parent_decisions = [{"request_id": f"req_{i}", "label": "malicious", "alerted": True} for i in range(5)]
+    parent_decisions += [{"request_id": f"ben_{i}", "label": "benign", "alerted": i == 0} for i in range(10)]
+    parent_metrics = {"total": 15, "tp": 5, "fp": 1, "tn": 9, "fn": 0, "tpr": 1.0, "fpr": 0.1, "f1": 0.909, "decisions": parent_decisions}
+
+    # Candidate preserves all 5 malicious detections and removes the false positive
+    cand_decisions = [{"request_id": f"req_{i}", "label": "malicious", "alerted": True} for i in range(5)]
+    cand_decisions += [{"request_id": f"ben_{i}", "label": "benign", "alerted": False} for i in range(10)]
+    cand_metrics = {"total": 15, "tp": 5, "fp": 0, "tn": 10, "fn": 0, "tpr": 1.0, "fpr": 0.0, "f1": 1.0, "decisions": cand_decisions}
+
+    decision = policy.evaluate_candidate(
+        candidate_rule='alert http any any -> any any (msg:"Refined"; sid:9900002; rev:1;)',
+        candidate_version=2,
+        candidate_metrics=cand_metrics,
+        parent_metrics=parent_metrics,
+    )
+    assert decision.accepted is True
+    assert decision.status == "ACCEPTED"
+    assert decision.regression_report.fp_removed == 1
+    assert decision.regression_report.tp_lost == 0
+    assert decision.regression_report.budget_satisfied is True

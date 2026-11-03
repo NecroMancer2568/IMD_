@@ -1,0 +1,1 @@
+alert http $HOME_NET any -> $HOME_NET any ( msg:"Malicious HTTP GET request to /malicious-path"; sid:9900004; rev:1; http.method; content:"GET"; content:"http://localhost:8080/asf-logo-wide.gif~"; offset:1; )

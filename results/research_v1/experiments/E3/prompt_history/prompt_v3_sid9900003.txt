@@ -1,0 +1,45 @@
+Refine this Suricata rule to eliminate false positives on benign traffic (Iteration 2).
+
+ORIGINAL MALICIOUS SEED:
+Method: POST
+Path: http://localhost:8080/tienda1/publico/anadir.jsp
+Query: 
+Body: id=2%2F&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=49&B1=A%F1adir+al+carrito
+
+CURRENT RULE:
+alert http $HOME_NET any -> $HOME_NET any ( msg:"Malicious POST to /tienda1/publico/anadir.jsp"; sid:9900003; rev:1; http.method; content:"POST"; offset:1; http.uri; content:"/tienda1/publico/anadir.jsp"; offset:1; http.request_body; content:"id=2%2F&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=49&B1=A%F1adir+al+carrito"; offset:1; nocase; )
+
+VERIFIED BENIGN FALSE POSITIVES (FP):
+None observed (Zero false alarms on benign traffic).
+
+RELATED PUBLIC RULES:
+
+
+CANONICAL SURICATA 8.0.3 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET any (
+    msg:"description";
+    http.uri;
+    content:"/malicious-path";
+    sid:9900003;
+    rev:2;
+)
+
+CRITICAL BUFFER RULES:
+1. Use only ONE appropriate HTTP buffer selector:
+   - http.uri; (normalized/decoded URI path & query parameters)
+   - http.uri.raw; (raw wire URI bytes with percent encodings intact)
+   - http.request_body; (POST body payload bytes, form-urlencoded)
+   - http.method; (HTTP method: GET, POST, HEAD)
+   - http.header; (HTTP request headers)
+2. Suricata normalizes http.uri by decoding %20 to space and %2F to /. Do NOT search http.uri for %20 or %2F unless matching http.uri.raw;.
+3. Always place the buffer selector BEFORE the content option it applies to.
+4. Use nocase; modifier when matching case-insensitive attack patterns (such as SQL keywords).
+5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
+
+
+INSTRUCTIONS:
+- Narrow the rule conditions so it NO LONGER triggers on the benign requests above.
+- Avoid matching generic parameter names, short tokens, or harmless search queries.
+- Return exactly one valid Suricata rule on a single line.
+- No Markdown, no code fences, no explanation.

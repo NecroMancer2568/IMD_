@@ -1,0 +1,45 @@
+{
+  "candidate_id": "cand_v2_9900001",
+  "parent_candidate_id": "cand_v1_9900001",
+  "candidate_version": 2,
+  "sid": 9900001,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious POST request to /anadir.jsp\"; sid:9900001; rev:2; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/anadir.jsp\"; http.request_body; content:\"id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\"; offset:0 depth:100; )",
+  "syntax_valid": false,
+  "syntax_validation_status": "failed",
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Syntax validation failed: Error: byte: Extra characters following numeric value\nError: detect-offset: invalid value for offset: 0 depth:100.\nError: detect: error parsing signature \"alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious POST request to /anadir.jsp\"; sid:9900001; rev:2; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/anadir.jsp\"; http.request_body; content:\"id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\"; offset:0 depth:100; )\" from file C:\\Users\\mohit\\AppData\\Local\\Temp\\tmpxcqascsm\\candidate.rules at line 1\nError: suricata: Loading signatures failed.\n",
+  "metrics": null,
+  "regression_metrics": null,
+  "iteration": 1,
+  "refinement_mode": "E4",
+  "lint_report": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "OVERLY_SPECIFIC_BODY_LITERAL",
+        "severity": "WARNING",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%F3n+Ib%E9rico&...\"",
+        "explanation": "Rule matches an entire long payload string (146 chars) with multiple parameters. This causes severe overfitting and fragile detection across attack variants.",
+        "recommendation": "Match only the minimal distinctive attack payload token or parameter."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "OVERLY_SPECIFIC_BODY_LITERAL",
+        "severity": "WARNING",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%F3n+Ib%E9rico&...\"",
+        "explanation": "Rule matches an entire long payload string (146 chars) with multiple parameters. This causes severe overfitting and fragile detection across attack variants.",
+        "recommendation": "Match only the minimal distinctive attack payload token or parameter."
+      }
+    ]
+  },
+  "raw_llm_response": "alert http $HOME_NET any -> $HOME_NET 8080 (\n    msg:\"Malicious POST request to /anadir.jsp\";\n    sid:9900001;\n    rev:2;\n    http.method;\n    content:\"POST\";\n    http.uri;\n    content:\"/tienda1/publico/anadir.jsp\";\n    http.request_body;\n    content:\"id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\";\n    offset:0 depth:100;\n)",
+  "prompt_used": "Refine this Suricata rule using dual-sided counterexample feedback (Iteration 1).\n\nORIGINAL MALICIOUS SEED:\nMethod: POST\nPath: http://localhost:8080/tienda1/publico/anadir.jsp\nQuery: \nBody: id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\n\nCURRENT RULE:\nalert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious POST request to /anadir.jsp\"; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/anadir.jsp\"; sid:9900001; rev:1; )\n\nVERIFIED MISSED ATTACK VARIATIONS (False Negatives - Rule failed to alert):\n\n[Missed Variant #1]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #2]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #3]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #4]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #5]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\nVERIFIED BENIGN FALSE POSITIVES (False Positives - Rule triggered incorrectly):\n\n[False Positive #1]\n  Method & URI: POST http://localhost:8080/tienda1/publico/anadir.jsp\n  Diagnosis: overly_broad_content\n  Evidence: Candidate rule triggered on benign traffic (matched substring: '/tienda1/publico/anadir.jsp').\n  Recommended Fix: Increase rule specificity to avoid alerting on normal traffic.\n\nSUCCESSFUL DETECTION ANCHORS (TP):\nNo prior detections to preserve.\n\nRELATED PUBLIC RULES:\n\n\nCANONICAL SURICATA 8.0.7 STRUCTURE:\n\nalert http $HOME_NET any -> $HOME_NET 8080 (\n    msg:\"description\";\n    http.uri;\n    content:\"/malicious-path\";\n    sid:9900001;\n    rev:1;\n)\n\nCRITICAL BUFFER RULES:\n1. Method: `http.method; content:\"POST\";` (or GET). NEVER place offset or depth on http.method.\n2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).\n   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.\n3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.\n   - Never infer body presence solely from POST or body absence solely from GET.\n4. Headers: `http.header;` for HTTP request headers.\n5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).\n6. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).\n\n\nREFINEMENT OBJECTIVES:\n1. Generalization: Update conditions to detect the missed attack variations.\n2. Specificity: Ensure the rule does NOT alert on the benign false positives.\n3. Non-Regression: Preserve detection of the successful attack anchors.\n4. Buffer Correctness: Select http.request_body; when evidence shows body content regardless of method, and http.uri; for URL query strings.\n5. If lint diagnostics report impossible offsets or mismatched buffers, resolve them.\n6. Return exactly one valid Suricata rule on a single line.\n7. No Markdown, no code fences, no explanation.\n",
+  "retry_attempt": 0,
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

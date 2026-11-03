@@ -1,0 +1,60 @@
+{
+  "candidate_id": "cand_v4_9900001",
+  "parent_candidate_id": "cand_v3_9900001",
+  "candidate_parent_id": "cand_v3_9900001",
+  "candidate_version": 4,
+  "sid": 9900001,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET|POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; http.uri.raw; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:3; )",
+  "syntax_valid": null,
+  "syntax_validation_status": "not_run",
+  "evaluation_status": "not_run_lint_blocked",
+  "accepted": false,
+  "rejection_reason": "Semantic linting failed: METHOD_BUFFER_CONTENT_MISMATCH: Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+  "metrics": null,
+  "discovery_metrics": null,
+  "discovery_evaluation_status": "not_run",
+  "discovery_request_ids": null,
+  "discovery_false_positive_ids": null,
+  "discovery_false_negative_ids": null,
+  "acceptance_metrics": null,
+  "generalization_validation_metrics": null,
+  "generalization_validation_status": "not_run",
+  "evaluation_partition": null,
+  "feedback_source_partition": "discovery",
+  "candidate_semantic_fingerprint": "alert http $home_net any -> $home_net 8080 | content:\"/tienda1/publico/autenticar.jsp\"; content:\"GET|POST\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; http.method; http.uri; http.uri.raw",
+  "is_no_op_mutation": false,
+  "consecutive_no_op_count": 0,
+  "regression_metrics": null,
+  "iteration": 3,
+  "refinement_mode": "E5",
+  "lint_report": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "METHOD_BUFFER_CONTENT_MISMATCH",
+        "severity": "ERROR",
+        "buffer": "http.method",
+        "option": "content:\"GET|POST\"",
+        "explanation": "Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+        "recommendation": "Move URI/query patterns to 'http.uri;' and POST payloads to 'http.request_body;'."
+      }
+    ],
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "METHOD_BUFFER_CONTENT_MISMATCH",
+        "severity": "ERROR",
+        "buffer": "http.method",
+        "option": "content:\"GET|POST\"",
+        "explanation": "Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+        "recommendation": "Move URI/query patterns to 'http.uri;' and POST payloads to 'http.request_body;'."
+      }
+    ]
+  },
+  "raw_llm_response": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET|POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; http.uri.raw; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:3; )",
+  "prompt_used": "Refine this Suricata rule using dual-sided counterexample feedback (Iteration 3).\n\nORIGINAL MALICIOUS SEED:\nMethod: GET\nPath: http://localhost:8080/tienda1/publico/autenticar.jsp\nQuery: modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\nBody: \n\nCURRENT RULE:\nalert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET|POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; http.request_body; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:2; )\n\nBOOTSTRAP REFINEMENT (NO INCUMBENT ESTABLISHED):\nPrevious candidate was rejected: Semantic linting failed: METHOD_BUFFER_CONTENT_MISMATCH: Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.; HTTP_EVIDENCE_BUFFER_MISMATCH: Literal 'modo=entrar&login=modestin&pwd...' occurs in URI/path/query evidence but is placed under 'http.request_body' buffer. Suricata will not find URI path or query string parameters inside the HTTP request body.; BODY_BUFFER_ON_GET_REQUEST: Rule uses 'http.request_body' to match 'modo=entrar&login=modestin&pwd', but observed request is a GET request with verified empty body. The observed attack payload occurs in the URI query string.\nYou must modify the rule conditions to achieve true positive detections on attacks while keeping FPR <= 0.05.\n\nVERIFIED MISSED ATTACK VARIATIONS (False Negatives - Rule failed to alert):\n\n[Missed Variant #1]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: normalization_mismatch\n  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.\n  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.\n\n[Missed Variant #2]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: normalization_mismatch\n  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.\n  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.\n\n[Missed Variant #3]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: normalization_mismatch\n  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.\n  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.\n\n[Missed Variant #4]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: normalization_mismatch\n  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.\n  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.\n\n[Missed Variant #5]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: normalization_mismatch\n  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.\n  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.\n\nVERIFIED BENIGN FALSE POSITIVES (FP):\nNone observed (Zero false alarms on benign traffic).\n\nSUCCESSFUL DETECTION ANCHORS (TP):\nNo prior detections to preserve.\n\nSEMANTIC RULE LINT DIAGNOSTICS:\n- [ERROR] METHOD_BUFFER_CONTENT_MISMATCH: Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.\n  Fix: Move URI/query patterns to 'http.uri;' and POST payloads to 'http.request_body;'.\n- [ERROR] HTTP_EVIDENCE_BUFFER_MISMATCH: Literal 'modo=entrar&login=modestin&pwd...' occurs in URI/path/query evidence but is placed under 'http.request_body' buffer. Suricata will not find URI path or query string parameters inside the HTTP request body.\n  Fix: Move URI path and query inspection to 'http.uri;' or 'http.uri.raw;'.\n  CANONICAL CORRECTION GUIDANCE:\n  - Offending option: literal placed under wrong sticky buffer.\n  - Rule: If evidence shows payload in URL query string, scope under `http.uri; content:\"<string>\";`.\n  - Rule: If evidence shows payload in POST body, scope under `http.request_body; content:\"<string>\";`.\n  - Example fix: Replace `http.uri; content:\"body_data\";` with `http.request_body; content:\"body_data\";` (or vice-versa).\n- [ERROR] BODY_BUFFER_ON_GET_REQUEST: Rule uses 'http.request_body' to match 'modo=entrar&login=modestin&pwd', but observed request is a GET request with verified empty body. The observed attack payload occurs in the URI query string.\n  Fix: Match GET query parameters using 'http.uri;' or 'http.uri.raw;' instead of 'http.request_body;'.\n\nRELATED PUBLIC RULES:\n\n\nCANONICAL SURICATA 8.0.7 STRUCTURE:\n\nalert http $HOME_NET any -> $HOME_NET 8080 (\n    msg:\"description\";\n    http.method; content:\"GET\";\n    http.uri; content:\"/malicious-path\";\n    sid:9900001;\n    rev:3;\n)\n\nCRITICAL BUFFER RULES:\n1. Method: `http.method; content:\"POST\";` (or GET). NEVER place offset or depth on http.method.\n   - Suricata does NOT support regex alternation in content! NEVER write `content:\"POST|GET\";` or `content:\"/path1|/path2\";`. Each content option matches a literal byte sequence.\n   - If a rule should match either GET or POST, omit the `http.method;` buffer entirely and match on URI or body.\n2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).\n   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.\n3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.\n   - Never infer body presence solely from POST or body absence solely from GET.\n   - NEVER place query string parameters inside http.request_body, and NEVER place body parameters inside http.uri.\n4. Headers: `http.header;` for HTTP request headers.\n5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).\n6. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).\n\n\nREFINEMENT OBJECTIVES:\n1. Generalization: Update conditions to detect the missed attack variations.\n2. Specificity: Ensure the rule does NOT alert on the benign false positives.\n3. Non-Regression: Preserve detection of the successful attack anchors.\n4. Buffer Correctness: Select http.request_body; when evidence shows body content regardless of method, and http.uri; for URL query strings.\n5. If lint diagnostics report impossible offsets or mismatched buffers, resolve them.\n6. Return exactly one valid Suricata rule on a single line.\n7. No Markdown, no code fences, no explanation.\n",
+  "retry_attempt": 0,
+  "is_bootstrap": true,
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

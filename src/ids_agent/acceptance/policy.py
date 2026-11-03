@@ -4,6 +4,7 @@ Acceptance policy and multi-stage evaluation gating module.
 
 from typing import Any, Dict, List, Optional, Tuple
 
+from ..rule_linter import lint_rule
 from ..validator import validate_rule
 from .comparison import CandidateComparator, ComparisonDeltas
 from .decision import AcceptanceDecision
@@ -21,18 +22,26 @@ class AcceptancePolicy:
         max_fpr: float = 0.05,
         max_regression_rate: float = 0.05,
         min_detection_improvement: float = 0.0,
+        min_true_positives: int = 1,
         require_suricata_validation: bool = True,
+        require_semantic_lint: bool = True,
         require_complete_evaluation: bool = True,
         preserve_incumbent_on_failure: bool = True,
         suricata_bin: str = "suricata",
+        suricata_config: Optional[str] = None,
+        target_family: Optional[str] = "sql_injection",
     ):
+        self.target_family = target_family
         self.max_fpr = float(max_fpr)
         self.max_regression_rate = float(max_regression_rate)
         self.min_detection_improvement = float(min_detection_improvement)
+        self.min_true_positives = int(min_true_positives)
         self.require_suricata_validation = require_suricata_validation
+        self.require_semantic_lint = require_semantic_lint
         self.require_complete_evaluation = require_complete_evaluation
         self.preserve_incumbent_on_failure = preserve_incumbent_on_failure
         self.suricata_bin = suricata_bin
+        self.suricata_config = suricata_config
 
         self.comparator = CandidateComparator()
         self.regression_analyzer = RegressionAnalyzer()
@@ -47,6 +56,7 @@ class AcceptancePolicy:
         parent_metrics: Optional[Dict[str, Any]] = None,
         protected_suite: Optional[ProtectedPositiveSuite] = None,
         expected_request_count: Optional[int] = None,
+        evidence: Optional[Dict[str, Any]] = None,
     ) -> AcceptanceDecision:
         """
         Run multi-stage acceptance gates to decide whether to ACCEPT or REJECT candidate.
@@ -55,12 +65,32 @@ class AcceptancePolicy:
         reasons = []
 
         # ====================================================
+        # Gate 0: Semantic Rule Linting (Pre-suricata semantic verification)
+        # ====================================================
+        if self.require_semantic_lint and candidate_rule:
+            lint_res = lint_rule(candidate_rule, evidence=evidence)
+            if not lint_res.get("valid", True):
+                gate_results["gate0_semantic_lint"] = False
+                err_msgs = [f"{e['code']}: {e['explanation']}" for e in lint_res.get("errors", [])]
+                reasons.append(f"Semantic linting failed: {'; '.join(err_msgs)}")
+                return AcceptanceDecision(
+                    accepted=False,
+                    status="REJECTED",
+                    candidate_version=candidate_version,
+                    candidate_sid=candidate_metrics.get("target_sid"),
+                    parent_version=parent_version,
+                    reasons=reasons,
+                    gate_results=gate_results,
+                )
+            gate_results["gate0_semantic_lint"] = True
+
+        # ====================================================
         # Gate 1: Structural Validity
         # ====================================================
         valid_syntax = True
         syntax_err = ""
         if self.require_suricata_validation and candidate_rule:
-            val_res = validate_rule(candidate_rule, suricata=self.suricata_bin)
+            val_res = validate_rule(candidate_rule, suricata=self.suricata_bin, config=self.suricata_config)
             valid_syntax = val_res.get("valid", False)
             syntax_err = val_res.get("stderr", "") or val_res.get("error_type", "")
 
@@ -114,25 +144,7 @@ class AcceptancePolicy:
         gate_results["gate2_evaluation_validity"] = True
 
         # ====================================================
-        # Gate 3: False-Positive Constraint
-        # ====================================================
-        cand_fpr = candidate_metrics.get("fpr", 0.0)
-        if cand_fpr > self.max_fpr:
-            gate_results["gate3_false_positive_constraint"] = False
-            reasons.append(f"False-positive rate {cand_fpr:.4f} exceeds budget {self.max_fpr:.4f}.")
-            return AcceptanceDecision(
-                accepted=False,
-                status="REJECTED",
-                candidate_version=candidate_version,
-                candidate_sid=candidate_metrics.get("target_sid"),
-                parent_version=parent_version,
-                reasons=reasons,
-                gate_results=gate_results,
-            )
-        gate_results["gate3_false_positive_constraint"] = True
-
-        # ====================================================
-        # Gate 4: Positive Preservation (Regression Check)
+        # Gate 4: Positive Preservation (Regression Check) - Compute Always
         # ====================================================
         cand_decisions = candidate_metrics.get("decisions", [])
         parent_decisions = parent_metrics.get("decisions", []) if parent_metrics else []
@@ -142,6 +154,58 @@ class AcceptancePolicy:
             parent_decisions=parent_decisions,
             protected_suite=protected_suite,
         )
+
+        # ====================================================
+        # Gate 3: False-Positive Constraint & Non-Vacuity (Stratified Target-Family Aware)
+        # ====================================================
+        # If target_family is specified and stratified metrics exist, check target_tp
+        if self.target_family and "target_tp" in candidate_metrics:
+            effective_tp = candidate_metrics.get("target_tp", 0)
+            tp_desc = f"target ({self.target_family}) true positives"
+        else:
+            effective_tp = candidate_metrics.get("tp", 0)
+            tp_desc = "true positives"
+
+        cand_alerts = candidate_metrics.get("alerts", 0)
+        # Use benign_fpr if stratified, otherwise broad fpr
+        if self.target_family and "benign_fpr" in candidate_metrics:
+            effective_fpr = candidate_metrics.get("benign_fpr", 0.0)
+        else:
+            effective_fpr = candidate_metrics.get("fpr", 0.0)
+
+        # Non-vacuous detection requirement: Must detect at least min_true_positives target requests
+        if effective_tp < self.min_true_positives:
+            gate_results["gate3_non_vacuous_detection"] = False
+            reasons.append(
+                f"Candidate achieves {effective_tp} {tp_desc} (alerts={cand_alerts}), "
+                f"failing minimum detection threshold ({self.min_true_positives})."
+            )
+            return AcceptanceDecision(
+                accepted=False,
+                status="REJECTED",
+                candidate_version=candidate_version,
+                candidate_sid=candidate_metrics.get("target_sid"),
+                parent_version=parent_version,
+                reasons=reasons,
+                gate_results=gate_results,
+                regression_report=regression_report,
+            )
+        gate_results["gate3_non_vacuous_detection"] = True
+
+        if effective_fpr > self.max_fpr:
+            gate_results["gate3_false_positive_constraint"] = False
+            reasons.append(f"False-positive rate {effective_fpr:.4f} exceeds budget {self.max_fpr:.4f}.")
+            return AcceptanceDecision(
+                accepted=False,
+                status="REJECTED",
+                candidate_version=candidate_version,
+                candidate_sid=candidate_metrics.get("target_sid"),
+                parent_version=parent_version,
+                reasons=reasons,
+                gate_results=gate_results,
+                regression_report=regression_report,
+            )
+        gate_results["gate3_false_positive_constraint"] = True
 
         if regression_report.regression_rate > self.max_regression_rate:
             gate_results["gate4_positive_preservation"] = False
@@ -201,7 +265,7 @@ class AcceptancePolicy:
                 # Check for equal performance / tie
                 tie_choice = self.comparator.break_tie(
                     cand_regression_count=regression_report.regression_count,
-                    cand_fpr=cand_fpr,
+                    cand_fpr=effective_fpr,
                     cand_tpr=cand_tpr,
                     parent_regression_count=0,
                     parent_fpr=parent_metrics.get("fpr", 0.0),
@@ -229,11 +293,12 @@ class AcceptancePolicy:
         gate_results["gate6_acceptance_approved"] = True
         reasons.append("All regression-aware acceptance criteria satisfied.")
 
-        # Update protected suite if accepted
+        # Update protected suite if accepted (protect only target_family positives if stratified)
         if protected_suite:
             positives = [
                 d for d in cand_decisions
                 if d.get("label") == "malicious" and d.get("alerted", False)
+                and (not self.target_family or d.get("attack_family") == self.target_family)
             ]
             protected_suite.add_detections(
                 positives,

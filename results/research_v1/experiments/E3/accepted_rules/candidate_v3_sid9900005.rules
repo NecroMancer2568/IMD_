@@ -1,0 +1,1 @@
+alert http $HOME_NET any -> $HOME_NET any ( msg:"HTTP POST request with malicious payload"; sid:9900005; rev:2; http.method; content:"modo=entrar&login=bob%40%3CSCRipt%3Ealert%28Paros%29%3C%2FscrIPT%3E.parosproxy.org&pwd=84m3ri156&remember=on&B1=Entrar"; http.uri; content:"/tienda1/publico/autenticar.jsp"; nocase; )

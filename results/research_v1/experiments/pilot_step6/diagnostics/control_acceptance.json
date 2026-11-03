@@ -1,0 +1,623 @@
+{
+  "tp": 30,
+  "fp": 30,
+  "tn": 0,
+  "fn": 0,
+  "total": 60,
+  "accuracy": 0.5,
+  "precision": 0.5,
+  "tpr": 1.0,
+  "recall": 1.0,
+  "fpr": 1.0,
+  "f1": 0.6666666666666666,
+  "decisions": [
+    {
+      "request_id": "attack_feedback_72000",
+      "flow_key": "('127.0.0.1', 10000, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72203",
+      "flow_key": "('127.0.0.1', 10001, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72251",
+      "flow_key": "('127.0.0.1', 10002, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72314",
+      "flow_key": "('127.0.0.1', 10003, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72358",
+      "flow_key": "('127.0.0.1', 10004, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72768",
+      "flow_key": "('127.0.0.1', 10005, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72820",
+      "flow_key": "('127.0.0.1', 10006, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72907",
+      "flow_key": "('127.0.0.1', 10007, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_72954",
+      "flow_key": "('127.0.0.1', 10008, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73005",
+      "flow_key": "('127.0.0.1', 10009, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73067",
+      "flow_key": "('127.0.0.1', 10010, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73164",
+      "flow_key": "('127.0.0.1', 10011, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73166",
+      "flow_key": "('127.0.0.1', 10012, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73321",
+      "flow_key": "('127.0.0.1', 10013, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73371",
+      "flow_key": "('127.0.0.1', 10014, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73413",
+      "flow_key": "('127.0.0.1', 10015, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73465",
+      "flow_key": "('127.0.0.1', 10016, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73467",
+      "flow_key": "('127.0.0.1', 10017, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73520",
+      "flow_key": "('127.0.0.1', 10018, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73522",
+      "flow_key": "('127.0.0.1', 10019, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73778",
+      "flow_key": "('127.0.0.1', 10020, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73879",
+      "flow_key": "('127.0.0.1', 10021, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_73987",
+      "flow_key": "('127.0.0.1', 10022, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_74039",
+      "flow_key": "('127.0.0.1', 10023, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_74041",
+      "flow_key": "('127.0.0.1', 10024, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_74093",
+      "flow_key": "('127.0.0.1', 10025, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_74147",
+      "flow_key": "('127.0.0.1', 10026, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_74305",
+      "flow_key": "('127.0.0.1', 10027, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_74354",
+      "flow_key": "('127.0.0.1', 10028, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "attack_feedback_74411",
+      "flow_key": "('127.0.0.1', 10029, '127.0.0.1', 8080, 'tcp')",
+      "label": "malicious",
+      "alerted": true,
+      "decision": "TP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18000",
+      "flow_key": "('127.0.0.1', 10030, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18001",
+      "flow_key": "('127.0.0.1', 10031, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18002",
+      "flow_key": "('127.0.0.1', 10032, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18003",
+      "flow_key": "('127.0.0.1', 10033, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18004",
+      "flow_key": "('127.0.0.1', 10034, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18005",
+      "flow_key": "('127.0.0.1', 10035, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18006",
+      "flow_key": "('127.0.0.1', 10036, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18007",
+      "flow_key": "('127.0.0.1', 10037, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18008",
+      "flow_key": "('127.0.0.1', 10038, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18009",
+      "flow_key": "('127.0.0.1', 10039, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18010",
+      "flow_key": "('127.0.0.1', 10040, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18011",
+      "flow_key": "('127.0.0.1', 10041, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18012",
+      "flow_key": "('127.0.0.1', 10042, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18013",
+      "flow_key": "('127.0.0.1', 10043, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18014",
+      "flow_key": "('127.0.0.1', 10044, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18015",
+      "flow_key": "('127.0.0.1', 10045, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18016",
+      "flow_key": "('127.0.0.1', 10046, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18017",
+      "flow_key": "('127.0.0.1', 10047, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18018",
+      "flow_key": "('127.0.0.1', 10048, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18019",
+      "flow_key": "('127.0.0.1', 10049, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18020",
+      "flow_key": "('127.0.0.1', 10050, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18021",
+      "flow_key": "('127.0.0.1', 10051, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18022",
+      "flow_key": "('127.0.0.1', 10052, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18023",
+      "flow_key": "('127.0.0.1', 10053, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18024",
+      "flow_key": "('127.0.0.1', 10054, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18025",
+      "flow_key": "('127.0.0.1', 10055, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18026",
+      "flow_key": "('127.0.0.1', 10056, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18027",
+      "flow_key": "('127.0.0.1', 10057, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18028",
+      "flow_key": "('127.0.0.1', 10058, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    },
+    {
+      "request_id": "benign_dev_18029",
+      "flow_key": "('127.0.0.1', 10059, '127.0.0.1', 8080, 'tcp')",
+      "label": "benign",
+      "alerted": true,
+      "decision": "FP",
+      "sids": [
+        9900999
+      ]
+    }
+  ],
+  "alerts": 60,
+  "total_raw_alerts": 60,
+  "alerts_by_sid": {
+    "9900999": 60
+  },
+  "ground_truth_requests": 60,
+  "target_sid": 9900999,
+  "malformed_eve_lines": 0
+}

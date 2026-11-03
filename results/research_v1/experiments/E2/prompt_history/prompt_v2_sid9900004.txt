@@ -1,0 +1,79 @@
+Refine this Suricata rule to detect missed attack variations (Iteration 1).
+
+ORIGINAL MALICIOUS SEED:
+Method: GET
+Path: http://localhost:8080/asf-logo-wide.gif~
+Query: 
+Body: 
+
+CURRENT RULE:
+alert http $HOME_NET any -> $HOME_NET any ( msg:"Malicious HTTP GET request to /malicious-path"; sid:9900004; rev:1; http.method; content:"GET"; content:"http://localhost:8080/asf-logo-wide.gif~"; offset:1; )
+
+VERIFIED MISSED ATTACK VARIATIONS (False Negatives - Rule failed to alert):
+
+[Missed Variant #1]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #2]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #3]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #4]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+[Missed Variant #5]
+  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: insufficient_scope
+  Evidence: Rule content conditions were not satisfied by the mutated attack request.
+  Recommended Fix: Generalize content match to detect the core vulnerability vector.
+
+RELATED PUBLIC RULES:
+
+
+CANONICAL SURICATA 8.0.3 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET any (
+    msg:"description";
+    http.uri;
+    content:"/malicious-path";
+    sid:9900004;
+    rev:1;
+)
+
+CRITICAL BUFFER RULES:
+1. Use only ONE appropriate HTTP buffer selector:
+   - http.uri; (normalized/decoded URI path & query parameters)
+   - http.uri.raw; (raw wire URI bytes with percent encodings intact)
+   - http.request_body; (POST body payload bytes, form-urlencoded)
+   - http.method; (HTTP method: GET, POST, HEAD)
+   - http.header; (HTTP request headers)
+2. Suricata normalizes http.uri by decoding %20 to space and %2F to /. Do NOT search http.uri for %20 or %2F unless matching http.uri.raw;.
+3. Always place the buffer selector BEFORE the content option it applies to.
+4. Use nocase; modifier when matching case-insensitive attack patterns (such as SQL keywords).
+5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
+
+
+INSTRUCTIONS:
+- Modify the rule conditions to successfully detect the missed attack variations above.
+- Address the specific diagnoses (e.g. case sensitivity, normalization, buffer mismatches).
+- Return exactly one valid Suricata rule on a single line.
+- No Markdown, no code fences, no explanation.

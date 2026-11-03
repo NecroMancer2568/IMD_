@@ -1,0 +1,17 @@
+{
+  "candidate_id": "cand_v1_9900004",
+  "parent_candidate_id": null,
+  "candidate_version": 1,
+  "sid": 9900004,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious HTTP GET request to /malicious-path\"; sid:9900004; rev:1; http.method; content:\"GET\"; offset:1; depth:1; )",
+  "syntax_valid": false,
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Initial syntax invalid: E: detect-depth: depth:1 smaller than content of len 3.\nE: detect: error parsing signature \"alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious HTTP GET request to /malicious-path\"; sid:9900004; rev:1; http.method; content:\"GET\"; offset:1; depth:1; )\" from file C:\\Users\\mohit\\AppData\\Local\\Temp\\tmpyda328yv\\candidate.rules at line 1\nE: suricata: Loading signatures failed.\n",
+  "metrics": {},
+  "regression_metrics": null,
+  "iteration": 0,
+  "refinement_mode": "E0",
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

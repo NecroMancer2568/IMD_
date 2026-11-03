@@ -1,0 +1,53 @@
+Refine this Suricata rule to eliminate false positives on benign traffic (Iteration 4).
+
+ORIGINAL MALICIOUS SEED:
+Method: POST
+Path: http://localhost:8080/tienda1/publico/anadir.jsp
+Query: 
+Body: id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito
+
+CURRENT RULE:
+alert http $HOME_NET any -> $HOME_NET 8080 ( msg:"Malicious POST request to /tienda1/publico/anadir.jsp"; http.method; content:"POST"; http.uri; content:"/tienda1/publico/anadir.jsp"; content:"id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito"; sid:9900001; rev:3; )
+
+BOOTSTRAP REFINEMENT (NO INCUMBENT ESTABLISHED):
+Previous candidate was rejected: Semantic linting failed: HTTP_EVIDENCE_BUFFER_MISMATCH: Literal 'id=2&nombre=Jam%F3n+Ib%E9rico&...' occurs in request body evidence but is placed under 'http.uri' buffer. Suricata will never match body payload bytes inside the URI buffer.
+You must modify the rule conditions to achieve true positive detections on attacks while keeping FPR <= 0.05.
+
+VERIFIED BENIGN FALSE POSITIVES (FP):
+None observed (Zero false alarms on benign traffic).
+
+SEMANTIC RULE LINT DIAGNOSTICS:
+- [ERROR] HTTP_EVIDENCE_BUFFER_MISMATCH: Literal 'id=2&nombre=Jam%F3n+Ib%E9rico&...' occurs in request body evidence but is placed under 'http.uri' buffer. Suricata will never match body payload bytes inside the URI buffer.
+  Fix: Move request body payload inspection to 'http.request_body;'.
+- [WARNING] OVERLY_SPECIFIC_BODY_LITERAL: Rule matches an entire long payload string (146 chars) with multiple parameters. This causes severe overfitting and fragile detection across attack variants.
+  Fix: Match only the minimal distinctive attack payload token or parameter.
+
+RELATED PUBLIC RULES:
+
+
+CANONICAL SURICATA 8.0.7 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"description";
+    http.uri;
+    content:"/malicious-path";
+    sid:9900001;
+    rev:4;
+)
+
+CRITICAL BUFFER RULES:
+1. Method: `http.method; content:"POST";` (or GET). NEVER place offset or depth on http.method.
+2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).
+   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.
+3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.
+   - Never infer body presence solely from POST or body absence solely from GET.
+4. Headers: `http.header;` for HTTP request headers.
+5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
+6. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).
+
+
+INSTRUCTIONS:
+- Narrow the rule conditions so it NO LONGER triggers on the benign requests above.
+- Avoid matching generic parameter names, short tokens, or harmless search queries.
+- Return exactly one valid Suricata rule on a single line.
+- No Markdown, no code fences, no explanation.

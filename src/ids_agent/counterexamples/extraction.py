@@ -53,6 +53,7 @@ class CounterexampleExtractor:
         eval_metrics: Dict[str, Any],
         candidate_rule: str,
         candidate_version: int = 1,
+        target_family: Optional[str] = None,
     ) -> Dict[str, List[Counterexample]]:
         """
         Extract counterexamples from evaluation decisions.
@@ -121,6 +122,14 @@ class CounterexampleExtractor:
             alerted = decision_info.get("alerted", False)
             decision = decision_info.get("decision", "")
             expected_label = req.get("label") or req.get("expected_label") or "unknown"
+            req_family = decision_info.get("attack_family") or req.get("attack_family")
+
+            # Stratified target-family filter: non-target attacks are excluded from target FNs and TPs
+            if target_family:
+                if decision == "FN" and req_family != target_family:
+                    continue
+                if decision == "TP" and req_family != target_family:
+                    continue
 
             parent_id = req.get("parent_id") or req.get("original_request_id")
             parent_group_id = req.get("parent_group_id") or req.get("group_id")

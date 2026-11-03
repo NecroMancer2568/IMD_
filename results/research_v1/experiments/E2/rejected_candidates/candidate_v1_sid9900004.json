@@ -1,0 +1,17 @@
+{
+  "candidate_id": "cand_v1_9900004",
+  "parent_candidate_id": null,
+  "candidate_version": 1,
+  "sid": 9900004,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious HTTP GET request to /malicious-path\"; sid:9900004; rev:1; http.method:\"GET\"; http.uri:\"/malicious-path\"; )",
+  "syntax_valid": false,
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Initial syntax invalid: E: detect-parse: unexpected option to http.method keyword: 'http.method'\nE: detect: error parsing signature \"alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious HTTP GET request to /malicious-path\"; sid:9900004; rev:1; http.method:\"GET\"; http.uri:\"/malicious-path\"; )\" from file C:\\Users\\mohit\\AppData\\Local\\Temp\\tmp3w1_cq5t\\candidate.rules at line 1\nE: suricata: Loading signatures failed.\n",
+  "metrics": {},
+  "regression_metrics": null,
+  "iteration": 0,
+  "refinement_mode": "E2",
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

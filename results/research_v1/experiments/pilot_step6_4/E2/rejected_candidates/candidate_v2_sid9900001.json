@@ -1,0 +1,45 @@
+{
+  "candidate_id": "cand_v2_9900001",
+  "parent_candidate_id": "cand_v1_9900001",
+  "candidate_version": 2,
+  "sid": 9900001,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious POST or GET request\"; http.method; content:\"POST|GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+  "syntax_valid": null,
+  "syntax_validation_status": "not_run",
+  "evaluation_status": "not_run_lint_blocked",
+  "accepted": false,
+  "rejection_reason": "Semantic linting failed: METHOD_BUFFER_CONTENT_MISMATCH: Method buffer 'http.method' contains payload/URI-like content 'POST|GET...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+  "metrics": null,
+  "regression_metrics": null,
+  "iteration": 1,
+  "refinement_mode": "E2",
+  "lint_report": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "METHOD_BUFFER_CONTENT_MISMATCH",
+        "severity": "ERROR",
+        "buffer": "http.method",
+        "option": "content:\"POST|GET\"",
+        "explanation": "Method buffer 'http.method' contains payload/URI-like content 'POST|GET...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+        "recommendation": "Move URI/query patterns to 'http.uri;' and POST payloads to 'http.request_body;'."
+      }
+    ],
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "METHOD_BUFFER_CONTENT_MISMATCH",
+        "severity": "ERROR",
+        "buffer": "http.method",
+        "option": "content:\"POST|GET\"",
+        "explanation": "Method buffer 'http.method' contains payload/URI-like content 'POST|GET...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+        "recommendation": "Move URI/query patterns to 'http.uri;' and POST payloads to 'http.request_body;'."
+      }
+    ]
+  },
+  "raw_llm_response": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious POST or GET request\"; http.method; content:\"POST|GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+  "prompt_used": "Refine this Suricata rule to detect missed attack variations (Iteration 1).\n\nORIGINAL MALICIOUS SEED:\nMethod: POST\nPath: http://localhost:8080/tienda1/publico/anadir.jsp\nQuery: \nBody: id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\n\nCURRENT RULE:\nalert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious POST request to /anadir.jsp\"; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/anadir.jsp\"; sid:9900001; rev:1; )\n\nVERIFIED MISSED ATTACK VARIATIONS (False Negatives - Rule failed to alert):\n\n[Missed Variant #1]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #2]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #3]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #4]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\n[Missed Variant #5]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp\n  Mutation Applied: None (Split: None)\n  Diagnosis: overly_restrictive_content\n  Evidence: Rule is overfitted to a specific URL path ('/tienda1/publico/anadir.jsp'). The attack occurred on a different route: 'http://localhost:8080/tienda1/publico/autenticar.jsp'.\n  Recommended Fix: Remove endpoint-specific path constraints; focus on the attack payload itself.\n\nRELATED PUBLIC RULES:\n\n\nCANONICAL SURICATA 8.0.7 STRUCTURE:\n\nalert http $HOME_NET any -> $HOME_NET 8080 (\n    msg:\"description\";\n    http.uri;\n    content:\"/malicious-path\";\n    sid:9900001;\n    rev:1;\n)\n\nCRITICAL BUFFER RULES:\n1. Method: `http.method; content:\"POST\";` (or GET). NEVER place offset or depth on http.method.\n2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).\n   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.\n3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.\n   - Never infer body presence solely from POST or body absence solely from GET.\n4. Headers: `http.header;` for HTTP request headers.\n5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).\n6. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).\n\n\nINSTRUCTIONS:\n- Modify the rule conditions to successfully detect the missed attack variations above.\n- Address the specific diagnoses (e.g. case sensitivity, normalization, buffer mismatches).\n- If lint diagnostics indicate impossible offsets or wrong buffers, correct them.\n- Return exactly one valid Suricata rule on a single line.\n- No Markdown, no code fences, no explanation.\n",
+  "retry_attempt": 0,
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

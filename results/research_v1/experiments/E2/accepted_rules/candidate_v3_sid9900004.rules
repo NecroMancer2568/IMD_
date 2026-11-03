@@ -1,0 +1,1 @@
+alert http $HOME_NET any -> $HOME_NET any ( msg:"Malicious HTTP GET request to /malicious-path"; sid:9900004; rev:2; http.method; content:"GET"; offset:1; nocase; content:"http://localhost:8080/tienda1/publico/autenticar.jsp"; nocase; )

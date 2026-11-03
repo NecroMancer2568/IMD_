@@ -8,7 +8,10 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SURICATA_CONFIG = str(REPO_ROOT / "test_suricata_eve.yaml")
+
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from ids_agent.acceptance import AcceptancePolicy, ProtectedPositiveSuite
 
@@ -25,7 +28,16 @@ def main():
     parser.add_argument("--max-regression-rate", type=float, default=0.05, help="Max regression rate on protected positives.")
     parser.add_argument("--protected-suite", help="Path to protected positive suite JSONL.")
     parser.add_argument("--output", help="Optional output JSON path for decision.")
+    parser.add_argument("--suricata", default="suricata", help="Path to suricata binary.")
+    parser.add_argument("--suricata-config", default=DEFAULT_SURICATA_CONFIG, help="Path to Suricata YAML configuration file.")
     args = parser.parse_args()
+
+    config_path = Path(args.suricata_config) if args.suricata_config else None
+    if config_path and not config_path.exists():
+        print(f"[-] Error: Suricata configuration file not found: {args.suricata_config}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"[+] Using Suricata configuration: {args.suricata_config}")
 
     cand_metrics = json.loads(Path(args.candidate_metrics).read_text(encoding="utf-8"))
     parent_metrics = json.loads(Path(args.parent_metrics).read_text(encoding="utf-8")) if args.parent_metrics else None
@@ -46,6 +58,8 @@ def main():
         max_fpr=args.max_fpr,
         max_regression_rate=args.max_regression_rate,
         min_detection_improvement=0.0,
+        suricata_bin=args.suricata,
+        suricata_config=args.suricata_config,
     )
 
     decision = policy.evaluate_candidate(
@@ -60,18 +74,31 @@ def main():
 
     print()
     print("=" * 60)
-    print("REGRESSION-AWARE ACCEPTANCE DECISION")
+    print("CANDIDATE ACCEPTANCE DECISION")
     print("=" * 60)
     print(f"Decision Status   : {decision.status}")
     print(f"Accepted          : {decision.accepted}")
     print(f"Candidate Version : v{decision.candidate_version}")
-    print(f"Parent Version    : v{decision.parent_version}")
-    print("Gate Verification :")
+    if decision.candidate_sid:
+        print(f"Candidate SID     : {decision.candidate_sid}")
+
+    print("\nGate Results:")
     for gate, passed in decision.gate_results.items():
-        print(f"  - {gate}: {'PASS' if passed else 'FAIL'}")
-    print("Decision Reasons  :")
-    for r in decision.reasons:
-        print(f"  * {r}")
+        mark = "[PASS]" if passed else "[FAIL]"
+        print(f"  {mark} {gate}")
+
+    if decision.reasons:
+        print("\nDecision Reasons:")
+        for r in decision.reasons:
+            print(f"  - {r}")
+
+    if decision.regression_report:
+        reg = decision.regression_report
+        print(f"\nRegression Analysis:")
+        print(f"  Protected Positives Evaluated : {reg.protected_positives_count}")
+        print(f"  Lost Detections               : {reg.lost_detections_count}")
+        print(f"  Regression Rate               : {reg.regression_rate:.4f} (Max: {args.max_regression_rate:.4f})")
+        print(f"  Regression Acceptable         : {reg.acceptable}")
     print("=" * 60)
 
     if args.output:
@@ -79,7 +106,7 @@ def main():
         out_p.parent.mkdir(parents=True, exist_ok=True)
         with out_p.open("w", encoding="utf-8") as f:
             json.dump(decision.to_dict(), f, indent=2)
-        print(f"Decision artifact saved to: {args.output}")
+        print(f"\n[+] Decision recorded to {args.output}")
 
 
 if __name__ == "__main__":

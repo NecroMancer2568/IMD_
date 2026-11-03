@@ -1,0 +1,76 @@
+{
+  "candidate_id": "cand_v1_9900001",
+  "parent_candidate_id": null,
+  "candidate_version": 1,
+  "sid": 9900001,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"HTTP POST Injection Attempt\"; sid:9900001; rev:1; http.method; content:\"POST\"; offset:0; depth:1; http.uri; content:\"/tienda1/publico/anadir.jsp\"; offset:0; depth:0; http.request_body; content:\"id=2&nombre=Jam%n%c9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%n+adir+al+carrito\"; offset:0; depth:0; )",
+  "syntax_valid": false,
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Semantic linting failed: CORRUPTED_HEX_ENCODING: Corrupted percent-encoding found in rule content: ['%n', '%n']. Percent encodings must be valid 2-digit hex.",
+  "metrics": {},
+  "regression_metrics": null,
+  "iteration": 0,
+  "refinement_mode": "E2",
+  "lint_report": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "CORRUPTED_HEX_ENCODING",
+        "severity": "ERROR",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%n%c9rico&preci\"",
+        "explanation": "Corrupted percent-encoding found in rule content: ['%n', '%n']. Percent encodings must be valid 2-digit hex.",
+        "recommendation": "Preserve the exact percent-encoding from observed evidence (e.g. %F3, %E9)."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "OVERLY_SPECIFIC_BODY_LITERAL",
+        "severity": "WARNING",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%n%c9rico&preci...\"",
+        "explanation": "Rule matches an entire long payload string (141 chars) with multiple parameters. This causes severe overfitting and fragile detection across attack variants.",
+        "recommendation": "Match only the minimal distinctive attack payload token or parameter."
+      },
+      {
+        "code": "BODY_CONTENT_NOT_IN_EVIDENCE",
+        "severity": "WARNING",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%n%c9rico&preci\"",
+        "explanation": "Body content literal 'id=2&nombre=Jam%n%c9rico&preci' is not found in observed request body.",
+        "recommendation": "Match specific attack indicators present in the observed request body."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "OVERLY_SPECIFIC_BODY_LITERAL",
+        "severity": "WARNING",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%n%c9rico&preci...\"",
+        "explanation": "Rule matches an entire long payload string (141 chars) with multiple parameters. This causes severe overfitting and fragile detection across attack variants.",
+        "recommendation": "Match only the minimal distinctive attack payload token or parameter."
+      },
+      {
+        "code": "CORRUPTED_HEX_ENCODING",
+        "severity": "ERROR",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%n%c9rico&preci\"",
+        "explanation": "Corrupted percent-encoding found in rule content: ['%n', '%n']. Percent encodings must be valid 2-digit hex.",
+        "recommendation": "Preserve the exact percent-encoding from observed evidence (e.g. %F3, %E9)."
+      },
+      {
+        "code": "BODY_CONTENT_NOT_IN_EVIDENCE",
+        "severity": "WARNING",
+        "buffer": "http.request_body",
+        "option": "content:\"id=2&nombre=Jam%n%c9rico&preci\"",
+        "explanation": "Body content literal 'id=2&nombre=Jam%n%c9rico&preci' is not found in observed request body.",
+        "recommendation": "Match specific attack indicators present in the observed request body."
+      }
+    ]
+  },
+  "raw_llm_response": "alert http $HOME_NET any -> $HOME_NET 8080 (\n    msg:\"HTTP POST Injection Attempt\";\n    sid:9900001;\n    rev:1;\n    http.method; content:\"POST\"; offset:0; depth:1;\n    http.uri; content:\"/tienda1/publico/anadir.jsp\"; offset:0; depth:0;\n    http.request_body; content:\"id=2&nombre=Jam%n%c9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%n+adir+al+carrito\"; offset:0; depth:0;\n)",
+  "prompt_used": "Generate a Suricata rule for this HTTP attack/request.\n\nREQUEST:\nPOST http://localhost:8080/tienda1/publico/anadir.jsp HTTP/1.1\nUser-Agent: Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like Gecko)\nPragma: no-cache\nCache-control: no-cache\nAccept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\nAccept-Encoding: x-gzip, x-deflate, gzip, deflate\nAccept-Charset: utf-8, utf-8;q=0.5, *;q=0.5\nAccept-Language: en\nHost: localhost:8080\nCookie: JSESSIONID=AE29AEEBDE479D5E1A18B4108C8E3CE0\nContent-Type: application/x-www-form-urlencoded\nConnection: close\nContent-Length: 146\n\nid=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\n\nMETHOD: POST\nPATH: http://localhost:8080/tienda1/publico/anadir.jsp\nQUERY: \nBODY: id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\n\nRELATED PUBLIC RULES FROM HYBRID RAG:\n\n\nCANONICAL SURICATA 8.0.7 STRUCTURE:\n\nalert http $HOME_NET any -> $HOME_NET 8080 (\n    msg:\"description\";\n    http.uri;\n    content:\"/malicious-path\";\n    sid:9900001;\n    rev:1;\n)\n\nSURICATA HTTP SIGNATURE CORRECTNESS CONTRACT:\n\n1. CORRECT HTTP BUFFER SELECTION:\n   - Method: Use `http.method;` ONLY for HTTP verbs (e.g. GET, POST, HEAD).\n   - Normalized URI: Use `http.uri;` for normalized URI paths and query strings (decoded %20, %2F).\n   - Raw URI: Use `http.uri.raw;` for wire-encoded URI bytes with percent-encodings intact.\n   - Request Body: Use `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.\n   - Headers: Use `http.header;` for HTTP request headers.\n   - Cookies: Use `http.cookie;` for cookies.\n   - User-Agent: Use `http.user_agent;` for User-Agent strings.\n   - Host: Use `http.host;` for Host headers.\n\n2. METHOD MATCHING (CRITICAL):\n   - Correct: `http.method; content:\"POST\";` or `http.method; content:\"GET\";`\n   - NEVER add offset or depth to exact full-method matches (e.g. NEVER `http.method; content:\"POST\"; offset:1;`).\n     Starting an offset on a method token like POST makes matching impossible.\n   - NEVER put URI, header, or body payload data in the `http.method;` buffer.\n   - Treat standard HTTP methods as complete tokens. Use the observed request method.\n\n3. URI AND QUERY-STRING MATCHING:\n   - Distinguish URI paths, query parameters, and request bodies.\n   - For attacks where the payload is in the request URL query string (e.g. /path?param=payload),\n     match against `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.\n\n4. REQUEST-BODY MATCHING (EVIDENCE-FIRST):\n   - Select `http.request_body;` when actual request evidence demonstrates the relevant content occurs in the body.\n   - Never infer body presence solely from POST or body absence solely from GET.\n   - If an attack occurs in the URI query parameters on a request with an empty or absent body, match against `http.uri;`.\n\n5. EXACT EVIDENCE PRESERVATION:\n   - Preserve encoded content accurately from evidence (e.g. `%F3` must remain `%F3`, `%E9` must remain `%E9`).\n   - Do not corrupt hex escapes into `%n` or `%nr`.\n\n6. GENERALIZATION INSTEAD OF OVERFITTING:\n   - Match the smallest distinctive attack-related signature (e.g. SQL injection snippet, XSS payload).\n   - Avoid matching entire form bodies, session IDs, dynamic cookies, or unobserved paths.\n\n7. STICKY-BUFFER TRANSITIONS:\n   - A sticky buffer selector (e.g. `http.method;`, `http.uri;`, `http.request_body;`) applies to all\n     subsequent `content:` and modifier keywords until another buffer is declared.\n   - Always declare the sticky buffer immediately before the `content:` pattern it applies to.\n\n\nIMPORTANT SYNTAX RULES:\n1. The HTTP buffer is a selector and MUST NOT receive a value directly.\n   Correct:\n       http.uri;\n       content:\"/malicious-path\";\n   Incorrect:\n       http.uri:\"/malicious-path\";\n\n2. Explicitly prohibited syntax:\n   - NEVER use http.query or http_query\n   - NEVER use key as a rule option\n   - NEVER use port as a rule option (destination port belongs in the rule header, e.g. `-> $HOME_NET 8080`)\n   - NEVER use http.uri:\"...\" or http.method:\"...\"\n\nRULE GENERATION BEHAVIOR:\n1. Inspect the complete HTTP request evidence.\n2. Identify the actual malicious characteristic from the observed evidence.\n3. Select the appropriate HTTP buffer corresponding to where the evidence actually resides.\n4. Match the smallest distinctive attack signature without overfitting entire form bodies.\n5. Generate valid Suricata 8.0.7 syntax.\n6. Use sid:9900001.\n7. Use rev:1.\n8. Return exactly one rule on a single line.\n9. Return only the rule.\n10. No Markdown, no code fences, no explanation.\n",
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

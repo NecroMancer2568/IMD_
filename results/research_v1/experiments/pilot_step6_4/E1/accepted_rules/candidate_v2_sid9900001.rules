@@ -1,0 +1,1 @@
+alert http $HOME_NET any -> $HOME_NET 8080 ( msg:"Malicious POST request to /tienda1/publico/anadir.jsp"; http.method; content:"POST"; http.uri; content:"/tienda1/publico/anadir.jsp"; content:"id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito"; sid:9900001; rev:1; )

@@ -1,0 +1,17 @@
+{
+  "candidate_id": "cand_v4_9900005",
+  "parent_candidate_id": "cand_v3_9900005",
+  "candidate_version": 4,
+  "sid": 9900005,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET any ( msg:\"HTTP POST request with malicious payload\"; sid:9900005; rev:4; http.method; http.request_body; content:\"modo=entrar&login=bob%40%3CSCRipt%3Ealert%28Paros%29%3C%2FscrIPT%3E.parosproxy.org&pwd=84m3ri156&remember=on&B1=Entrar\"; offset:1; nocase; )",
+  "syntax_valid": false,
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Syntax validation failed: E: detect: previous sticky buffer has no matches\nE: detect: error parsing signature \"alert http $HOME_NET any -> $HOME_NET any ( msg:\"HTTP POST request with malicious payload\"; sid:9900005; rev:4; http.method; http.request_body; content:\"modo=entrar&login=bob%40%3CSCRipt%3Ealert%28Paros%29%3C%2FscrIPT%3E.parosproxy.org&pwd=84m3ri156&remember=on&B1=Entrar\"; offset:1; nocase; )\" from file C:\\Users\\mohit\\AppData\\Local\\Temp\\tmpdtjxjsvf\\candidate.rules at line 1\nE: suricata: Loading signatures failed.\n",
+  "metrics": {},
+  "regression_metrics": null,
+  "iteration": 3,
+  "refinement_mode": "E4",
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

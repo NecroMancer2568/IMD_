@@ -1,0 +1,96 @@
+Generate a Suricata rule for this HTTP attack/request.
+
+REQUEST:
+GET http://localhost:8080/tienda1/publico/anadir.jsp?id=2%2F&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=49&B1=A%F1adir+al+carrito HTTP/1.1
+User-Agent: Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like Gecko)
+Pragma: no-cache
+Cache-control: no-cache
+Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+Accept-Encoding: x-gzip, x-deflate, gzip, deflate
+Accept-Charset: utf-8, utf-8;q=0.5, *;q=0.5
+Accept-Language: en
+Host: localhost:8080
+Cookie: JSESSIONID=F563B5262843F12ECAE41815ABDEEA54
+Connection: close
+
+METHOD: GET
+PATH: http://localhost:8080/tienda1/publico/anadir.jsp
+QUERY: id=2%2F&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=49&B1=A%F1adir+al+carrito
+BODY: 
+
+RELATED PUBLIC RULES FROM HYBRID RAG:
+
+
+CANONICAL SURICATA 8.0.3 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET any (
+    msg:"description";
+    http.uri;
+    content:"/malicious-path";
+    sid:9900002;
+    rev:1;
+)
+
+IMPORTANT SYNTAX RULES:
+
+1. The HTTP buffer is a selector and MUST NOT receive a value directly.
+   Correct:
+       http.uri;
+       content:"/malicious-path";
+   Incorrect:
+       http.uri:"/malicious-path";
+
+   Correct:
+       http.method;
+       content:"GET";
+   Incorrect:
+       http.method:"GET";
+
+   Correct:
+       http.request_body;
+       content:"malicious-payload";
+   Incorrect:
+       http.request_body:"malicious-payload";
+
+   Correct:
+       http.header;
+       content:"User-Agent";
+   Incorrect:
+       http.header:"User-Agent";
+
+2. Use only ONE appropriate HTTP buffer in this project:
+   - For URL/query-string characteristics: use http.uri;
+   - For POST/request-body characteristics: use http.request_body;
+   - For HTTP methods: use http.method;
+   - For HTTP headers: use http.header;
+
+3. Explicitly prohibited syntax:
+   - NEVER use http.query
+   - NEVER use http_query
+   - NEVER use key as a rule option
+   - NEVER use port as a rule option
+   - NEVER use http.uri:"..."
+   - NEVER use http.method:"..."
+   - NEVER use http.request_body:"..."
+   - NEVER use http.header:"..."
+
+4. The destination port belongs in the rule header (e.g. `-> $HOME_NET 8080`), not as a `port:8080;` option.
+5. Never invent Suricata keywords or rule options.
+6. The HTTP buffer selector must appear BEFORE the content it applies to.
+
+RULE GENERATION BEHAVIOR:
+1. Inspect the complete HTTP request.
+2. Identify the actual malicious characteristic.
+3. Select the appropriate ONE HTTP buffer.
+4. Match the smallest useful malicious characteristic.
+5. Consider URL encoding where relevant.
+6. Avoid copying the entire request unless necessary.
+7. Avoid generic benign matches.
+8. Generate valid Suricata 8.0.3 syntax.
+9. Use sid:9900002.
+10. Use rev:1.
+11. Return exactly one rule.
+12. Return only the rule.
+13. No Markdown.
+14. No code fences.
+15. No explanation.

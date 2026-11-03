@@ -11,7 +11,10 @@ from pathlib import Path
 
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SURICATA_CONFIG = str(REPO_ROOT / "test_suricata_eve.yaml")
+
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from ids_agent.acceptance import AcceptancePolicy
 from ids_agent.llm import LLMClient
@@ -28,7 +31,15 @@ def main():
     parser.add_argument("--config", default="config/refinement_experiment.yaml", help="Configuration YAML.")
     parser.add_argument("--output-dir", default="results/research_v1/refinement", help="Output directory.")
     parser.add_argument("--suricata", default="suricata", help="Path to suricata binary.")
+    parser.add_argument("--suricata-config", default=DEFAULT_SURICATA_CONFIG, help="Path to Suricata YAML configuration file.")
     args = parser.parse_args()
+
+    config_path = Path(args.suricata_config) if args.suricata_config else None
+    if config_path and not config_path.exists():
+        print(f"[-] Error: Suricata configuration file not found: {args.suricata_config}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"[+] Using Suricata configuration: {args.suricata_config}")
 
     # Load configuration
     cfg_path = Path(args.config)
@@ -116,6 +127,7 @@ def main():
         max_regression_rate=acc_cfg.get("max_regression_rate", 0.05),
         min_detection_improvement=acc_cfg.get("min_detection_improvement", 0.0),
         suricata_bin=args.suricata,
+        suricata_config=args.suricata_config,
     )
     history_tracker = CandidateHistoryTracker(root_dir=args.output_dir)
 
@@ -123,6 +135,7 @@ def main():
         llm=llm,
         rag=rag,
         suricata=args.suricata,
+        suricata_config=args.suricata_config,
         acceptance_policy=policy,
         history_tracker=history_tracker,
         max_attack_examples=ce_cfg.get("max_attack_examples", 5),

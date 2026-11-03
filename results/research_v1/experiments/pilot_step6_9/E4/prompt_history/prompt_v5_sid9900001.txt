@@ -1,0 +1,97 @@
+Refine this Suricata rule using dual-sided counterexample feedback (Iteration 4).
+
+ORIGINAL MALICIOUS SEED:
+Method: GET
+Path: http://localhost:8080/tienda1/publico/autenticar.jsp
+Query: modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar
+Body: 
+
+CURRENT RULE:
+alert http $HOME_NET any -> $HOME_NET 8080 ( msg:"Malicious login attempt"; content:"GET"; http.uri; content:"/tienda1/publico/autenticar.jsp"; content:"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar"; sid:9900001; rev:3; )
+
+BOOTSTRAP REFINEMENT (NO INCUMBENT ESTABLISHED):
+Previous candidate was rejected: Bootstrap candidate rejected on discovery data: Candidate achieves 0 true positives (alerts=0), failing minimum detection threshold (1).
+You must modify the rule conditions to achieve true positive detections on attacks while keeping FPR <= 0.05.
+
+VERIFIED MISSED ATTACK VARIATIONS (False Negatives - Rule failed to alert):
+
+[Missed Variant #1]
+  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: normalization_mismatch
+  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.
+  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.
+
+[Missed Variant #2]
+  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: normalization_mismatch
+  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.
+  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.
+
+[Missed Variant #3]
+  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: normalization_mismatch
+  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.
+  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.
+
+[Missed Variant #4]
+  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: normalization_mismatch
+  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.
+  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.
+
+[Missed Variant #5]
+  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp
+  Mutation Applied: None (Split: None)
+  Diagnosis: normalization_mismatch
+  Evidence: Rule searches http.uri for raw percent encoding ('modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar'). Suricata normalizes http.uri by URL-decoding (%20 -> space, %2F -> /). Content search on http.uri will miss normalized traffic.
+  Recommended Fix: Use decoded characters in http.uri (e.g. space or /) or use http.uri.raw; to match wire encodings.
+
+VERIFIED BENIGN FALSE POSITIVES (FP):
+None observed (Zero false alarms on benign traffic).
+
+SUCCESSFUL DETECTION ANCHORS (TP):
+No prior detections to preserve.
+
+RELATED PUBLIC RULES:
+
+
+CANONICAL SURICATA 8.0.7 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"description";
+    http.method; content:"GET";
+    http.uri; content:"/malicious-path";
+    sid:9900001;
+    rev:4;
+)
+
+CRITICAL BUFFER & DETECTION RULES:
+1. Method: `http.method; content:"POST";` (or GET). NEVER place offset or depth on http.method.
+   - Suricata does NOT support regex alternation in content! NEVER write `content:"POST|GET";` or `content:"/path1|/path2";`. Each content option matches a literal byte sequence.
+   - If a rule should match either GET or POST, omit the `http.method;` buffer entirely and match on URI or body.
+2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).
+   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.
+3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.
+   - Never infer body presence solely from POST or body absence solely from GET.
+   - NEVER place query string parameters inside http.request_body, and NEVER place body parameters inside http.uri.
+4. Headers: `http.header;` for HTTP request headers.
+5. SQL Injection & Cross-Parameter Generalization:
+   - Decouple attack syntax from parameter names! Do NOT include specific parameter names (e.g. `pwd=`, `id=`, `login=`) unless strictly necessary.
+   - To match SQL injection across different parameters or requests, match characteristic SQL injection syntax (e.g., quotes `'`, SQL comments `--`, `/*`, or SQL keywords `UNION`, `SELECT`, `DROP`, `OR '1'='1'`) rather than the parameter name prefix.
+   - If an attack variation is in the query string or body, inspect the appropriate buffer (`http.uri;` or `http.request_body;`) for the SQL injection token directly.
+6. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
+7. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).
+
+
+REFINEMENT OBJECTIVES:
+1. Generalization: Update conditions to detect the missed attack variations.
+2. Specificity: Ensure the rule does NOT alert on the benign false positives.
+3. Non-Regression: Preserve detection of the successful attack anchors.
+4. Buffer Correctness: Select http.request_body; when evidence shows body content regardless of method, and http.uri; for URL query strings.
+5. If lint diagnostics report impossible offsets or mismatched buffers, resolve them.
+6. Return exactly one valid Suricata rule on a single line.
+7. No Markdown, no code fences, no explanation.

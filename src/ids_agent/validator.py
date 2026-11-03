@@ -30,7 +30,10 @@ def validate_rule(rule, suricata="suricata", config=None):
         path.write_text(rule + "\n", encoding="utf-8")
         cmd = [suricata, "-T", "-l", str(d), "-S", str(path)]
         if config:
-            cmd += ["-c", config]
+            config_p = Path(config)
+            if not config_p.exists():
+                raise FileNotFoundError(f"Suricata configuration file not found: {config}")
+            cmd += ["-c", str(config_p)]
         result = subprocess.run(
             cmd,
             text=True,

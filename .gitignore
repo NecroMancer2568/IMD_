@@ -49,3 +49,11 @@ suricata.log
 fast.log
 stats.log
 .DS_Store
+
+# Allow Step 6.11 diagnostics, experiments, and family ground truth
+!results/research_v1/diagnostics/
+!results/research_v1/diagnostics/**
+!results/research_v1/experiments/
+!results/research_v1/experiments/**
+!data/processed/research_v1/experiments/
+!data/processed/research_v1/experiments/**

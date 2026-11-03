@@ -41,8 +41,9 @@ STRICT RULES:
 - NEVER use http.query.
 - NEVER invent HTTP keywords.
 - NEVER use an HTTP keyword that is not listed above.
-- For query-string or URL matching, use http.uri.
-- For POST/request-body matching, use http.request_body.
+- For query-string or URL matching, use http.uri or http.uri.raw.
+- For request-body matching, select http.request_body when actual request evidence contains the body content, regardless of HTTP method.
+- Never infer body presence solely from POST or body absence solely from GET.
 - For HTTP method matching, use http.method.
 - For HTTP header matching, use http.header.
 - Do not use obsolete http_query:1 syntax.
@@ -173,11 +174,7 @@ class LLMClient:
                         "max_completion_tokens":
                             self.max_completion_tokens,
 
-                        "reasoning_effort":
-                            self.reasoning_effort,
-
-                        "include_reasoning":
-                            False,
+                        
 
                         "messages": [
                             {

@@ -97,7 +97,7 @@ def test_refinement_engine_end_to_end_cycle(tmp_path, monkeypatch):
 
     llm = MockDeterministicLLM()
     tracker = CandidateHistoryTracker(root_dir=str(tmp_path / "refinement"))
-    policy = AcceptancePolicy(max_fpr=0.05, max_regression_rate=0.05, require_suricata_validation=False)
+    policy = AcceptancePolicy(max_fpr=0.05, max_regression_rate=0.05, require_suricata_validation=False, min_true_positives=0)
 
     engine = RefinementEngine(
         llm=llm,

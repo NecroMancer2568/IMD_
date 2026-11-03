@@ -1,0 +1,1763 @@
+{
+  "E0": [
+    {
+      "candidate_id": "cand_v1_9900001",
+      "candidate_version": 1,
+      "iteration": 0,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v1_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 1,
+          "benign_tn": 29,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.03333333333333333,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 1,
+          "broad_tn": 29,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.03333333333333333,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    }
+  ],
+  "E1": [
+    {
+      "candidate_id": "cand_v1_9900001",
+      "candidate_version": 1,
+      "iteration": 0,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v1_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 1,
+          "benign_tn": 29,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.03333333333333333,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 1,
+          "broad_tn": 29,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.03333333333333333,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v2_9900001",
+      "candidate_version": 2,
+      "iteration": 1,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v2_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v3_9900001",
+      "candidate_version": 3,
+      "iteration": 2,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:2; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v3_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v4_9900001",
+      "candidate_version": 4,
+      "iteration": 3,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:3; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v4_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": {
+        "candidate_id": "cand_v4_9900001",
+        "evaluation_partition": "generalization_validation",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 16,
+          "positive_denominator": 16,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 3
+        },
+        "non_target_attack_breakdown": {
+          "cross_site_scripting": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "ambiguous_or_unclassified": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      }
+    }
+  ],
+  "E2": [
+    {
+      "candidate_id": "cand_v1_9900001",
+      "candidate_version": 1,
+      "iteration": 0,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=es%27pec%27ia%2Fl\"; sid:9900001; rev:1; )",
+      "accepted_originally": true,
+      "discovery_stratified": {
+        "candidate_id": "cand_v1_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 1,
+            "missed": 11
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 1,
+          "broad_fn": 29,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.03333333333333333,
+          "broad_precision": 1.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.06451612903225806
+        }
+      },
+      "generalization_validation_stratified": {
+        "candidate_id": "cand_v1_9900001",
+        "evaluation_partition": "generalization_validation",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 16,
+          "positive_denominator": 16,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 3
+        },
+        "non_target_attack_breakdown": {
+          "cross_site_scripting": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "ambiguous_or_unclassified": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      }
+    },
+    {
+      "candidate_id": "cand_v2_9900001",
+      "candidate_version": 2,
+      "iteration": 1,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=es%27pec%27ia%2Fl\"; sid:9900001; rev:2; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v2_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 0,
+          "positive_denominator": 0,
+          "benign_fp": 0,
+          "benign_tn": 0,
+          "negative_denominator": 0,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 0
+        },
+        "non_target_attack_breakdown": {},
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 0,
+          "broad_fp": 0,
+          "broad_tn": 0,
+          "positive_denominator": 0,
+          "negative_denominator": 0,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v3_9900001",
+      "candidate_version": 3,
+      "iteration": 2,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=es%27pec%27ia%2Fl\"; sid:9900001; rev:2; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v3_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 1,
+            "missed": 11
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 1,
+          "broad_fn": 29,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.03333333333333333,
+          "broad_precision": 1.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.06451612903225806
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v4_9900001",
+      "candidate_version": 4,
+      "iteration": 3,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=|';|DROP|\"; sid:9900001; rev:4; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v4_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 0,
+          "positive_denominator": 0,
+          "benign_fp": 0,
+          "benign_tn": 0,
+          "negative_denominator": 0,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 0
+        },
+        "non_target_attack_breakdown": {},
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 0,
+          "broad_fp": 0,
+          "broad_tn": 0,
+          "positive_denominator": 0,
+          "negative_denominator": 0,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v5_9900001",
+      "candidate_version": 5,
+      "iteration": 4,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=.*\"; sid:9900001; rev:5; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v5_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v6_9900001",
+      "candidate_version": 6,
+      "iteration": 5,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=.*\"; sid:9900001; rev:6; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v6_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    }
+  ],
+  "E3": [
+    {
+      "candidate_id": "cand_v1_9900001",
+      "candidate_version": 1,
+      "iteration": 0,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v1_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 1,
+          "benign_tn": 29,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.03333333333333333,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 1,
+          "broad_tn": 29,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.03333333333333333,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v2_9900001",
+      "candidate_version": 2,
+      "iteration": 1,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2FL%26remember=off\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v2_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v3_9900001",
+      "candidate_version": 3,
+      "iteration": 2,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2FL%26remember=off\"; sid:9900001; rev:2; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v3_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v4_9900001",
+      "candidate_version": 4,
+      "iteration": 3,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2FL%26remember=off\"; sid:9900001; rev:2; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v4_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": {
+        "candidate_id": "cand_v4_9900001",
+        "evaluation_partition": "generalization_validation",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 16,
+          "positive_denominator": 16,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 3
+        },
+        "non_target_attack_breakdown": {
+          "cross_site_scripting": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "ambiguous_or_unclassified": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      }
+    }
+  ],
+  "E4": [
+    {
+      "candidate_id": "cand_v1_9900001",
+      "candidate_version": 1,
+      "iteration": 0,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v1_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 1,
+          "benign_tn": 29,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.03333333333333333,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 1,
+          "broad_tn": 29,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.03333333333333333,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v2_9900001",
+      "candidate_version": 2,
+      "iteration": 1,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"GET|POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v2_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 0,
+          "positive_denominator": 0,
+          "benign_fp": 0,
+          "benign_tn": 0,
+          "negative_denominator": 0,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 0
+        },
+        "non_target_attack_breakdown": {},
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 0,
+          "broad_fp": 0,
+          "broad_tn": 0,
+          "positive_denominator": 0,
+          "negative_denominator": 0,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v3_9900001",
+      "candidate_version": 3,
+      "iteration": 2,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:2; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v3_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 0,
+          "positive_denominator": 0,
+          "benign_fp": 0,
+          "benign_tn": 0,
+          "negative_denominator": 0,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 0
+        },
+        "non_target_attack_breakdown": {},
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 0,
+          "broad_fp": 0,
+          "broad_tn": 0,
+          "positive_denominator": 0,
+          "negative_denominator": 0,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v4_9900001",
+      "candidate_version": 4,
+      "iteration": 3,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:3; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v4_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v5_9900001",
+      "candidate_version": 5,
+      "iteration": 4,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"GET|POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:4; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v5_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 0,
+          "positive_denominator": 0,
+          "benign_fp": 0,
+          "benign_tn": 0,
+          "negative_denominator": 0,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 0
+        },
+        "non_target_attack_breakdown": {},
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 0,
+          "broad_fp": 0,
+          "broad_tn": 0,
+          "positive_denominator": 0,
+          "negative_denominator": 0,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v6_9900001",
+      "candidate_version": 6,
+      "iteration": 5,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar\"; sid:9900001; rev:5; )",
+      "accepted_originally": true,
+      "discovery_stratified": {
+        "candidate_id": "cand_v6_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 1,
+            "missed": 11
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 1,
+          "broad_fn": 29,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.03333333333333333,
+          "broad_precision": 1.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.06451612903225806
+        }
+      },
+      "generalization_validation_stratified": {
+        "candidate_id": "cand_v6_9900001",
+        "evaluation_partition": "generalization_validation",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 16,
+          "positive_denominator": 16,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 3
+        },
+        "non_target_attack_breakdown": {
+          "cross_site_scripting": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "ambiguous_or_unclassified": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      }
+    }
+  ],
+  "E5": [
+    {
+      "candidate_id": "cand_v1_9900001",
+      "candidate_version": 1,
+      "iteration": 0,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=es%27pec%27ia%2FL\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v1_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v2_9900001",
+      "candidate_version": 2,
+      "iteration": 1,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=.*\"; sid:9900001; rev:1; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v2_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v3_9900001",
+      "candidate_version": 3,
+      "iteration": 2,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=.*\"; sid:9900001; rev:2; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v3_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v4_9900001",
+      "candidate_version": 4,
+      "iteration": 3,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=.*'\"; sid:9900001; rev:3; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v4_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v5_9900001",
+      "candidate_version": 5,
+      "iteration": 4,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; content:\"pwd=.*'\"; sid:9900001; rev:4; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v5_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 9,
+          "positive_denominator": 9,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 12
+        },
+        "non_target_attack_breakdown": {
+          "ambiguous_or_unclassified": {
+            "total": 12,
+            "alerted": 0,
+            "missed": 12
+          },
+          "cross_site_scripting": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": null
+    },
+    {
+      "candidate_id": "cand_v6_9900001",
+      "candidate_version": 6,
+      "iteration": 5,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"Malicious login attempt\"; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; http.request_body; content:\"pwd=.*'\"; sid:9900001; rev:5; )",
+      "accepted_originally": false,
+      "discovery_stratified": {
+        "candidate_id": "cand_v6_9900001",
+        "evaluation_partition": "discovery",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 0,
+          "positive_denominator": 0,
+          "benign_fp": 0,
+          "benign_tn": 0,
+          "negative_denominator": 0,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 0
+        },
+        "non_target_attack_breakdown": {},
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 0,
+          "broad_fp": 0,
+          "broad_tn": 0,
+          "positive_denominator": 0,
+          "negative_denominator": 0,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      },
+      "generalization_validation_stratified": {
+        "candidate_id": "cand_v6_9900001",
+        "evaluation_partition": "generalization_validation",
+        "target_family": "sql_injection",
+        "target_family_metrics": {
+          "target_tp": 0,
+          "target_fn": 16,
+          "positive_denominator": 16,
+          "benign_fp": 0,
+          "benign_tn": 30,
+          "negative_denominator": 30,
+          "target_recall": 0.0,
+          "target_precision": 0.0,
+          "benign_fpr": 0.0,
+          "target_f1": 0.0,
+          "ambiguous_excluded_count": 3
+        },
+        "non_target_attack_breakdown": {
+          "cross_site_scripting": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "server_side_include": {
+            "total": 5,
+            "alerted": 0,
+            "missed": 5
+          },
+          "ambiguous_or_unclassified": {
+            "total": 3,
+            "alerted": 0,
+            "missed": 3
+          },
+          "other_malicious": {
+            "total": 1,
+            "alerted": 0,
+            "missed": 1
+          }
+        },
+        "broad_binary_metrics": {
+          "broad_tp": 0,
+          "broad_fn": 30,
+          "broad_fp": 0,
+          "broad_tn": 30,
+          "positive_denominator": 30,
+          "negative_denominator": 30,
+          "broad_recall": 0.0,
+          "broad_precision": 0.0,
+          "broad_fpr": 0.0,
+          "broad_f1": 0.0
+        }
+      }
+    }
+  ]
+}

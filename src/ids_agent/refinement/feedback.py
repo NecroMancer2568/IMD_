@@ -10,11 +10,68 @@ from .schemas import RefinementMode
 
 class FeedbackFormatter:
     """
-    Constructs versioned refinement prompts for Qwen 4B across E1-E5 experimental modes.
+    Constructs versioned refinement prompts for LLM across E1-E5 experimental modes.
     """
 
+    SURICATA_CONTRACT = """CANONICAL SURICATA 8.0.7 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"description";
+    http.method; content:"GET";
+    http.uri; content:"/malicious-path";
+    sid:{sid};
+    rev:{iteration};
+)
+
+CRITICAL BUFFER & DETECTION RULES:
+1. Method: `http.method; content:"POST";` (or GET). NEVER place offset or depth on http.method.
+   - Suricata does NOT support regex alternation in content! NEVER write `content:"POST|GET";` or `content:"/path1|/path2";`. Each content option matches a literal byte sequence.
+   - If a rule should match either GET or POST, omit the `http.method;` buffer entirely and match on URI or body.
+2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).
+   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.
+3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.
+   - Never infer body presence solely from POST or body absence solely from GET.
+   - NEVER place query string parameters inside http.request_body, and NEVER place body parameters inside http.uri.
+4. Headers: `http.header;` for HTTP request headers.
+5. SQL Injection & Cross-Parameter Generalization:
+   - Decouple attack syntax from parameter names! Do NOT include specific parameter names (e.g. `pwd=`, `id=`, `login=`) unless strictly necessary.
+   - To match SQL injection across different parameters or requests, match characteristic SQL injection syntax (e.g., quotes `'`, SQL comments `--`, `/*`, or SQL keywords `UNION`, `SELECT`, `DROP`, `OR '1'='1'`) rather than the parameter name prefix.
+   - If an attack variation is in the query string or body, inspect the appropriate buffer (`http.uri;` or `http.request_body;`) for the SQL injection token directly.
+6. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
+7. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).
+"""
+
     @staticmethod
+    def format_lint_feedback(lint_result: Optional[Dict[str, Any]]) -> str:
+        """
+        Formats semantic lint diagnostics as actionable feedback for the LLM.
+        """
+        if not lint_result:
+            return ""
+        errors = lint_result.get("errors", [])
+        warnings = lint_result.get("warnings", [])
+        if not errors and not warnings:
+            return ""
+
+        lines = ["SEMANTIC RULE LINT DIAGNOSTICS:"]
+        for err in errors:
+            code = err.get('code')
+            lines.append(f"- [ERROR] {code}: {err.get('explanation')}")
+            lines.append(f"  Fix: {err.get('recommendation')}")
+            if code == "HTTP_EVIDENCE_BUFFER_MISMATCH":
+                lines.append("  CANONICAL CORRECTION GUIDANCE:")
+                lines.append("  - Offending option: literal placed under wrong sticky buffer.")
+                lines.append("  - Rule: If evidence shows payload in URL query string, scope under `http.uri; content:\"<string>\";`.")
+                lines.append("  - Rule: If evidence shows payload in POST body, scope under `http.request_body; content:\"<string>\";`.")
+                lines.append("  - Example fix: Replace `http.uri; content:\"body_data\";` with `http.request_body; content:\"body_data\";` (or vice-versa).")
+        for warn in warnings:
+            lines.append(f"- [WARNING] {warn.get('code')}: {warn.get('explanation')}")
+            lines.append(f"  Fix: {warn.get('recommendation')}")
+        return "\n".join(lines)
+
+    @classmethod
     def format_prompt(
+        cls,
         mode: RefinementMode,
         request: Dict[str, Any],
         current_rule: str,
@@ -23,6 +80,11 @@ class FeedbackFormatter:
         iteration: int = 1,
         eval_metrics: Optional[Dict[str, Any]] = None,
         counterexamples: Optional[Dict[str, List[Counterexample]]] = None,
+        lint_result: Optional[Dict[str, Any]] = None,
+        rejection_reason: Optional[str] = None,
+        syntax_error: Optional[str] = None,
+        no_op_mutation: bool = False,
+        is_bootstrap: bool = False,
     ) -> str:
         """
         Build the prompt according to the active experiment mode.
@@ -31,28 +93,42 @@ class FeedbackFormatter:
             f"- {x['rule']['raw']}" for x in (retrieved_rules or [])
         )
 
-        syntax_rules = """CANONICAL SURICATA 8.0.3 STRUCTURE:
+        syntax_rules = cls.SURICATA_CONTRACT.format(sid=sid, iteration=iteration)
+        lint_section = cls.format_lint_feedback(lint_result)
 
-alert http $HOME_NET any -> $HOME_NET any (
-    msg:"description";
-    http.uri;
-    content:"/malicious-path";
-    sid:{sid};
-    rev:{iteration};
-)
+        diagnostic_blocks = []
+        if is_bootstrap:
+            diagnostic_blocks.append(
+                "BOOTSTRAP REFINEMENT (NO INCUMBENT ESTABLISHED):\n"
+                f"Previous candidate was rejected: {rejection_reason or 'Failed acceptance policy'}\n"
+                "You must modify the rule conditions to achieve true positive detections on attacks while keeping FPR <= 0.05."
+            )
+        elif rejection_reason:
+            diagnostic_blocks.append(
+                f"PREVIOUS CANDIDATE REJECTED:\n{rejection_reason}\nYou must modify predicates to improve performance or fix violations."
+            )
 
-CRITICAL BUFFER RULES:
-1. Use only ONE appropriate HTTP buffer selector:
-   - http.uri; (normalized/decoded URI path & query parameters)
-   - http.uri.raw; (raw wire URI bytes with percent encodings intact)
-   - http.request_body; (POST body payload bytes, form-urlencoded)
-   - http.method; (HTTP method: GET, POST, HEAD)
-   - http.header; (HTTP request headers)
-2. Suricata normalizes http.uri by decoding %20 to space and %2F to /. Do NOT search http.uri for %20 or %2F unless matching http.uri.raw;.
-3. Always place the buffer selector BEFORE the content option it applies to.
-4. Use nocase; modifier when matching case-insensitive attack patterns (such as SQL keywords).
-5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
-""".format(sid=sid, iteration=iteration)
+        if syntax_error:
+            diagnostic_blocks.append(
+                f"SURICATA SYNTAX ERROR IN PREVIOUS CANDIDATE:\n{syntax_error}\n"
+                "CRITICAL: Do NOT use pipe '|' for alternation inside content (e.g. content:\"POST|GET\"; is INVALID). "
+                "In Suricata, pipe starts a hex block. Content matches exact byte strings only."
+            )
+
+        if no_op_mutation:
+            diagnostic_blocks.append(
+                "CRITICAL: NO-OP MUTATION DETECTED!\n"
+                "Your previous candidate made NO meaningful semantic change to detection predicates (only metadata/rev/sid/msg changed).\n"
+                "You MUST actually modify, generalize, or narrow the matching content, uri, method, or buffer predicates!\n"
+                "GUIDANCE FOR SQL INJECTION GENERALIZATION:\n"
+                "- Do NOT match the entire form body or full query string (e.g. do not require the whole 70+ character query).\n"
+                "- Match the core SQL injection indicator (e.g. quote delimiters, SQL keywords like UNION, DROP, SELECT, or comment tokens).\n"
+                "- If the attack payload is delivered via POST, inspect `http.request_body;` or omit the method restriction to match both GET and POST."
+            )
+
+        bootstrap_header = "\n\n".join(diagnostic_blocks)
+        if bootstrap_header:
+            bootstrap_header += "\n\n"
 
         # ----------------------------------------------------
         # E1: Ordinary Aggregate Empirical Feedback
@@ -67,6 +143,10 @@ CRITICAL BUFFER RULES:
                     f"FPR={eval_metrics.get('fpr', 0.0):.2f}, "
                     f"F1={eval_metrics.get('f1', 0.0):.2f}"
                 )
+            feedback_block = f"{bootstrap_header}AGGREGATE EMPIRICAL FEEDBACK:\n{metrics_summary}"
+            if lint_section:
+                feedback_block += f"\n\n{lint_section}"
+
             return f"""Refine this Suricata rule using aggregate empirical feedback (Iteration {iteration}).
 
 ORIGINAL MALICIOUS SEED:
@@ -78,8 +158,7 @@ Body: {request.get('body', '')}
 CURRENT RULE:
 {current_rule}
 
-AGGREGATE EMPIRICAL FEEDBACK:
-{metrics_summary}
+{feedback_block}
 
 RELATED PUBLIC RULES:
 {retrieved_examples}
@@ -88,6 +167,7 @@ RELATED PUBLIC RULES:
 
 INSTRUCTIONS:
 - Improve rule recall and precision based on empirical feedback.
+- If lint errors are present, fix them immediately (e.g. remove offset from method, select proper buffer).
 - Return exactly one valid Suricata rule on a single line.
 - No Markdown, no code fences, no explanation.
 """
@@ -100,14 +180,15 @@ INSTRUCTIONS:
         benign_fps = ce_dict.get("benign_false_positives", [])
         anchors = ce_dict.get("successful_anchors", [])
 
-        missed_section = FeedbackFormatter._format_missed_attacks(missed)
-        benign_section = FeedbackFormatter._format_benign_fps(benign_fps)
-        anchors_section = FeedbackFormatter._format_anchors(anchors)
+        missed_section = cls._format_missed_attacks(missed)
+        benign_section = cls._format_benign_fps(benign_fps)
+        anchors_section = cls._format_anchors(anchors)
 
         # ----------------------------------------------------
         # E2: Attack-Only Counterexample Feedback
         # ----------------------------------------------------
         if mode == RefinementMode.E2_ATTACK_COUNTEREXAMPLES:
+            extra_lint = f"\n\n{lint_section}" if lint_section else ""
             return f"""Refine this Suricata rule to detect missed attack variations (Iteration {iteration}).
 
 ORIGINAL MALICIOUS SEED:
@@ -119,7 +200,7 @@ Body: {request.get('body', '')}
 CURRENT RULE:
 {current_rule}
 
-{missed_section}
+{bootstrap_header}{missed_section}{extra_lint}
 
 RELATED PUBLIC RULES:
 {retrieved_examples}
@@ -129,6 +210,7 @@ RELATED PUBLIC RULES:
 INSTRUCTIONS:
 - Modify the rule conditions to successfully detect the missed attack variations above.
 - Address the specific diagnoses (e.g. case sensitivity, normalization, buffer mismatches).
+- If lint diagnostics indicate impossible offsets or wrong buffers, correct them.
 - Return exactly one valid Suricata rule on a single line.
 - No Markdown, no code fences, no explanation.
 """
@@ -137,6 +219,7 @@ INSTRUCTIONS:
         # E3: Benign-Only Counterexample Feedback
         # ----------------------------------------------------
         if mode == RefinementMode.E3_BENIGN_COUNTEREXAMPLES:
+            extra_lint = f"\n\n{lint_section}" if lint_section else ""
             return f"""Refine this Suricata rule to eliminate false positives on benign traffic (Iteration {iteration}).
 
 ORIGINAL MALICIOUS SEED:
@@ -148,7 +231,7 @@ Body: {request.get('body', '')}
 CURRENT RULE:
 {current_rule}
 
-{benign_section}
+{bootstrap_header}{benign_section}{extra_lint}
 
 RELATED PUBLIC RULES:
 {retrieved_examples}
@@ -165,6 +248,7 @@ INSTRUCTIONS:
         # ----------------------------------------------------
         # E4 & E5: Dual-Sided Counterexample Feedback
         # ----------------------------------------------------
+        extra_lint = f"\n\n{lint_section}" if lint_section else ""
         return f"""Refine this Suricata rule using dual-sided counterexample feedback (Iteration {iteration}).
 
 ORIGINAL MALICIOUS SEED:
@@ -176,11 +260,11 @@ Body: {request.get('body', '')}
 CURRENT RULE:
 {current_rule}
 
-{missed_section}
+{bootstrap_header}{missed_section}
 
 {benign_section}
 
-{anchors_section}
+{anchors_section}{extra_lint}
 
 RELATED PUBLIC RULES:
 {retrieved_examples}
@@ -191,9 +275,10 @@ REFINEMENT OBJECTIVES:
 1. Generalization: Update conditions to detect the missed attack variations.
 2. Specificity: Ensure the rule does NOT alert on the benign false positives.
 3. Non-Regression: Preserve detection of the successful attack anchors.
-4. Buffer Correctness: Use http.request_body; for POST payloads, http.uri; for URL query strings, and nocase; where appropriate.
-5. Return exactly one valid Suricata rule on a single line.
-6. No Markdown, no code fences, no explanation.
+4. Buffer Correctness: Select http.request_body; when evidence shows body content regardless of method, and http.uri; for URL query strings.
+5. If lint diagnostics report impossible offsets or mismatched buffers, resolve them.
+6. Return exactly one valid Suricata rule on a single line.
+7. No Markdown, no code fences, no explanation.
 """
 
     @staticmethod

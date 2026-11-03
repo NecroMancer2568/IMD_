@@ -1,0 +1,17 @@
+{
+  "candidate_id": "cand_v1_9900002",
+  "parent_candidate_id": null,
+  "candidate_version": 1,
+  "sid": 9900002,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious POST request to an add-to-cart page\"; sid:9900002; rev:1; http.method:\"POST\"; http.uri:\"/tienda1/publico/anadir.jsp\"; content:\"id=2%2F&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=49&B1=A%F1adir+al+carrito\"; offset:100; http.header:\"User-Agent\"; content:\"Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like Gecko)\"; offset:100; http.header:\"Pragma\"; content:\"no-cache\"; offset:100; http.header:\"Cache-control\"; content:\"no-cache\"; offset:100; http.header:\"Accept\"; content:\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\"; offset:100; http.header:\"Accept-Encoding\"; content:\"x-gzip, x-deflate, gzip, deflate\"; offset:100; http.header:\"Accept-Charset\"; content:\"utf-8, utf-8;q=0.5, *;q=0.5\"; offset:100; http.header:\"Accept-Language\"; content:\"en\"; offset:100; http.header:\"Host\"; content:\"localhost:8080\"; offset:100; http.header:\"Cookie\"; content:\"JSESSIONID=F563B5262843F12ECAE41815ABDEEA54\"; offset:100; http.header:\"Connection\"; content:\"close\"; )",
+  "syntax_valid": false,
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Initial syntax invalid: E: detect-parse: unexpected option to http.method keyword: 'http.method'\nE: detect: error parsing signature \"alert http $HOME_NET any -> $HOME_NET any ( msg:\"Malicious POST request to an add-to-cart page\"; sid:9900002; rev:1; http.method:\"POST\"; http.uri:\"/tienda1/publico/anadir.jsp\"; content:\"id=2%2F&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=49&B1=A%F1adir+al+carrito\"; offset:100; http.header:\"User-Agent\"; content:\"Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like Gecko)\"; offset:100; http.header:\"Pragma\"; content:\"no-cache\"; offset:100; http.header:\"Cache-control\"; content:\"no-cache\"; offset:100; http.header:\"Accept\"; content:\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\"; offset:100; http.header:\"Accept-Encoding\"; content:\"x-gzip, x-deflate, gzip, deflate\"; offset:100; http.header:\"Accept-Charset\"; content:\"utf-8, utf-8;q=0.5, *;q=0.5\"; offset:100; http.header:\"Accept-Language\"; content:\"en\"; offset:100; http.header:\"Host\"; content:\"localhost:8080\"; offset:100; http.header:\"Cookie\"; content:\"JSESSIONID=F563B5262843F12ECAE41815ABDEEA54\"; offset:100; http.header:\"Connection\"; content:\"close\"; )\" from file C:\\Users\\mohit\\AppData\\Local\\Temp\\tmpd1_ycw85\\candidate.rules at line 1\nE: suricata: Loading signatures failed.\n",
+  "metrics": {},
+  "regression_metrics": null,
+  "iteration": 0,
+  "refinement_mode": "E2",
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

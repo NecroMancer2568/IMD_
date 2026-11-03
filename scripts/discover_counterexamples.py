@@ -9,8 +9,11 @@ import json
 import sys
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SURICATA_CONFIG = str(REPO_ROOT / "test_suricata_eve.yaml")
+
 # Add src to python path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from ids_agent.counterexamples import CounterexampleExtractor, CounterexampleStorage
 from ids_agent.evaluator import evaluate_rule, extract_sid_from_rule
@@ -24,7 +27,15 @@ def main():
     parser.add_argument("--pcap", required=True, help="Path to synthesized PCAP.")
     parser.add_argument("--output-dir", default="results/research_v1/counterexamples", help="Output directory.")
     parser.add_argument("--suricata", default="suricata", help="Path to suricata binary.")
+    parser.add_argument("--suricata-config", default=DEFAULT_SURICATA_CONFIG, help="Path to Suricata YAML configuration file.")
     args = parser.parse_args()
+
+    config_path = Path(args.suricata_config) if args.suricata_config else None
+    if config_path and not config_path.exists():
+        print(f"[-] Error: Suricata configuration file not found: {args.suricata_config}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"[+] Using Suricata configuration: {args.suricata_config}")
 
     rule_text = args.rule
     if not rule_text and args.rule_file:
@@ -51,6 +62,7 @@ def main():
         pcap=args.pcap,
         ground_truth=requests,
         suricata=args.suricata,
+        config=args.suricata_config,
         target_sid=sid,
     )
 
@@ -58,42 +70,22 @@ def main():
           f"TN={metrics['tn']}, FN={metrics['fn']}, Recall={metrics['recall']:.2f}, FPR={metrics['fpr']:.2f}")
 
     extractor = CounterexampleExtractor(strict_holdout_guard=True)
-    extracted = extractor.extract(
+    counterexamples = extractor.extract(
         evaluated_requests=requests,
         eval_metrics=metrics,
         candidate_rule=rule_text,
         candidate_version=1,
     )
 
-    storage = CounterexampleStorage(root_dir=args.output_dir)
-    saved = storage.save(
-        extracted,
-        metadata={
-            "candidate_rule": rule_text,
-            "candidate_sid": sid,
-            "requests_file": args.requests,
-            "pcap_file": args.pcap,
-            "metrics": {
-                "tp": metrics["tp"],
-                "fp": metrics["fp"],
-                "tn": metrics["tn"],
-                "fn": metrics["fn"],
-                "recall": metrics["recall"],
-                "fpr": metrics["fpr"],
-                "f1": metrics["f1"],
-            },
-        },
-    )
+    out_dir = Path(args.output_dir)
+    storage = CounterexampleStorage(root_dir=out_dir)
+    counts = storage.save_counterexamples(counterexamples, prefix=f"sid_{sid}")
 
-    print()
-    print("=" * 60)
-    print("COUNTEREXAMPLE DISCOVERY SUMMARY")
-    print("=" * 60)
-    print(f"Missed attacks (FN)         : {len(extracted['missed_attacks'])}")
-    print(f"Benign false positives (FP) : {len(extracted['benign_false_positives'])}")
-    print(f"Successful anchors (TP)     : {len(extracted['successful_anchors'])}")
-    print(f"Artifacts saved in          : {args.output_dir}")
-    print("=" * 60)
+    print(f"[+] Extracted and stored counterexamples in {out_dir}:")
+    print(f"    - Missed Attacks (FN)          : {counts['missed_attacks']}")
+    print(f"    - Benign False Positives (FP)  : {counts['benign_false_positives']}")
+    print(f"    - Successful Anchors (TP)      : {counts['successful_anchors']}")
+    print(f"    - Unverified Filtered (Safety) : {counts['unverified_filtered']}")
 
 
 if __name__ == "__main__":

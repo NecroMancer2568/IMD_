@@ -1,0 +1,54 @@
+Refine this Suricata rule using aggregate empirical feedback (Iteration 4).
+
+ORIGINAL MALICIOUS SEED:
+Method: GET
+Path: http://localhost:8080/tienda1/publico/autenticar.jsp
+Query: modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar
+Body: 
+
+CURRENT RULE:
+alert http $HOME_NET any -> $HOME_NET 8080 ( msg:"Malicious login attempt"; http.method; content:"GET"; http.uri; content:"/tienda1/publico/autenticar.jsp"; content:"modo=entrar&login=modestin&pwd=es%27pec%27ia%2Fl&remember=off&B1=Entrar"; sid:9900001; rev:3; )
+
+BOOTSTRAP REFINEMENT (NO INCUMBENT ESTABLISHED):
+Previous candidate was rejected: Bootstrap candidate rejected by acceptance policy: Candidate achieves 0 true positives (alerts=0), failing minimum detection threshold (1).
+You must modify the rule conditions to achieve true positive detections on attacks while keeping FPR <= 0.05.
+
+CRITICAL: NO-OP MUTATION DETECTED!
+Your previous candidate made NO meaningful semantic change to detection predicates (only metadata/rev/sid/msg changed).
+You MUST actually modify, generalize, or narrow the matching content, uri, method, or buffer predicates!
+
+AGGREGATE EMPIRICAL FEEDBACK:
+TP=0, FP=0, TN=30, FN=30, Recall=0.00, FPR=0.00, F1=0.00
+
+RELATED PUBLIC RULES:
+
+
+CANONICAL SURICATA 8.0.7 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"description";
+    http.method; content:"GET";
+    http.uri; content:"/malicious-path";
+    sid:9900001;
+    rev:4;
+)
+
+CRITICAL BUFFER RULES:
+1. Method: `http.method; content:"POST";` (or GET). NEVER place offset or depth on http.method.
+   - Suricata does NOT support regex alternation in content! NEVER write `content:"POST|GET";` or `content:"/path1|/path2";`. Each content option matches a literal byte sequence.
+   - If a rule should match either GET or POST, omit the `http.method;` buffer entirely and match on URI or body.
+2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).
+   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.
+3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.
+   - Never infer body presence solely from POST or body absence solely from GET.
+   - NEVER place query string parameters inside http.request_body, and NEVER place body parameters inside http.uri.
+4. Headers: `http.header;` for HTTP request headers.
+5. Never invent invalid keywords (never use http.query, never use port:8080 as an option).
+6. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).
+
+
+INSTRUCTIONS:
+- Improve rule recall and precision based on empirical feedback.
+- If lint errors are present, fix them immediately (e.g. remove offset from method, select proper buffer).
+- Return exactly one valid Suricata rule on a single line.
+- No Markdown, no code fences, no explanation.

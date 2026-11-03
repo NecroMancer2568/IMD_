@@ -1,0 +1,1 @@
+alert http $HOME_NET any -> $HOME_NET any (msg:"Malicious GET request to autenticar.jsp"; sid:9900003; rev:1; http.method; content:"GET"; offset:1; http.uri; content:"/tienda1/publico/autenticar.jsp"; offset:1; http.request_body; content:"id=2%2F&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=49&B1=A%F1adir+al+carrito"; offset:1; )

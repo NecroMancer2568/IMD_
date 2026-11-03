@@ -8,7 +8,10 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SURICATA_CONFIG = str(REPO_ROOT / "test_suricata_eve.yaml")
+
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from ids_agent.evaluator import evaluate_rule, extract_sid_from_rule
 
@@ -21,7 +24,15 @@ def main():
     parser.add_argument("--requests", required=True, help="Ground truth JSON or JSONL file.")
     parser.add_argument("--output", help="Optional output JSON path.")
     parser.add_argument("--suricata", default="suricata", help="Path to suricata binary.")
+    parser.add_argument("--suricata-config", default=DEFAULT_SURICATA_CONFIG, help="Path to Suricata YAML configuration file.")
     args = parser.parse_args()
+
+    config_path = Path(args.suricata_config) if args.suricata_config else None
+    if config_path and not config_path.exists():
+        print(f"[-] Error: Suricata configuration file not found: {args.suricata_config}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"[+] Using Suricata configuration: {args.suricata_config}")
 
     rule_text = args.rule
     if not rule_text and args.rule_file:
@@ -48,6 +59,7 @@ def main():
         pcap=args.pcap,
         ground_truth=requests,
         suricata=args.suricata,
+        config=args.suricata_config,
         target_sid=sid,
     )
 

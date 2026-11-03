@@ -1,0 +1,17 @@
+{
+  "candidate_id": "cand_v1_9900001",
+  "parent_candidate_id": null,
+  "candidate_version": 1,
+  "sid": 9900001,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET any ( msg:\"HTTP POST request with SQL injection\"; sid:9900001; rev:1; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/anadir.jsp\"; http.request_body; content:\"id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\"; http.header; content:\"Content-Type: application/x-www-form-urlencoded\"; http.header; content:\"Connection: close\"; http.header; content:\"Content-Length: 146\"; http.header; content:\"User-Agent: Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like Gecko)\"; http.header; content:\"Pragma: no-cache\"; http.header; content:\"Cache-control: no-cache\"; http.header; content:\"Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\"; http.header; content:\"Accept-Encoding: x-gzip, x-deflate, gzip, deflate\"; http.header; content:\"Accept-Charset: utf-8, utf-8;q=0.5, *;q=0.5\"; http.header; content:\"Accept-Language: en\"; http.header; content:\"Host: localhost:8080\"; http.header; content:\"Cookie: JSESSIONID=AE29AEEBDE479D5E1A18B4108C8E3CE0\"; )",
+  "syntax_valid": false,
+  "evaluation_status": "syntax_failed",
+  "accepted": false,
+  "rejection_reason": "Initial syntax invalid: E: detect-parse: bad option value formatting (possible missing semicolon) for keyword content: '\"User-Agent: Mozilla/5.0 (compatible'\nE: detect: error parsing signature \"alert http $HOME_NET any -> $HOME_NET any ( msg:\"HTTP POST request with SQL injection\"; sid:9900001; rev:1; http.method; content:\"POST\"; http.uri; content:\"/tienda1/publico/anadir.jsp\"; http.request_body; content:\"id=2&nombre=Jam%F3n+Ib%E9rico&precio=85&cantidad=%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&B1=A%F1adir+al+carrito\"; http.header; content:\"Content-Type: application/x-www-form-urlencoded\"; http.header; content:\"Connection: close\"; http.header; content:\"Content-Length: 146\"; http.header; content:\"User-Agent: Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like Gecko)\"; http.header; content:\"Pragma: no-cache\"; http.header; content:\"Cache-control: no-cache\"; http.header; content:\"Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\"; http.header; content:\"Accept-Encoding: x-gzip, x-deflate, gzip, deflate\"; http.header; content:\"Accept-Charset: utf-8, utf-8;q=0.5, *;q=0.5\"; http.header; content:\"Accept-Language: en\"; http.header; content:\"Host: localhost:8080\"; http.header; content:\"Cookie: JSESSIONID=AE29AEEBDE479D5E1A18B4108C8E3CE0\"; )\" from file C:\\Users\\mohit\\AppData\\Local\\Temp\\tmp_96jz_lc\\candidate.rules at line 1\nE: suricata: Loading signatures failed.\n",
+  "metrics": {},
+  "regression_metrics": null,
+  "iteration": 0,
+  "refinement_mode": "E0",
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

@@ -399,7 +399,10 @@ def evaluate_rule(
         ]
 
         if config:
-            cmd += ["-c", config]
+            config_p = Path(config)
+            if not config_p.exists():
+                raise FileNotFoundError(f"Suricata configuration file not found: {config}")
+            cmd += ["-c", str(config_p)]
 
         result = subprocess.run(
             cmd,
