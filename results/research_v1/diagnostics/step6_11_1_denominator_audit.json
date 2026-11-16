@@ -1,0 +1,48 @@
+{
+  "discovery": {
+    "total_requests": 60,
+    "unique_request_ids": 60,
+    "ids_equal_total": true,
+    "binary_labels": {
+      "malicious": 30,
+      "benign": 30
+    },
+    "family_distribution": {
+      "ambiguous_or_unclassified": 12,
+      "sql_injection": 9,
+      "cross_site_scripting": 3,
+      "server_side_include": 5,
+      "other_malicious": 1,
+      "benign": 30
+    },
+    "benign_support": 30,
+    "sql_injection_support": 9,
+    "cross_site_scripting_support": 3,
+    "server_side_include_support": 5,
+    "other_malicious_support": 1,
+    "ambiguous_support": 12
+  },
+  "acceptance": {
+    "total_requests": 60,
+    "unique_request_ids": 60,
+    "ids_equal_total": true,
+    "binary_labels": {
+      "malicious": 30,
+      "benign": 30
+    },
+    "family_distribution": {
+      "sql_injection": 16,
+      "cross_site_scripting": 5,
+      "server_side_include": 5,
+      "ambiguous_or_unclassified": 3,
+      "other_malicious": 1,
+      "benign": 30
+    },
+    "benign_support": 30,
+    "sql_injection_support": 16,
+    "cross_site_scripting_support": 5,
+    "server_side_include_support": 5,
+    "other_malicious_support": 1,
+    "ambiguous_support": 3
+  }
+}

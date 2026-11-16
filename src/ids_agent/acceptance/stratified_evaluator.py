@@ -1,5 +1,5 @@
 """
-Stratified evaluation metrics calculator for Step 6.10 and Step 6.11.
+Stratified evaluation metrics calculator for Step 6.10, Step 6.11, and Step 6.11.1.
 Calculates target-family metrics, non-target attack accounting, broad binary metrics,
 zero-denominator handling, and Wilson score confidence intervals.
 """
@@ -12,6 +12,8 @@ def wilson_score_interval(successes: int, total: int, confidence: float = 0.95) 
     """
     Computes Wilson score confidence interval for a binomial proportion.
     Accurate for small sample sizes and proportions near 0 or 1.
+    Note: Assumes independent samples. When samples share payload templates or groups,
+    request-level Wilson intervals should be interpreted with awareness of clustering.
     """
     if total <= 0:
         return (None, None)
@@ -32,12 +34,19 @@ def compute_stratified_metrics(
     evaluation_partition: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Computes rigorous stratified metrics according to Step 6.11 metric contract:
-    1. Target-Family metrics (SQLi TP, FN, Recall, Precision against target + benign, Benign FP, TN, FPR, F1).
+    Computes rigorous stratified metrics according to Step 6.11.1 metric contract:
+    1. Target-Family metrics:
+       - SQLi TP, FN, Recall, 95% Wilson CI.
+       - Benign FP, TN, FPR, 95% Wilson CI (calculated strictly on benign requests).
+       - Non-target malicious alerts (XSS, SSI, etc.) tracked as non_target_alert_positives.
+       - Ambiguous alerts tracked separately as ambiguous_alert_positives (never given TP credit).
+       - Primary Target Precision: target_tp / (target_tp + known_non_target_alert_positives).
+         where known_non_target_alert_positives = benign_fp + non_target_malicious_alerts.
+       - Broad Precision (target vs benign only): target_tp / (target_tp + benign_fp) preserved for reference.
+       - Target F1 using primary target precision.
     2. Zero-division handling: precision is None/null if no predicted positives (precision_defined=False).
-    3. Wilson score confidence intervals for recall and benign FPR.
-    4. Non-target attack breakdown (alerts and misses per attack family).
-    5. Broad binary metrics across all malicious vs benign.
+    3. Non-target attack breakdown (alerts and misses per attack family).
+    4. Broad binary metrics across all malicious vs benign.
     """
     # Counters for target family
     target_tp = 0
@@ -47,9 +56,11 @@ def compute_stratified_metrics(
     benign_fp = 0
     benign_tn = 0
 
-    # Breakdown of non-target attacks
+    # Breakdown of non-target attacks and ambiguous requests
     non_target_breakdown: Dict[str, Dict[str, Any]] = {}
     ambiguous_excluded_count = 0
+    ambiguous_alert_count = 0
+    non_target_malicious_alerts = 0
 
     # Broad binary counters
     broad_tp = 0
@@ -98,6 +109,13 @@ def compute_stratified_metrics(
             # Non-target attack or ambiguous
             if fam == "ambiguous_or_unclassified":
                 ambiguous_excluded_count += 1
+                if alerted:
+                    ambiguous_alert_count += 1
+            else:
+                # Confirmed non-target malicious family (XSS, SSI, other_malicious, etc.)
+                if alerted:
+                    non_target_malicious_alerts += 1
+
             if fam not in non_target_breakdown:
                 non_target_breakdown[fam] = {"total": 0, "alerted": 0, "missed": 0, "alert_rate": 0.0}
             non_target_breakdown[fam]["total"] += 1
@@ -114,18 +132,31 @@ def compute_stratified_metrics(
     # Target-family metric calculations
     target_pos_denom = target_tp + target_fn
     target_neg_denom = benign_fp + benign_tn
-    predicted_positives = target_tp + benign_fp
+
+    # Step 6.11.1 Precision Definitions:
+    # Known non-target alert positives = benign FP + confirmed non-target malicious alerts
+    known_non_target_alert_positives = benign_fp + non_target_malicious_alerts
+    primary_pred_positives = target_tp + known_non_target_alert_positives
+    benign_only_pred_positives = target_tp + benign_fp
 
     target_recall = target_tp / target_pos_denom if target_pos_denom > 0 else 0.0
     recall_ci = wilson_score_interval(target_tp, target_pos_denom)
 
-    if predicted_positives > 0:
-        target_precision = target_tp / predicted_positives
+    # Primary Target Precision (Step 6.11.1 contract)
+    if primary_pred_positives > 0:
+        target_precision = target_tp / primary_pred_positives
         precision_defined = True
     else:
         target_precision = None
         precision_defined = False
 
+    # Benign-only Target Precision (Step 6.11 legacy comparison metric)
+    if benign_only_pred_positives > 0:
+        target_precision_benign_only = target_tp / benign_only_pred_positives
+    else:
+        target_precision_benign_only = None
+
+    # Benign FPR (calculated strictly on benign requests)
     target_fpr = benign_fp / target_neg_denom if target_neg_denom > 0 else 0.0
     fpr_ci = wilson_score_interval(benign_fp, target_neg_denom)
 
@@ -158,7 +189,11 @@ def compute_stratified_metrics(
             "target_recall": float(target_recall),
             "target_recall_ci95": recall_ci,
             "target_precision": float(target_precision) if target_precision is not None else None,
+            "target_precision_benign_only": float(target_precision_benign_only) if target_precision_benign_only is not None else None,
             "precision_defined": precision_defined,
+            "known_non_target_alert_positives": known_non_target_alert_positives,
+            "non_target_malicious_alerts": non_target_malicious_alerts,
+            "ambiguous_alert_positives": ambiguous_alert_count,
             "benign_fpr": float(target_fpr),
             "benign_fpr_ci95": fpr_ci,
             "target_f1": float(target_f1),
@@ -178,4 +213,3 @@ def compute_stratified_metrics(
             "broad_f1": float(broad_f1),
         },
     }
-

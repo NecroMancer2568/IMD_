@@ -88,7 +88,8 @@ def test_stratified_metrics_calculation():
     assert tf['benign_tn'] == 9
     assert tf['negative_denominator'] == 10
     assert tf['target_recall'] == pytest.approx(2 / 3)
-    assert tf['target_precision'] == pytest.approx(2 / 3)
+    assert tf['target_precision'] == pytest.approx(2 / 4)
+    assert tf['target_precision_benign_only'] == pytest.approx(2 / 3)
     assert tf['benign_fpr'] == pytest.approx(1 / 10)
     assert tf['ambiguous_excluded_count'] == 1
 

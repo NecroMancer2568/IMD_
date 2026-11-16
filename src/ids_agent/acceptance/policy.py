@@ -30,8 +30,10 @@ class AcceptancePolicy:
         suricata_bin: str = "suricata",
         suricata_config: Optional[str] = None,
         target_family: Optional[str] = "sql_injection",
+        min_target_precision: Optional[float] = None,
     ):
         self.target_family = target_family
+        self.min_target_precision = float(min_target_precision) if min_target_precision is not None else None
         self.max_fpr = float(max_fpr)
         self.max_regression_rate = float(max_regression_rate)
         self.min_detection_improvement = float(min_detection_improvement)
@@ -206,6 +208,27 @@ class AcceptancePolicy:
                 regression_report=regression_report,
             )
         gate_results["gate3_false_positive_constraint"] = True
+
+        # Gate 3b: Target Precision Constraint (safeguard against excessive non-target alerts)
+        cand_target_precision = candidate_metrics.get("target_precision")
+        if self.min_target_precision is not None and cand_target_precision is not None:
+            if cand_target_precision < self.min_target_precision:
+                gate_results["gate3b_target_precision_constraint"] = False
+                reasons.append(
+                    f"Target precision {cand_target_precision:.4f} fails minimum threshold "
+                    f"({self.min_target_precision:.4f}) due to non-target or benign false alerts."
+                )
+                return AcceptanceDecision(
+                    accepted=False,
+                    status="REJECTED",
+                    candidate_version=candidate_version,
+                    candidate_sid=candidate_metrics.get("target_sid"),
+                    parent_version=parent_version,
+                    reasons=reasons,
+                    gate_results=gate_results,
+                    regression_report=regression_report,
+                )
+        gate_results["gate3b_target_precision_constraint"] = True
 
         if regression_report.regression_rate > self.max_regression_rate:
             gate_results["gate4_positive_preservation"] = False

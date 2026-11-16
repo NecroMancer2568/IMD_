@@ -88,7 +88,10 @@ def test_non_target_attack_isolation_from_benign_fpr():
     assert tf["target_tp"] == 1
     assert tf["benign_fp"] == 0
     assert tf["benign_fpr"] == 0.0
-    assert tf["target_precision"] == 1.0
+    # Step 6.11.1 corrected primary target precision accounts for confirmed non-target alerts (1 TP / (1 TP + 2 non-target alert positives)):
+    assert tf["target_precision"] == pytest.approx(1 / 3)
+    # Legacy benign-only precision (target vs benign only):
+    assert tf["target_precision_benign_only"] == 1.0
 
     breakdown = metrics["non_target_attack_breakdown"]
     assert breakdown["server_side_include"]["alerted"] == 1
