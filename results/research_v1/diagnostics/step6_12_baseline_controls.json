@@ -1,0 +1,352 @@
+{
+  "no_alert": {
+    "candidate_id": "no_alert",
+    "evaluation_partition": "discovery",
+    "target_family": "sql_injection",
+    "sample_size": 60,
+    "target_family_metrics": {
+      "target_tp": 0,
+      "target_fn": 9,
+      "positive_denominator": 9,
+      "benign_fp": 0,
+      "benign_tn": 30,
+      "negative_denominator": 30,
+      "target_recall": 0.0,
+      "target_recall_ci95": [
+        0.0,
+        0.2992
+      ],
+      "target_precision": null,
+      "target_precision_benign_only": null,
+      "precision_defined": false,
+      "known_non_target_alert_positives": 0,
+      "non_target_malicious_alerts": 0,
+      "ambiguous_alert_positives": 0,
+      "benign_fpr": 0.0,
+      "benign_fpr_ci95": [
+        0.0,
+        0.1135
+      ],
+      "target_f1": 0.0,
+      "ambiguous_excluded_count": 12
+    },
+    "non_target_attack_breakdown": {
+      "ambiguous_or_unclassified": {
+        "total": 12,
+        "alerted": 0,
+        "missed": 12,
+        "alert_rate": 0.0
+      },
+      "cross_site_scripting": {
+        "total": 3,
+        "alerted": 0,
+        "missed": 3,
+        "alert_rate": 0.0
+      },
+      "server_side_include": {
+        "total": 5,
+        "alerted": 0,
+        "missed": 5,
+        "alert_rate": 0.0
+      },
+      "other_malicious": {
+        "total": 1,
+        "alerted": 0,
+        "missed": 1,
+        "alert_rate": 0.0
+      }
+    },
+    "broad_binary_metrics": {
+      "broad_tp": 0,
+      "broad_fn": 30,
+      "broad_fp": 0,
+      "broad_tn": 30,
+      "positive_denominator": 30,
+      "negative_denominator": 30,
+      "broad_recall": 0.0,
+      "broad_precision": 0.0,
+      "broad_fpr": 0.0,
+      "broad_f1": 0.0
+    }
+  },
+  "broad_malicious": {
+    "candidate_id": "broad_malicious",
+    "evaluation_partition": "discovery",
+    "target_family": "sql_injection",
+    "sample_size": 60,
+    "target_family_metrics": {
+      "target_tp": 9,
+      "target_fn": 0,
+      "positive_denominator": 9,
+      "benign_fp": 17,
+      "benign_tn": 13,
+      "negative_denominator": 30,
+      "target_recall": 1.0,
+      "target_recall_ci95": [
+        0.7008,
+        1.0
+      ],
+      "target_precision": 0.2571428571428571,
+      "target_precision_benign_only": 0.34615384615384615,
+      "precision_defined": true,
+      "known_non_target_alert_positives": 26,
+      "non_target_malicious_alerts": 9,
+      "ambiguous_alert_positives": 12,
+      "benign_fpr": 0.5666666666666667,
+      "benign_fpr_ci95": [
+        0.392,
+        0.7262
+      ],
+      "target_f1": 0.40909090909090906,
+      "ambiguous_excluded_count": 12
+    },
+    "non_target_attack_breakdown": {
+      "ambiguous_or_unclassified": {
+        "total": 12,
+        "alerted": 12,
+        "missed": 0,
+        "alert_rate": 1.0
+      },
+      "cross_site_scripting": {
+        "total": 3,
+        "alerted": 3,
+        "missed": 0,
+        "alert_rate": 1.0
+      },
+      "server_side_include": {
+        "total": 5,
+        "alerted": 5,
+        "missed": 0,
+        "alert_rate": 1.0
+      },
+      "other_malicious": {
+        "total": 1,
+        "alerted": 1,
+        "missed": 0,
+        "alert_rate": 1.0
+      }
+    },
+    "broad_binary_metrics": {
+      "broad_tp": 30,
+      "broad_fn": 0,
+      "broad_fp": 17,
+      "broad_tn": 13,
+      "positive_denominator": 30,
+      "negative_denominator": 30,
+      "broad_recall": 1.0,
+      "broad_precision": 0.6382978723404256,
+      "broad_fpr": 0.5666666666666667,
+      "broad_f1": 0.7792207792207793
+    }
+  },
+  "uri_drop_table": {
+    "candidate_id": "uri_drop_table",
+    "evaluation_partition": "discovery",
+    "target_family": "sql_injection",
+    "sample_size": 60,
+    "target_family_metrics": {
+      "target_tp": 0,
+      "target_fn": 9,
+      "positive_denominator": 9,
+      "benign_fp": 0,
+      "benign_tn": 30,
+      "negative_denominator": 30,
+      "target_recall": 0.0,
+      "target_recall_ci95": [
+        0.0,
+        0.2992
+      ],
+      "target_precision": null,
+      "target_precision_benign_only": null,
+      "precision_defined": false,
+      "known_non_target_alert_positives": 0,
+      "non_target_malicious_alerts": 0,
+      "ambiguous_alert_positives": 0,
+      "benign_fpr": 0.0,
+      "benign_fpr_ci95": [
+        0.0,
+        0.1135
+      ],
+      "target_f1": 0.0,
+      "ambiguous_excluded_count": 12
+    },
+    "non_target_attack_breakdown": {
+      "ambiguous_or_unclassified": {
+        "total": 12,
+        "alerted": 0,
+        "missed": 12,
+        "alert_rate": 0.0
+      },
+      "cross_site_scripting": {
+        "total": 3,
+        "alerted": 0,
+        "missed": 3,
+        "alert_rate": 0.0
+      },
+      "server_side_include": {
+        "total": 5,
+        "alerted": 0,
+        "missed": 5,
+        "alert_rate": 0.0
+      },
+      "other_malicious": {
+        "total": 1,
+        "alerted": 0,
+        "missed": 1,
+        "alert_rate": 0.0
+      }
+    },
+    "broad_binary_metrics": {
+      "broad_tp": 0,
+      "broad_fn": 30,
+      "broad_fp": 0,
+      "broad_tn": 30,
+      "positive_denominator": 30,
+      "negative_denominator": 30,
+      "broad_recall": 0.0,
+      "broad_precision": 0.0,
+      "broad_fpr": 0.0,
+      "broad_f1": 0.0
+    }
+  },
+  "body_drop_table": {
+    "candidate_id": "body_drop_table",
+    "evaluation_partition": "discovery",
+    "target_family": "sql_injection",
+    "sample_size": 60,
+    "target_family_metrics": {
+      "target_tp": 1,
+      "target_fn": 8,
+      "positive_denominator": 9,
+      "benign_fp": 0,
+      "benign_tn": 30,
+      "negative_denominator": 30,
+      "target_recall": 0.1111111111111111,
+      "target_recall_ci95": [
+        0.0199,
+        0.435
+      ],
+      "target_precision": 1.0,
+      "target_precision_benign_only": 1.0,
+      "precision_defined": true,
+      "known_non_target_alert_positives": 0,
+      "non_target_malicious_alerts": 0,
+      "ambiguous_alert_positives": 0,
+      "benign_fpr": 0.0,
+      "benign_fpr_ci95": [
+        0.0,
+        0.1135
+      ],
+      "target_f1": 0.19999999999999998,
+      "ambiguous_excluded_count": 12
+    },
+    "non_target_attack_breakdown": {
+      "ambiguous_or_unclassified": {
+        "total": 12,
+        "alerted": 0,
+        "missed": 12,
+        "alert_rate": 0.0
+      },
+      "cross_site_scripting": {
+        "total": 3,
+        "alerted": 0,
+        "missed": 3,
+        "alert_rate": 0.0
+      },
+      "server_side_include": {
+        "total": 5,
+        "alerted": 0,
+        "missed": 5,
+        "alert_rate": 0.0
+      },
+      "other_malicious": {
+        "total": 1,
+        "alerted": 0,
+        "missed": 1,
+        "alert_rate": 0.0
+      }
+    },
+    "broad_binary_metrics": {
+      "broad_tp": 1,
+      "broad_fn": 29,
+      "broad_fp": 0,
+      "broad_tn": 30,
+      "positive_denominator": 30,
+      "negative_denominator": 30,
+      "broad_recall": 0.03333333333333333,
+      "broad_precision": 1.0,
+      "broad_fpr": 0.0,
+      "broad_f1": 0.06451612903225806
+    }
+  },
+  "raw_drop_table": {
+    "candidate_id": "raw_drop_table",
+    "evaluation_partition": "discovery",
+    "target_family": "sql_injection",
+    "sample_size": 60,
+    "target_family_metrics": {
+      "target_tp": 1,
+      "target_fn": 8,
+      "positive_denominator": 9,
+      "benign_fp": 0,
+      "benign_tn": 30,
+      "negative_denominator": 30,
+      "target_recall": 0.1111111111111111,
+      "target_recall_ci95": [
+        0.0199,
+        0.435
+      ],
+      "target_precision": 1.0,
+      "target_precision_benign_only": 1.0,
+      "precision_defined": true,
+      "known_non_target_alert_positives": 0,
+      "non_target_malicious_alerts": 0,
+      "ambiguous_alert_positives": 0,
+      "benign_fpr": 0.0,
+      "benign_fpr_ci95": [
+        0.0,
+        0.1135
+      ],
+      "target_f1": 0.19999999999999998,
+      "ambiguous_excluded_count": 12
+    },
+    "non_target_attack_breakdown": {
+      "ambiguous_or_unclassified": {
+        "total": 12,
+        "alerted": 0,
+        "missed": 12,
+        "alert_rate": 0.0
+      },
+      "cross_site_scripting": {
+        "total": 3,
+        "alerted": 0,
+        "missed": 3,
+        "alert_rate": 0.0
+      },
+      "server_side_include": {
+        "total": 5,
+        "alerted": 0,
+        "missed": 5,
+        "alert_rate": 0.0
+      },
+      "other_malicious": {
+        "total": 1,
+        "alerted": 0,
+        "missed": 1,
+        "alert_rate": 0.0
+      }
+    },
+    "broad_binary_metrics": {
+      "broad_tp": 1,
+      "broad_fn": 29,
+      "broad_fp": 0,
+      "broad_tn": 30,
+      "positive_denominator": 30,
+      "negative_denominator": 30,
+      "broad_recall": 0.03333333333333333,
+      "broad_precision": 1.0,
+      "broad_fpr": 0.0,
+      "broad_f1": 0.06451612903225806
+    }
+  }
+}

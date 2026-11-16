@@ -1,0 +1,135 @@
+Correct the semantic lint errors in this Suricata rule (Initialization Retry 1).
+
+REQUEST EVIDENCE:
+GET http://localhost:8080/tienda1/publico/autenticar.jsp?modo=entrar%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&login=jeanes&pwd=d%F3712&remember=on&B1=Entrar HTTP/1.1
+User-Agent: Mozilla/5.0 (compatible; Konqueror/3.5; Linux) KHTML/3.5.8 (like Gecko)
+Pragma: no-cache
+Cache-control: no-cache
+Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+Accept-Encoding: x-gzip, x-deflate, gzip, deflate
+Accept-Charset: utf-8, utf-8;q=0.5, *;q=0.5
+Accept-Language: en
+Host: localhost:8080
+Cookie: JSESSIONID=B10F5A67DB10038F47C573AB51C67BC6
+Connection: close
+
+METHOD: GET
+PATH: http://localhost:8080/tienda1/publico/autenticar.jsp
+QUERY: modo=entrar%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&login=jeanes&pwd=d%F3712&remember=on&B1=Entrar
+BODY: 
+
+CURRENT REJECTED RULE:
+alert http $HOME_NET any -> $HOME_NET 8080 ( msg:"SQL Injection Attempt"; http.method; content:"POST"; http.uri; content:"/tienda1/publico/autenticar.jsp"; http.uri.raw; content:"/tienda1/publico/autenticar.jsp"; sid:9900001; rev:1; )
+
+SEMANTIC LINT DIAGNOSTICS (CRITICAL ERRORS TO FIX):
+- [ERROR] METHOD_EVIDENCE_MISMATCH: Rule expects HTTP method 'POST' but observed request used 'GET'.
+  Fix: Use 'content:"GET";' or omit method matching.
+
+CANONICAL SURICATA 8.0.7 STRUCTURE:
+
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"description";
+    http.uri;
+    content:"/malicious-path";
+    sid:9900001;
+    rev:1;
+)
+
+SURICATA HTTP SIGNATURE CORRECTNESS CONTRACT:
+
+1. CORRECT HTTP BUFFER SELECTION (REFERENCE LIST, NOT A CHECKLIST):
+   - The buffer names below are a reference list of available selectors, NOT a checklist to include in your rule.
+   - ONLY declare the specific HTTP buffer(s) required to inspect observed attack evidence.
+   - NEVER declare every supported HTTP buffer to show knowledge of it.
+   - Prefer the MINIMUM number of HTTP buffers needed for an accurate detection signature.
+   - Available buffers:
+     * Method: Use `http.method;` ONLY for HTTP verbs (e.g. GET, POST, HEAD).
+     * Normalized URI: Use `http.uri;` for normalized URI paths and query strings (decoded %20, %2F).
+     * Raw URI: Use `http.uri.raw;` for wire-encoded URI bytes with percent-encodings intact.
+     * Request Body: Use `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.
+     * Headers: Use `http.header;` for HTTP request headers.
+     * Cookies: Use `http.cookie;` for cookies.
+     * User-Agent: Use `http.user_agent;` for User-Agent strings.
+     * Host: Use `http.host;` for Host headers.
+
+2. NO EMPTY OR DANGLING STICKY BUFFERS (CRITICAL):
+   - NEVER append an unused sticky buffer at the end of a rule.
+   - Every declared sticky buffer MUST be immediately followed by at least one applicable matching keyword (`content:`, `pcre:`, `isdataat:`, `byte_test:`).
+   - If you declare a buffer (such as `http.method;` or `http.uri;`), you MUST inspect content in it. If you have nothing to match in a buffer, DO NOT DECLARE IT.
+
+POSITIVE EXAMPLE (VALID):
+```suricata
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"Example HTTP request detection";
+    http.method;
+    content:"POST";
+    http.uri;
+    content:"/login";
+    sid:9900001;
+    rev:1;
+)
+```
+Explanation:
+- `http.method` is followed immediately by a method matcher `content:"POST";`.
+- `http.uri` is followed immediately by a URI matcher `content:"/login";`.
+- No unnecessary buffers (like http.header, http.cookie, http.user_agent, http.host) are appended.
+
+NEGATIVE EXAMPLE (INVALID - SURICATA WILL REJECT):
+```suricata
+alert http $HOME_NET any -> $HOME_NET 8080 (
+    msg:"Invalid example";
+    http.method;
+    http.uri;
+    http.header;
+    http.cookie;
+    sid:9900001;
+    rev:1;
+)
+```
+Explanation:
+- The declared buffers have no matching keywords and cause `Error: detect: previous sticky buffer has no matches`. Never emit dangling buffers.
+
+3. METHOD MATCHING (CRITICAL):
+   - Correct: `http.method; content:"POST";` or `http.method; content:"GET";`
+   - NEVER add offset or depth to exact full-method matches (e.g. NEVER `http.method; content:"POST"; offset:1;`).
+     Starting an offset on a method token like POST makes matching impossible.
+   - NEVER put URI, header, or body payload data in the `http.method;` buffer.
+   - Treat standard HTTP methods as complete tokens. Use the observed request method.
+
+4. URI AND QUERY-STRING MATCHING:
+   - Distinguish URI paths, query parameters, and request bodies.
+   - For attacks where the payload is in the request URL query string (e.g. /path?param=payload),
+     match against `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.
+   - Never add offset:1; to a URI content pattern that starts at the beginning of the URI (e.g. content:"/tienda1...").
+
+5. REQUEST-BODY MATCHING (EVIDENCE-FIRST):
+   - Select `http.request_body;` when actual request evidence demonstrates the relevant content occurs in the body.
+   - Never infer body presence solely from POST or body absence solely from GET.
+   - If an attack occurs in the URI query parameters on a request with an empty or absent body, match against `http.uri;`.
+   - Never add offset:1; to a body pattern that begins at the start of the body (e.g. content:"id=2...").
+
+6. EXACT EVIDENCE PRESERVATION:
+   - Preserve encoded content accurately from evidence (e.g. `%F3` must remain `%F3`, `%E9` must remain `%E9`).
+   - Do not corrupt hex escapes into `%n` or `%nr`.
+
+7. GENERALIZATION INSTEAD OF OVERFITTING:
+   - Match the smallest distinctive attack-related signature (e.g. SQL injection snippet, XSS payload).
+   - Avoid matching entire form bodies, session IDs, dynamic cookies, or unobserved paths.
+
+8. STICKY-BUFFER TRANSITIONS:
+   - A sticky buffer selector (e.g. `http.method;`, `http.uri;`, `http.request_body;`) applies to all
+     subsequent `content:` and modifier keywords until another buffer is declared.
+   - Always declare the sticky buffer immediately before the `content:` pattern it applies to.
+
+
+CORRECTION REQUIREMENTS:
+1. Correct all reported semantic errors above immediately.
+2. Remove any unused or dangling sticky buffers (do not declare buffers without immediately matching content).
+3. Remove all impossible `offset:` and `depth:` options (especially on `http.method; content:"POST";` or `http.uri;`).
+4. Preserve exact percent-encodings from request evidence (%F3, %E9); do not corrupt them into %n.
+5. Place payload patterns in the buffer where evidence actually resides.
+6. Match the minimal distinctive attack pattern rather than the entire 140+ character form body.
+7. Do NOT simply reproduce the previous rule.
+8. Return exactly one valid Suricata rule on a single line.
+9. Return only the rule.
+10. No Markdown, no code fences, no explanation.

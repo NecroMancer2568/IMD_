@@ -1,0 +1,64 @@
+{
+  "candidate_id": "cand_v3_9900001",
+  "parent_candidate_id": "cand_v2_9900001",
+  "candidate_parent_id": "cand_v2_9900001",
+  "candidate_version": 3,
+  "sid": 9900001,
+  "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"SQL Injection Attempt\"; http.method; content:\"GET|POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+  "syntax_valid": null,
+  "syntax_validation_status": "not_run",
+  "evaluation_status": "not_run_lint_blocked",
+  "accepted": false,
+  "rejection_reason": "Semantic linting failed: METHOD_BUFFER_CONTENT_MISMATCH: Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+  "metrics": null,
+  "discovery_metrics": null,
+  "discovery_evaluation_status": "not_run",
+  "discovery_request_ids": null,
+  "discovery_false_positive_ids": null,
+  "discovery_false_negative_ids": null,
+  "acceptance_metrics": null,
+  "generalization_validation_metrics": null,
+  "generalization_validation_status": "not_run",
+  "evaluation_partition": null,
+  "feedback_source_partition": "discovery",
+  "candidate_semantic_fingerprint": "alert http $home_net any -> $home_net 8080 | content:\"/tienda1/publico/autenticar.jsp\"; content:\"GET|POST\"; http.method; http.uri",
+  "is_no_op_mutation": false,
+  "consecutive_no_op_count": 0,
+  "incumbent_candidate_id": null,
+  "candidate_promoted": false,
+  "incumbent_retained": false,
+  "promotion_status": null,
+  "regression_metrics": null,
+  "iteration": 1,
+  "refinement_mode": "E5",
+  "lint_report": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "METHOD_BUFFER_CONTENT_MISMATCH",
+        "severity": "ERROR",
+        "buffer": "http.method",
+        "option": "content:\"GET|POST\"",
+        "explanation": "Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+        "recommendation": "Move URI/query patterns to 'http.uri;' and POST payloads to 'http.request_body;'."
+      }
+    ],
+    "warnings": [],
+    "diagnostics": [
+      {
+        "code": "METHOD_BUFFER_CONTENT_MISMATCH",
+        "severity": "ERROR",
+        "buffer": "http.method",
+        "option": "content:\"GET|POST\"",
+        "explanation": "Method buffer 'http.method' contains payload/URI-like content 'GET|POST...'. http.method only contains HTTP verbs such as GET, POST, HEAD.",
+        "recommendation": "Move URI/query patterns to 'http.uri;' and POST payloads to 'http.request_body;'."
+      }
+    ]
+  },
+  "raw_llm_response": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"SQL Injection Attempt\"; http.method; content:\"GET|POST\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+  "prompt_used": "Refine this Suricata rule using dual-sided counterexample feedback (Iteration 1).\n\nORIGINAL MALICIOUS SEED:\nMethod: GET\nPath: http://localhost:8080/tienda1/publico/autenticar.jsp\nQuery: modo=entrar%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&login=jeanes&pwd=d%F3712&remember=on&B1=Entrar\nBody: \n\nCURRENT RULE:\nalert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"SQL Injection Attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )\n\nBOOTSTRAP REFINEMENT (NO INCUMBENT ESTABLISHED):\nPrevious candidate was rejected: Initial candidate rejected on discovery data: Candidate achieves 0 true positives (alerts=1), failing minimum detection threshold (1).\nYou must modify the rule conditions to achieve true positive detections on attacks while keeping FPR <= 0.05.\n\nVERIFIED MISSED ATTACK VARIATIONS (False Negatives - Rule failed to alert):\n\n[Missed Variant #1]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  POST Body: modo=entrar%27%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25&login=jeanes&pwd=d%F3712&remember=\n  Mutation Applied: None (Split: None)\n  Diagnosis: insufficient_scope\n  Evidence: Rule content conditions were not satisfied by the mutated attack request.\n  Recommended Fix: Generalize content match to detect the core vulnerability vector.\n\n[Missed Variant #2]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  POST Body: modo=entrar&login=dadang%27%2C%270%27%2C%270%27%29%3Bwaitfor+delay+%270%3A0%3A15%27%3B--&pwd=6a1er87&remember=on&B1=Entr\n  Mutation Applied: None (Split: None)\n  Diagnosis: insufficient_scope\n  Evidence: Rule content conditions were not satisfied by the mutated attack request.\n  Recommended Fix: Generalize content match to detect the core vulnerability vector.\n\n[Missed Variant #3]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  POST Body: modo=entrar&login=lutz&pwd=%27OR%27a%3D%27a&remember=off&B1=Entrar\n  Mutation Applied: None (Split: None)\n  Diagnosis: insufficient_scope\n  Evidence: Rule content conditions were not satisfied by the mutated attack request.\n  Recommended Fix: Generalize content match to detect the core vulnerability vector.\n\n[Missed Variant #4]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  POST Body: modo=entrar&login=trahan%27+AND+%271%27%3D%271&pwd=72513662r719&remember=off&B1=Entrar\n  Mutation Applied: None (Split: None)\n  Diagnosis: insufficient_scope\n  Evidence: Rule content conditions were not satisfied by the mutated attack request.\n  Recommended Fix: Generalize content match to detect the core vulnerability vector.\n\n[Missed Variant #5]\n  Method & URI: POST http://localhost:8080/tienda1/publico/autenticar.jsp\n  POST Body: modo=entrar&login=shari&pwd=AGobiadO&remember=on&B1=Entrar%27+DELETE+FROM+USERS\n  Mutation Applied: None (Split: None)\n  Diagnosis: insufficient_scope\n  Evidence: Rule content conditions were not satisfied by the mutated attack request.\n  Recommended Fix: Generalize content match to detect the core vulnerability vector.\n\nVERIFIED BENIGN FALSE POSITIVES (False Positives - Rule triggered incorrectly):\n\n[False Positive #1]\n  Method & URI: GET http://localhost:8080/tienda1/publico/autenticar.jsp?modo=entrar&login=choong&pwd=d1se3ci%F3n&remember=off&B1=Entrar\n  Diagnosis: overly_broad_content\n  Evidence: Candidate rule triggered on benign traffic (matched substring: '/tienda1/publico/autenticar.jsp').\n  Recommended Fix: Increase rule specificity to avoid alerting on normal traffic.\n\nSUCCESSFUL DETECTION ANCHORS (TP):\nNo prior detections to preserve.\n\nRELATED PUBLIC RULES:\n\n\nCANONICAL SURICATA 8.0.7 STRUCTURE:\n\nalert http $HOME_NET any -> $HOME_NET 8080 (\n    msg:\"description\";\n    http.method; content:\"GET\";\n    http.uri; content:\"/malicious-path\";\n    sid:9900001;\n    rev:1;\n)\n\nCRITICAL BUFFER & DETECTION RULES:\n1. Method: `http.method; content:\"POST\";` (or GET). NEVER place offset or depth on http.method.\n   - Suricata does NOT support regex alternation in content! NEVER write `content:\"POST|GET\";` or `content:\"/path1|/path2\";`. Each content option matches a literal byte sequence.\n   - If a rule should match either GET or POST, omit the `http.method;` buffer entirely and match on URI or body.\n2. URI / Query parameters: `http.uri;` (normalized) or `http.uri.raw;` (raw wire bytes).\n   - If the attack payload is in the URL query parameters (e.g. ?id=2), match under `http.uri;` or `http.uri.raw;`, NOT `http.request_body;`.\n3. Request Body: Select `http.request_body;` when the actual request evidence contains the relevant body content, regardless of HTTP method.\n   - Never infer body presence solely from POST or body absence solely from GET.\n   - NEVER place query string parameters inside http.request_body, and NEVER place body parameters inside http.uri.\n4. Headers: `http.header;` for HTTP request headers.\n5. SQL Injection & Cross-Parameter Generalization:\n   - Decouple attack syntax from parameter names! Do NOT include specific parameter names (e.g. `pwd=`, `id=`, `login=`) unless strictly necessary.\n   - To match SQL injection across different parameters or requests, match characteristic SQL injection syntax (e.g., quotes `'`, SQL comments `--`, `/*`, or SQL keywords `UNION`, `SELECT`, `DROP`, `OR '1'='1'`) rather than the parameter name prefix.\n   - If an attack variation is in the query string or body, inspect the appropriate buffer (`http.uri;` or `http.request_body;`) for the SQL injection token directly.\n6. Never invent invalid keywords (never use http.query, never use port:8080 as an option).\n7. Preserved encodings: preserve exact percent-encodings from evidence (%F3, %E9).\n\n\nREFINEMENT OBJECTIVES:\n1. Generalization: Update conditions to detect the missed attack variations.\n2. Specificity: Ensure the rule does NOT alert on the benign false positives.\n3. Non-Regression: Preserve detection of the successful attack anchors.\n4. Buffer Correctness: Select http.request_body; when evidence shows body content regardless of method, and http.uri; for URL query strings.\n5. If lint diagnostics report impossible offsets or mismatched buffers, resolve them.\n6. Return exactly one valid Suricata rule on a single line.\n7. No Markdown, no code fences, no explanation.\n",
+  "retry_attempt": 0,
+  "is_bootstrap": true,
+  "llm_prompt_tokens": null,
+  "llm_completion_tokens": null
+}

@@ -1,0 +1,90 @@
+{
+  "manifest_id": "step6_12_cohort_manifest",
+  "generated_at": "2026-11-13T22:01:00Z",
+  "cohorts": {
+    "seed_cohort": {
+      "dataset_id": "attack_seed_72167",
+      "group_id": "8645e83b81dd3304",
+      "endpoint": "/tienda1/publico/autenticar.jsp",
+      "method": "GET",
+      "target_buffer": "http.uri",
+      "confirmed_family": "sql_injection",
+      "subtype": "stacked_drop_table; select_from",
+      "role": "Mandatory Refinement Seed",
+      "llm_accessible": true
+    },
+    "discovery_replay_cohort": {
+      "path": "data/processed/research_v1/experiments/step6_11_family_ground_truth/discovery_family_gt.json",
+      "total_requests": 60,
+      "unique_requests": 60,
+      "confirmed_sqli": 9,
+      "ambiguous": 12,
+      "server_side_include": 5,
+      "cross_site_scripting": 3,
+      "other_malicious": 1,
+      "benign": 30,
+      "method": "POST (malicious) / Mixed (benign)",
+      "target_buffer": "http.request_body",
+      "role": "Refinement Feedback & Discovery Incumbent Acceptance",
+      "llm_accessible": "Strictly target SQLi false negatives and benign FP alerts"
+    },
+    "broader_discovery_pool": {
+      "group_id": "f9ca5b682a2fe9a3",
+      "source_file": "data/processed/research_v1/partitions/attack_feedback_discovery.jsonl",
+      "total_requests": 323,
+      "confirmed_sqli": 119,
+      "method": "POST",
+      "role": "Historical Pool Reference",
+      "llm_accessible": false
+    },
+    "exposed_retrospective_cohort": {
+      "group_id": "f7a5a6e57b15fd31",
+      "endpoint": "/tienda1/publico/anadir.jsp",
+      "total_requests": 60,
+      "confirmed_sqli": 16,
+      "role": "Retrospective Baseline Only",
+      "llm_accessible": false
+    },
+    "blind_registration_get_cohort": {
+      "group_id": "6fb42be11213009c",
+      "source_file": "data/processed/research_v1/partitions/attack_seed.jsonl",
+      "endpoint": "/tienda1/publico/registro.jsp",
+      "method": "GET",
+      "target_buffer": "http.uri",
+      "total_requests": 282,
+      "confirmed_sqli": 121,
+      "ambiguous": 67,
+      "server_side_include": 52,
+      "cross_site_scripting": 27,
+      "other_malicious": 15,
+      "benign_count": 0,
+      "role": "Primary Frozen Blind Cross-Endpoint Validation",
+      "llm_accessible": false
+    },
+    "blind_registration_post_cohort": {
+      "group_id": "ef3f1a3d00f5816b",
+      "source_file": "data/processed/research_v1/partitions/attack_feedback_acceptance.jsonl",
+      "endpoint": "/tienda1/publico/registro.jsp",
+      "method": "POST",
+      "target_buffer": "http.request_body",
+      "total_requests": 282,
+      "confirmed_sqli": 121,
+      "ambiguous": 67,
+      "server_side_include": 52,
+      "cross_site_scripting": 27,
+      "other_malicious": 15,
+      "benign_count": 0,
+      "role": "Correlated Paired Blind Method-Transfer Validation",
+      "llm_accessible": false
+    },
+    "final_locked_holdout": {
+      "source_files": [
+        "data/processed/research_v1/partitions/attack_holdout.jsonl",
+        "data/processed/research_v1/partitions/benign_holdout.jsonl"
+      ],
+      "status": "Permanently Sealed Benchmark Holdout",
+      "llm_accessible": false
+    }
+  }
+}
+

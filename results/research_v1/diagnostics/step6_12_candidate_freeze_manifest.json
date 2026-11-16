@@ -1,0 +1,34 @@
+{
+  "manifest_id": "step6_12_candidate_freeze_manifest",
+  "selection_policy": "Strict pre-registration: selected prior to blind registration evaluation without inspecting registration traffic",
+  "primary_candidate": {
+    "candidate_id": "cand_v5_e1",
+    "condition": "E1_BASELINE_FEEDBACK",
+    "candidate_version": 5,
+    "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"SQL Injection Attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar%27\"; content:\"%3B+DROP+TABLE+usuarios%3B+SELECT+*+FROM+datos+WHERE+nombre+LIKE+%27%25\"; sid:9900001; rev:4; )",
+    "rule_sha256": "68306036e0722e4d8292ca49033e7755cd364be74587238bf538eff7df4bf8a1",
+    "acceptance_status": "unaccepted_research_candidate",
+    "discovery_target_tp": 0,
+    "selection_rationale": "Terminal syntactically valid refined candidate exploring multi-token SQLi decomposition in URI buffer"
+  },
+  "secondary_candidates": [
+    {
+      "candidate_id": "cand_v5_e3",
+      "condition": "E3_BENIGN_COUNTEREXAMPLES",
+      "candidate_version": 5,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"SQL Injection Attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; content:\"modo=entrar\"; content:\"%27\"; content:\"DROP\"; content:\"TABLE\"; content:\"usuarios\"; content:\"SELECT\"; sid:9900001; rev:3; )",
+      "rule_sha256": "1472baa77befff27e219e2053e4c139f13beccd2d648ff24ee7c46f1bfdd62d7",
+      "acceptance_status": "unaccepted_research_candidate",
+      "selection_rationale": "Multi-keyword decomposed SQLi candidate (DROP, TABLE, usuarios, SELECT)"
+    },
+    {
+      "candidate_id": "cand_v2_e0",
+      "condition": "E0_ZERO_SHOT",
+      "candidate_version": 2,
+      "rule_text": "alert http $HOME_NET any -> $HOME_NET 8080 ( msg:\"SQL Injection Attempt\"; http.method; content:\"GET\"; http.uri; content:\"/tienda1/publico/autenticar.jsp\"; sid:9900001; rev:1; )",
+      "rule_sha256": "08de01ba34bd9d3185f3455cd46db648688fa0a5680d52f4d7dd4346114837c3",
+      "acceptance_status": "unaccepted_research_candidate",
+      "selection_rationale": "Zero-shot baseline candidate matching endpoint path"
+    }
+  ]
+}

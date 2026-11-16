@@ -1,0 +1,36 @@
+{
+  "pilot_benchmark": "MG-SARR Step 6.12 Controlled Pilot",
+  "seed_request": "attack_seed_72167",
+  "discovery_cohort": {
+    "file": "discovery_family_gt.json",
+    "total_requests": 60,
+    "confirmed_sqli": 9,
+    "benign": 30,
+    "non_target_malicious": 9,
+    "ambiguous": 12
+  },
+  "blind_cohorts": {
+    "get_endpoint": "/tienda1/publico/registro.jsp",
+    "get_group": "6fb42be11213009c",
+    "get_total": 282,
+    "get_confirmed_sqli": 121,
+    "post_endpoint": "/tienda1/publico/registro.jsp",
+    "post_group": "ef3f1a3d00f5816b",
+    "post_total": 282,
+    "post_confirmed_sqli": 121
+  },
+  "condition_summaries": {
+    "E0": { "candidates": 2, "incumbents": 0, "status": "no_valid_incumbent", "discovery_sqli_recall": 0.0, "discovery_benign_fpr": 0.0 },
+    "E1": { "candidates": 5, "incumbents": 0, "status": "refinement_stalled_noop", "discovery_sqli_recall": 0.0, "discovery_benign_fpr": 0.0 },
+    "E2": { "candidates": 5, "incumbents": 0, "status": "no_valid_incumbent", "discovery_sqli_recall": 0.0, "discovery_benign_fpr": 0.0 },
+    "E3": { "candidates": 5, "incumbents": 0, "status": "refinement_stalled_noop", "discovery_sqli_recall": 0.0, "discovery_benign_fpr": 0.0 },
+    "E4": { "candidates": 5, "incumbents": 0, "status": "no_valid_incumbent", "discovery_sqli_recall": 0.0, "discovery_benign_fpr": 0.0 },
+    "E5": { "candidates": 5, "incumbents": 0, "status": "no_valid_incumbent", "discovery_sqli_recall": 0.0, "discovery_benign_fpr": 0.0 }
+  },
+  "blind_generalization_results": {
+    "cand_v5_e1": { "blind_get_sqli_recall": 0.0, "blind_post_sqli_recall": 0.0 },
+    "cand_v5_e3": { "blind_get_sqli_recall": 0.0, "blind_post_sqli_recall": 0.0 },
+    "cand_v2_e0": { "blind_get_sqli_recall": 0.0, "blind_post_sqli_recall": 0.0 }
+  }
+}
+
