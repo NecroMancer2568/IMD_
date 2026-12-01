@@ -10,17 +10,17 @@ __pycache__/
 *.pyd
 
 # Datasets and Large Files
-data/csic2010/
-data/processed/*
+# data/csic2010/
+# data/processed/*
 !data/processed/manifests/
 !data/processed/manifests/**
 !data/processed/research_v1/
-data/processed/research_v1/*
+# data/processed/research_v1/*
 !data/processed/research_v1/manifests/
 !data/processed/research_v1/manifests/**
 !data/processed/research_v1/reports/
 !data/processed/research_v1/reports/**
-data/rules/
+# data/rules/
 
 # Outputs, Logs, and PCAPs
 results/*
@@ -41,7 +41,7 @@ results/research_v1/*
 *.pcap
 *.index
 *.jsonl
-!data/processed/manifests/*.jsonl
+!data/**/*.jsonl
 
 # Suricata & OS
 eve.json
